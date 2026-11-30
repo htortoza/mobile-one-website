@@ -7,6 +7,7 @@ import PageHero from '../components/pages/PageHero.astro';
 import Section from '../components/pages/Section.astro';
 import CtaBand from '../components/pages/CtaBand.astro';
 import TeamDot from '../components/TeamDot.astro';
+import { withBase } from '../utils/base.js';
 import { graph, orgSchema, breadcrumbSchema } from '../utils/seo.js';
 
 const pillars = [
@@ -16,14 +17,14 @@ const pillars = [
   { t: 'Resultados medibles', d: 'Ventas, cajas y stock de toda tu red, en vivo desde el panel.' },
 ];
 const leaders = [
-  { n: 'Héctor Vera', r: 'Chief Executive Officer' },
-  { n: 'Felipe Machuca', r: 'Chief Operating Officer' },
-  { n: 'Manuel Villavicencio', r: 'Chief Commercial Officer' },
-  { n: 'Benjamin Belfus', r: 'Chief Growth Officer' },
-  { n: 'Cristian Huerta', r: 'Gerente de Retail' },
-  { n: 'Juan Vásquez', r: 'Gerente de SAP' },
-  { n: 'David Miranda', r: 'Gerente de Desarrollo' },
-  { n: 'Luis Felipe', r: 'Gerente de Infraestructura' },
+  { n: 'Héctor Vera', img: 'hector-vera', r: 'Chief Executive Officer' },
+  { n: 'Felipe Machuca', img: 'felipe-machuca', r: 'Chief Operating Officer' },
+  { n: 'Manuel Villavicencio', img: 'manuel-villavicencio', r: 'Chief Commercial Officer' },
+  { n: 'Benjamin Belfus', img: 'benjamin-belfus', r: 'Chief Growth Officer' },
+  { n: 'Cristian Huerta', img: 'cristian-huerta', r: 'Gerente de Retail' },
+  { n: 'Juan Vásquez', img: 'juan-vasquez', r: 'Gerente de SAP' },
+  { n: 'David Miranda', img: 'david-miranda', r: 'Gerente de Desarrollo' },
+  { n: 'Luis Felipe', img: 'luis-felipe', r: 'Gerente de Infraestructura' },
 ];
 
 const schemaData = graph(
@@ -43,7 +44,7 @@ const schemaData = graph(
     crumbs={[{ label: 'Quiénes somos' }]}
     title="Software de retail hecho por quienes implementan retail"
     lead="Mobile One lo desarrolla DOT Solutions: el equipo que lleva años conectando tiendas, ERP y medios de pago en Latinoamérica."
-    image="/images/solucion-fila.webp" imageWidth={1400} imageHeight={1057} imageAlt="Vendedora cobrando a una clienta con el POS móvil en la sala de la tienda"
+    image="/images/nosotros/equipo-implementando.webp" imageWidth={1080} imageHeight={1350} imageAlt="Equipo de DOT Solutions trabajando en una implementación de Retail Pro"
     ctaText="Agendar demo" ctaHref="/contacto"
   />
 
@@ -51,10 +52,16 @@ const schemaData = graph(
 
   <!-- Misión: cita editorial grande, única de esta página. -->
   <section class="mission">
-    <div class="container mission__inner" data-rv>
-      <p class="mission__kicker">Nuestra misión</p>
-      <p class="mission__quote">Impulsamos eficiencia. <span>Transformamos tu negocio.</span></p>
-      <p class="mission__text">No vendemos software: diseñamos e implementamos la arquitectura que tu empresa necesita para crecer.</p>
+    <div class="container mission__inner">
+      <div class="mission__copy" data-rv>
+        <p class="mission__kicker">Nuestra misión</p>
+        <p class="mission__quote">Impulsamos eficiencia. <span>Transformamos tu negocio.</span></p>
+        <p class="mission__text">No vendemos software: diseñamos e implementamos la arquitectura que tu empresa necesita para crecer.</p>
+        <img class="mission__badge" src={withBase('/images/nosotros/sap-gold-partner.webp')} alt="SAP Gold Partner" width="480" height="282" loading="lazy" />
+      </div>
+      <figure class="mission__photo" data-rv>
+        <img src={withBase('/images/nosotros/sap-partner-summit.webp')} alt="Equipo de DOT Solutions en el SAP Partner Summit Americas" width="1200" height="1093" loading="lazy" />
+      </figure>
     </div>
   </section>
 
@@ -66,7 +73,7 @@ const schemaData = graph(
 
   <Section title="El equipo" intro="Las personas que lideran DOT Solutions y Mobile One.">
     <ul class="leaders" role="list">
-      {leaders.map((l) => <li data-rv><strong>{l.n}</strong><span>{l.r}</span></li>)}
+      {leaders.map((l) => <li data-rv><img src={withBase(`/images/nosotros/${l.img}.webp`)} alt={l.n} width="480" height="600" loading="lazy" /><strong>{l.n}</strong><span>{l.r}</span></li>)}
     </ul>
   </Section>
 
@@ -84,15 +91,24 @@ const schemaData = graph(
 <style>
   /* Solo de esta página: cita de misión y lista de equipo (no se reutilizan). */
   .mission { background: var(--navy); padding-block: var(--space-xl); }
-  .mission__inner { display: grid; gap: var(--space-sm); max-width: 60rem; }
+  .mission__inner { display: grid; gap: var(--space-lg); align-items: center; }
+  .mission__copy { display: grid; gap: var(--space-sm); justify-items: start; min-width: 0; }
+  .mission__badge { height: 56px; width: auto; margin-top: var(--space-xs); background: var(--bg-primary); padding: .5rem .7rem; border-radius: var(--radius-md); }
+  .mission__photo { margin: 0; min-width: 0; border-radius: var(--radius-lg); overflow: hidden; }
+  .mission__photo img { display: block; width: 100%; height: auto; transition: transform .6s ease; }
+  .mission__photo:hover img { transform: scale(1.03); }
+  @media (min-width: 900px) { .mission__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
   .mission__kicker { font-size: var(--text-sm); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--bg-primary) 70%, transparent); }
   .mission__quote { font-family: var(--font-heading); font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -.04em; font-weight: 500; color: var(--bg-primary); text-wrap: balance; }
   .mission__quote span { color: color-mix(in srgb, var(--bg-primary) 55%, transparent); }
   .mission__text { font-size: var(--text-lg); line-height: 1.6; color: color-mix(in srgb, var(--bg-primary) 78%, transparent); max-width: 46ch; }
-  .leaders { list-style: none; padding: 0; display: grid; gap: var(--space-sm); grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-  .leaders li { display: grid; gap: .2rem; padding-top: var(--space-xs); border-top: 2px solid var(--accent); min-width: 0; }
+  .leaders { list-style: none; padding: 0; display: grid; gap: var(--space-md) var(--space-sm); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .leaders li { display: grid; gap: .2rem; min-width: 0; }
+  .leaders img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: var(--space-xs); filter: grayscale(1); transition: filter .4s ease, transform .4s ease; }
+  .leaders li:hover img { filter: none; transform: translateY(-3px); }
   .leaders strong { font-family: var(--font-heading); font-size: var(--text-xl); font-weight: 500; color: var(--navy); letter-spacing: -.01em; }
   .leaders span { font-size: var(--text-sm); color: var(--text-secondary); }
+  @media (prefers-reduced-motion: reduce) { .mission__photo img, .leaders img { transition: none; } }
   @media (min-width: 900px) { .leaders { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>
 
