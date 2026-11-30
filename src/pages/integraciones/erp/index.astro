@@ -143,15 +143,18 @@ const related = [
 const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
 ---
 
-<Layout title="Mobile One con tu ERP: SAP Business One y Retail Pro" description="Mobile One se integra a SAP Business One, Retail Pro y Retail Pro Prism: consulta el stock y registra cada venta sin digitar dos veces." image="/images/og-default.jpg" schemaData={schemaData}>
-  <IntegrationHero crumbs={crumbs} title="Mobile One con" accent="tu ERP" lead="Mobile One no reemplaza tu sistema de gestión: consulta el stock y registra cada venta en SAP Business One, Retail Pro o Retail Pro Prism." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto" focus="erp" />
+<Layout title="Integración del POS con tu ERP: SAP y Retail Pro | Mobile One" description="Mobile One se integra a SAP Business One, Retail Pro y Retail Pro Prism: consulta el stock y registra cada venta sin digitar dos veces." image="/images/og-default.jpg" schemaData={schemaData}>
+  <IntegrationHero crumbs={crumbs} title="Tu POS integrado" accent="con tu ERP" lead="Mobile One no reemplaza tu sistema de gestión: consulta el stock y registra cada venta en SAP Business One, Retail Pro o Retail Pro Prism." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto" focus="erp" />
   <section class="erpcards"><div class="container erpcards__in">
     <div class="erpcards__head" data-rv><h2>Tres sistemas, una misma integración</h2><p>Elige tu ERP para ver cómo se conecta.</p></div>
     <div class="erpcards__grid">{erps.map((c) => (
       <a class="erpc" href={withBase(c.href)} data-rv><span class="erpc__logo"><img src={withBase(c.logo)} alt={c.name} />{c.badge && <em>{c.badge}</em>}</span><h3>{c.name}</h3><p>{c.text}</p><span class="erpc__go">Ver integración <i aria-hidden="true">→</i></span></a>
     ))}</div></div></section>
   <Section title="Cómo se conectan Mobile One y tu ERP" bg="white">
-    <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    <div class="media-split">
+      <figure><img src={withBase("/images/solucion-backoffice.webp")} alt="Encargada revisando en el panel las ventas y el stock sincronizados con el ERP" width="1760" height="1328" loading="lazy" decoding="async" /></figure>
+      <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    </div>
   </Section>
   <Section title="Qué módulos usan el ERP" bg="light">
     <div class="card-grid">{modules.map((m) => (<div><h3>{m.name}</h3><p>{m.text}</p></div>))}</div>

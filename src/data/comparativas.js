@@ -16,7 +16,7 @@ const MO = {
   paises: 'Chile y Perú.',
   precio: 'Según tu operación. Se cotiza en una demo.', // DATO PENDIENTE: confirmar modelo de precio con comercial
   equipo: 'POS móvil para vender en la sala, y caja fija con pantalla táctil para el mostrador, que funciona sin el POS móvil.',
-  offline: 'Sí. Sigue vendiendo y facturando sin internet, y sincroniza al volver la conexión.',
+  offline: 'Sí, en la caja de pago instalada: sigue vendiendo y facturando sin internet, y sincroniza al volver. El POS móvil necesita conexión.',
   cobro: 'Con el terminal que ya usas: Transbank, Getnet o Mercado Pago en Chile; Niubiz o Mercado Pago en Perú.',
   red: 'Pasillo infinito: stock de toda la red, con retiro en otra tienda o despacho a domicilio.',
   sap: 'Sí. Consulta el stock y registra cada venta en SAP Business One.',
@@ -35,7 +35,7 @@ export const comparativas = [
     card: 'Si tu retail ya creció a varias tiendas y corre sobre un ERP.',
     seo: {
       title: 'Alternativa a Bsale para retail con varias tiendas | Mobile One',
-      description: 'Mobile One vs Bsale: POS móvil integrado a SAP Business One y Retail Pro, pasillo infinito y cobro con tu terminal. Comparación con precios y fuentes, Chile y Perú.',
+      description: 'Mobile One vs Bsale: POS móvil integrado a SAP Business One y Retail Pro, caja que vende sin internet y cobro con tu terminal. Comparación con fuentes, Chile y Perú.',
     },
     h1: 'Alternativa a Bsale para retail con varias tiendas y ERP',
     lead: 'Bsale es una referencia para pymes que parten con ventas, inventario y facturación. Si tu operación ya tiene varias tiendas y un ERP como SAP Business One o Retail Pro, Mobile One está pensado para eso.',
@@ -44,7 +44,7 @@ export const comparativas = [
       { title: 'Conectado a tu ERP', text: 'Mobile One se integra con SAP Business One, Retail Pro y Retail Pro Prism. Bsale no menciona Retail Pro ni SAP Business One en su sitio.' },
       { title: 'Vende en el pasillo', text: 'POS móvil que cobra con tu terminal de pago, para atender donde está el cliente.' },
       { title: 'Toda la red a la vista', text: 'El vendedor ve el stock de todas las tiendas y cierra la venta con retiro o despacho.' },
-      { title: 'Vende sin internet', text: 'Si se cae la conexión, Mobile One sigue vendiendo y facturando, y sincroniza al volver.' },
+      { title: 'Caja que vende sin internet', text: 'Si se cae la conexión, la caja de pago instalada sigue vendiendo y facturando; todo se sincroniza al volver.' },
     ],
     verifiedAt: VERIFIED,
     rows: [
@@ -59,7 +59,7 @@ export const comparativas = [
       { k: 'Facturación electrónica', mo: MO.dte, c: 'Nativa, autorizada por el SII y por SUNAT.', src: 1 },
     ],
     fitMO: [
-      'Necesitas seguir vendiendo y facturando aunque se caiga internet.',
+      'Necesitas que la caja siga vendiendo y facturando aunque se caiga internet.',
       'Tu retail corre sobre SAP Business One, Retail Pro o Retail Pro Prism.',
       'Quieres vender y cobrar en la sala, no solo en la caja.',
       'Tienes varias tiendas y quieres vender el stock de toda la red.',
@@ -87,8 +87,8 @@ export const comparativas = [
     segment: 'Pymes y emprendedores',
     card: 'Cuando necesitas POS móvil, stock de la red e integración con tu ERP.',
     seo: {
-      title: 'Alternativa a relBase para retail con varias tiendas | Mobile One',
-      description: 'Mobile One vs relBase: POS móvil, cobro con tu terminal, stock de toda la red e integración con SAP Business One y Retail Pro. Comparación con precios y fuentes.',
+      title: 'Alternativa a relBase para retail multitienda | Mobile One',
+      description: 'Mobile One vs relBase: POS móvil, cobro con tu terminal, stock de toda la red e integración con SAP Business One y Retail Pro. Comparación con fuentes.',
     },
     h1: 'Alternativa a relBase para retail con varias tiendas',
     lead: 'relBase reúne ventas, inventario y facturación para pymes. Si tu retail necesita vender en la sala, ver el stock de todas sus tiendas y conectarse a un ERP, Mobile One está hecho para eso.',
@@ -97,7 +97,7 @@ export const comparativas = [
       { title: 'Integrado a tu ERP', text: 'SAP Business One, Retail Pro y Retail Pro Prism. relBase no menciona integraciones con ERP en su sitio.' },
       { title: 'Cobro con tu terminal', text: 'Transbank, Getnet, Mercado Pago o Niubiz, desde el mismo POS móvil.' },
       { title: 'Pasillo infinito', text: 'Si falta en la tienda, se vende desde otra sucursal con retiro o despacho.' },
-      { title: 'Vende sin internet', text: 'Si se cae la conexión, Mobile One sigue vendiendo y facturando, y sincroniza al volver.' },
+      { title: 'Caja que vende sin internet', text: 'Si se cae la conexión, la caja de pago instalada sigue vendiendo y facturando; todo se sincroniza al volver.' },
     ],
     verifiedAt: VERIFIED,
     rows: [
@@ -112,7 +112,7 @@ export const comparativas = [
       { k: 'Facturación electrónica', mo: MO.dte, c: 'Nativa, certificada por el SII.', src: 1 },
     ],
     fitMO: [
-      'Necesitas seguir vendiendo y facturando aunque se caiga internet.',
+      'Necesitas que la caja siga vendiendo y facturando aunque se caiga internet.',
       'Tu operación corre sobre SAP Business One o Retail Pro.',
       'Quieres cobrar con tu terminal de pago desde el pasillo.',
       'Tienes varias tiendas y quieres vender el stock de toda la red.',
@@ -138,7 +138,7 @@ export const comparativas = [
     card: 'Si tu ERP es SAP Business One o Retail Pro, y no Defontana.',
     seo: {
       title: 'Alternativa a Tivendo de Defontana para retail | Mobile One',
-      description: 'Mobile One vs Tivendo (Defontana): POS móvil para retail integrado a SAP Business One y Retail Pro, con cobro desde tu terminal. Comparación con precios y fuentes.',
+      description: 'Mobile One vs Tivendo (Defontana): POS móvil para retail integrado a SAP Business One y Retail Pro, con cobro desde tu terminal. Comparación con fuentes.',
     },
     h1: 'Alternativa a Tivendo (Defontana) para retail con SAP o Retail Pro',
     lead: 'Tivendo es el punto de venta de Defontana y brilla conectado a su propio ERP. Si tu empresa ya trabaja con SAP Business One, Retail Pro o Retail Pro Prism, Mobile One se conecta a ese ERP sin cambiarlo.',
@@ -147,7 +147,7 @@ export const comparativas = [
       { title: 'Tu ERP, no otro', text: 'Mobile One se integra a SAP Business One, Retail Pro y Retail Pro Prism. Tivendo se integra al ERP Defontana.' },
       { title: 'Cobro en el mismo equipo', text: 'Mobile One cobra con el terminal que ya usas. Tivendo documenta la conexión con Transbank y Getnet a través de un PC con Windows.' },
       { title: 'Pasillo infinito', text: 'Stock de toda la red, con retiro en otra tienda o despacho a domicilio.' },
-      { title: 'Vende sin internet', text: 'Si se cae la conexión, Mobile One sigue vendiendo y facturando, y sincroniza al volver.' },
+      { title: 'Caja que vende sin internet', text: 'Si se cae la conexión, la caja de pago instalada sigue vendiendo y facturando; todo se sincroniza al volver.' },
     ],
     verifiedAt: VERIFIED,
     rows: [
@@ -163,7 +163,7 @@ export const comparativas = [
       { k: 'Facturación electrónica', mo: MO.dte, c: 'Nativa ante el SII.', src: 1 },
     ],
     fitMO: [
-      'Necesitas seguir vendiendo y facturando aunque se caiga internet.',
+      'Necesitas que la caja siga vendiendo y facturando aunque se caiga internet.',
       'Tu ERP es SAP Business One, Retail Pro o Retail Pro Prism y no quieres cambiarlo.',
       'Quieres facturar también sin conexión, no solo vender.',
       'Quieres cobrar desde el terminal de pago, sin un PC en el medio.',
@@ -190,7 +190,7 @@ export const comparativas = [
     card: 'Un POS hecho para Chile y Perú: SII, SUNAT y terminales locales.',
     seo: {
       title: 'Alternativa a Lightspeed Retail en Chile y Perú | Mobile One',
-      description: 'Mobile One vs Lightspeed Retail: POS local para Chile y Perú, con boleta y comprobante electrónico, terminales Transbank, Getnet y Niubiz, e integración con SAP Business One.',
+      description: 'Mobile One vs Lightspeed Retail: POS local para Chile y Perú con boleta electrónica, cobro con Transbank, Getnet y Niubiz, e integración con SAP Business One.',
     },
     h1: 'Alternativa a Lightspeed Retail, hecha para Chile y Perú',
     lead: 'Lightspeed es un POS internacional para retail. En Chile y Perú opera a través de socios. Mobile One se construyó para estos dos mercados: documentos electrónicos locales, terminales locales y tu ERP.',
@@ -199,7 +199,7 @@ export const comparativas = [
       { title: 'Normativa local', text: 'Boleta y factura en Chile y comprobante electrónico en Perú, al cobrar.' },
       { title: 'Terminales locales', text: 'Transbank, Getnet, Mercado Pago y Niubiz.' },
       { title: 'Tu ERP', text: 'SAP Business One, Retail Pro y Retail Pro Prism.' },
-      { title: 'Vende sin internet', text: 'Si se cae la conexión, Mobile One sigue vendiendo y facturando, y sincroniza al volver.' },
+      { title: 'Caja que vende sin internet', text: 'Si se cae la conexión, la caja de pago instalada sigue vendiendo y facturando; todo se sincroniza al volver.' },
     ],
     verifiedAt: VERIFIED,
     rows: [
@@ -212,7 +212,7 @@ export const comparativas = [
       { k: 'Facturación electrónica', mo: MO.dte, c: 'No menciona boleta SII ni comprobante SUNAT en su sitio.', src: 1 },
     ],
     fitMO: [
-      'Necesitas seguir vendiendo y facturando aunque se caiga internet.',
+      'Necesitas que la caja siga vendiendo y facturando aunque se caiga internet.',
       'Operas en Chile o Perú y necesitas boleta o comprobante electrónico local.',
       'Cobras con Transbank, Getnet, Mercado Pago o Niubiz.',
       'Tu ERP es SAP Business One, Retail Pro o Retail Pro Prism.',
@@ -235,8 +235,8 @@ export const comparativas = [
     segment: 'Ecommerce con POS',
     card: 'Para retail físico que necesita boleta local y cobro con terminales locales.',
     seo: {
-      title: 'Alternativa a Shopify POS para tiendas físicas en Chile | Mobile One',
-      description: 'Mobile One vs Shopify POS: boleta electrónica nativa, cobro con Transbank, Getnet y Niubiz, stock de toda la red e integración con SAP Business One. Comparación con fuentes.',
+      title: 'Alternativa a Shopify POS para tiendas físicas | Mobile One',
+      description: 'Mobile One vs Shopify POS: boleta electrónica nativa, cobro con Transbank, Getnet y Niubiz, stock de toda la red e integración con SAP. Con fuentes.',
     },
     h1: 'Alternativa a Shopify POS para tus tiendas físicas',
     lead: 'Shopify POS une la tienda física con Shopify. En Chile y Perú, la boleta electrónica y el cobro con tarjeta dependen de apps y proveedores externos. Mobile One trae ambos resueltos para retail físico.',
@@ -245,7 +245,7 @@ export const comparativas = [
       { title: 'Boleta incluida', text: 'Documento electrónico al cobrar, en Chile y Perú, sin apps adicionales.' },
       { title: 'Terminales locales', text: 'Transbank, Getnet, Mercado Pago y Niubiz. Shopify Payments no está disponible en Chile ni Perú.' },
       { title: 'Conectado a tu ERP', text: 'SAP Business One, Retail Pro y Retail Pro Prism.' },
-      { title: 'Vende sin internet', text: 'Si se cae la conexión, Mobile One sigue vendiendo y facturando, y sincroniza al volver.' },
+      { title: 'Caja que vende sin internet', text: 'Si se cae la conexión, la caja de pago instalada sigue vendiendo y facturando; todo se sincroniza al volver.' },
     ],
     verifiedAt: VERIFIED,
     rows: [
@@ -257,7 +257,7 @@ export const comparativas = [
       { k: 'Retail Pro', mo: MO.rpro, c: 'No lo menciona en su sitio.', src: 1 },
     ],
     fitMO: [
-      'Necesitas seguir vendiendo y facturando aunque se caiga internet.',
+      'Necesitas que la caja siga vendiendo y facturando aunque se caiga internet.',
       'Tu negocio es principalmente de tiendas físicas.',
       'Quieres boleta electrónica y cobro con terminales locales sin apps extra.',
       'Tu ERP es SAP Business One, Retail Pro o Retail Pro Prism.',
@@ -294,7 +294,7 @@ export const comparativas = [
       { title: 'Retail, hoy', text: 'POS móvil, caja de pago, pasillo infinito e integración con SAP Business One y Retail Pro.' },
       { title: 'Gastronomía, en desarrollo', text: 'Estamos construyendo la versión de Mobile One para restaurantes.' },
       { title: 'Un solo proveedor', text: 'Pensado para grupos que operan tiendas y locales de comida.' },
-      { title: 'Vende sin internet', text: 'Si se cae la conexión, Mobile One sigue vendiendo y facturando, y sincroniza al volver.' },
+      { title: 'Caja que vende sin internet', text: 'Si se cae la conexión, la caja de pago instalada sigue vendiendo y facturando; todo se sincroniza al volver.' },
     ],
     verifiedAt: VERIFIED,
     rows: [
@@ -306,7 +306,7 @@ export const comparativas = [
       { k: 'Facturación electrónica', mo: MO.dte, c: 'Emite boleta y factura electrónica.', src: 1 },
     ],
     fitMO: [
-      'Necesitas seguir vendiendo y facturando aunque se caiga internet.',
+      'Necesitas que la caja siga vendiendo y facturando aunque se caiga internet.',
       'Tu operación principal es retail con varias tiendas.',
       'Tu grupo tiene tiendas y locales de comida y quiere un solo proveedor a futuro.',
       'Trabajas con SAP Business One o Retail Pro.',

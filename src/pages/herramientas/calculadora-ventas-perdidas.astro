@@ -1,0 +1,85 @@
+---
+// src/pages/herramientas/calculadora-ventas-perdidas.astro — Herramienta gratuita (lead magnet).
+// Intención de búsqueda: "cuánto pierdo por las filas", "filas en caja tienda", "reducir filas
+// en retail". El contenido explica el cálculo (transparencia = confianza) y conecta con el
+// producto sin prometer resultados. Sin CSS propio (CLAUDE.md §22).
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/pages/PageHero.astro';
+import Section from '../../components/pages/Section.astro';
+import FaqList from '../../components/pages/FaqList.astro';
+import CtaBand from '../../components/pages/CtaBand.astro';
+import Button from '../../components/Button.astro';
+import LostSalesCalculator from '../../components/herramientas/LostSalesCalculator.astro';
+import { withBase } from '../../utils/base.js';
+import { graph, faqSchema, breadcrumbSchema, orgSchema, ORG_ID } from '../../utils/seo.js';
+
+const URL_ = 'https://mobile-one.io/herramientas/calculadora-ventas-perdidas/';
+const faqs = [
+  { q: '¿Cómo se calculan las ventas perdidas por las filas?', a: 'Multiplicamos tus tiendas por los clientes que pasan por caja cada día, el porcentaje que se va sin comprar por la fila, tu ticket promedio y los días de venta del mes. Todos los datos los ajustas tú.' },
+  { q: '¿Qué porcentaje de abandono debo usar?', a: 'El de tu operación en horas punta. Si no lo mides, observa una hora de alta demanda y cuenta cuántos clientes dejan el producto y se van. Parte con un valor bajo: el resultado es más útil si es conservador.' },
+  { q: '¿Cómo se reducen las filas sin abrir más cajas?', a: 'Cobrando donde está el cliente. Con un POS móvil el vendedor arma la venta, cobra con el terminal de pago y emite la boleta en la sala, y la caja queda para quien prefiere pasar por ahí.' },
+  { q: '¿La calculadora es gratis?', a: 'Sí. No pide registro ni datos de contacto. Si quieres revisar el resultado con nosotros, puedes llevarlo a una demo de 30 minutos.' },
+  { q: '¿Sirve para Chile y Perú?', a: 'Sí. Puedes calcular en pesos chilenos o en soles. Mobile One opera en ambos países, con boleta y factura electrónica en Chile y comprobante electrónico en Perú.' },
+];
+const schemaData = graph(
+  {
+    '@type': 'WebApplication', '@id': `${URL_}#app`, name: 'Calculadora de ventas perdidas por filas en caja', url: URL_,
+    applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: 'es', isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'CLP' }, publisher: { '@id': ORG_ID },
+  },
+  orgSchema,
+  breadcrumbSchema([{ label: 'Inicio', href: '/' }, { label: 'Calculadora de ventas perdidas', href: '/herramientas/calculadora-ventas-perdidas' }]),
+  faqSchema(faqs),
+);
+---
+
+<Layout
+  title="Calculadora gratis de ventas perdidas por filas | Mobile One"
+  description="Calcula en 1 minuto cuántas ventas pierde tu tienda cuando los clientes se van por la fila en caja. Gratis, sin registro, en pesos chilenos o soles."
+  image="/images/og/calculadora.jpg"
+  schemaData={schemaData}
+>
+  <PageHero
+    crumbs={[{ label: 'Calculadora de ventas perdidas' }]}
+    title="¿Cuánto vendes de menos por las filas en caja?"
+    image="/images/hook-frustracion.webp" imageAlt="Fila larga de clientes esperando para pagar en la caja de una tienda"
+    lead="Cada cliente que deja el producto y se va por la fila es una venta que ya tenías. Calcula cuánto suma en tu operación: gratis, sin registro y en un minuto."
+  />
+
+  <Section title="Tu cálculo" intro="Mueve los valores hasta que se parezcan a tu tienda. El resultado se actualiza al instante.">
+    <LostSalesCalculator />
+  </Section>
+
+  <Section bg="light" title="Cómo se calcula" intro="Sin fórmulas ocultas: el resultado sale de cinco datos que ajustas tú.">
+    <ol class="step-list">
+      <li data-rv><h3>Clientes en caja</h3><p>Tiendas × clientes que pasan por caja al día.</p></li>
+      <li data-rv><h3>Los que se van</h3><p>Ese total × el porcentaje que abandona la compra por la fila.</p></li>
+      <li data-rv><h3>Ventas perdidas</h3><p>Clientes que se van × ticket promedio × días de venta del mes.</p></li>
+      <li data-rv><h3>Escenario</h3><p>Qué parte recuperarías si esos clientes pudieran pagar sin hacer fila. Lo eliges tú: es un escenario, no una promesa.</p></li>
+    </ol>
+  </Section>
+
+  <Section title="Cómo bajar las filas sin abrir más cajas" intro="Abrir otra caja suma un equipo y una persona más. Cobrar en la sala reparte la fila entre los vendedores que ya tienes.">
+    <ul class="check-list">
+      <li data-rv>El vendedor arma la venta y cobra en la sala, con el terminal de pago que ya usas.</li>
+      <li data-rv>La boleta o factura electrónica sale al cobrar, desde el mismo equipo.</li>
+      <li data-rv>Ve el stock de toda tu red: si no hay talla aquí, la vende desde otra tienda.</li>
+      <li data-rv>Si se cae internet, la caja de pago instalada sigue vendiendo y facturando; todo se sincroniza al volver.</li>
+      <li data-rv>La caja fija con pantalla táctil sigue disponible para quien prefiere pasar por ahí.</li>
+    </ul>
+    <div class="btn-group">
+      <Button href={withBase('/soluciones/pos-movil-para-retail')} variant="ghost">Cómo funciona el POS móvil</Button>
+      <Button href={withBase('/producto')} variant="ghost">Ver el producto</Button>
+    </div>
+  </Section>
+
+  <Section bg="light" title="Preguntas frecuentes">
+    <FaqList items={faqs} />
+  </Section>
+
+  <CtaBand title="Llévate el cálculo a una demo" text="30 minutos con tu catálogo y tus números. Te mostramos cómo cobrar en la sala." />
+</Layout>
+
+<script>
+  import '../../scripts/reveal.js';
+</script>

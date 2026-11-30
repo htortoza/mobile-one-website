@@ -5,6 +5,7 @@
 // docs/superpowers/specs/2026-08-24-mobile-one-producto-chapters-design.md).
 // Reemplaza el modelo de switcher (ver git history de este archivo antes de
 // este commit para el modelo anterior).
+import { graph, softwareSchema, orgSchema, breadcrumbSchema, APP_ID } from '../utils/seo.js';
 import Layout from '../layouts/Layout.astro';
 import ProductoHero from '../components/producto/ProductoHero.astro';
 import ProductoChapterNav from '../components/producto/ProductoChapterNav.astro';
@@ -24,12 +25,12 @@ import { showcaseModules } from '../data/showcase-modules.js';
 import CtaClose from '../components/home/CtaClose.astro';
 import { whiteClientLogos } from '../utils/client-logos.js';
 
-const schemaData = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: 'Mobile One - Producto',
-  url: 'https://mobile-one.io/producto',
-};
+const schemaData = graph(
+  { '@type': 'WebPage', '@id': 'https://mobile-one.io/producto/#webpage', url: 'https://mobile-one.io/producto/', name: 'Producto Mobile One', about: { '@id': APP_ID }, isPartOf: { '@id': 'https://mobile-one.io/#website' } },
+  softwareSchema,
+  orgSchema,
+  breadcrumbSchema([{ label: 'Inicio', href: '/' }, { label: 'Producto', href: '/producto' }]),
+);
 
 const chapters = [
   { id: 'abrir-turno', num: '01', label: 'Abrir turno', group: 'pos' },
@@ -45,14 +46,14 @@ const chapters = [
 ---
 
 <Layout
-  title="Producto: POS Mobile y Panel de control | Mobile One"
-  description="Conoce Mobile One: POS móvil, caja de pago, medición, facturación electrónica, recepción de mercadería y promociones en una sola plataforma para tu retail."
-  image="/images/og-default.jpg"
+  title="Software de punto de venta con inventario y boleta | Mobile One"
+  description="POS móvil, caja táctil, boleta electrónica, inventario, promociones y reportes en un solo sistema para retail con varias tiendas. Caja que vende sin internet."
+  image="/images/og/producto.jpg"
   schemaData={schemaData}
 >
   <ProductoHero
     headline={[
-      { text: 'Un' }, { text: 'producto,' }, { text: 'dos' }, { text: 'superficies:', break: true },
+      { text: 'Software' }, { text: 'de' }, { text: 'punto' }, { text: 'de' }, { text: 'venta:', break: true },
       { text: 'el', accent: 'accent' }, { text: 'terminal', accent: 'accent' }, { text: 'de', accent: 'accent' }, { text: 'venta', accent: 'accent' },
       { text: 'y', break: true }, { text: 'el', accent: 'navy' }, { text: 'panel', accent: 'navy' }, { text: 'de', accent: 'navy' }, { text: 'administración', accent: 'navy' },
     ]}
@@ -218,8 +219,8 @@ const chapters = [
     body="Agenda una demo de 30 minutos y te mostramos Mobile One funcionando con tu catálogo."
     ctaText="Agendar demo"
     ctaHref="/contacto"
-    ctaSecondaryText="Contactar un consultor"
-    ctaSecondaryHref="/contacto"
+    ctaSecondaryText="Calcula cuánto pierdes por las filas"
+    ctaSecondaryHref="/herramientas/calculadora-ventas-perdidas"
     logosLabel="Súmate a las marcas que ya trabajan con nosotros"
     logos={whiteClientLogos()}
   />

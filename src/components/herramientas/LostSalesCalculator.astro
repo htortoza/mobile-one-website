@@ -1,0 +1,180 @@
+---
+// src/components/herramientas/LostSalesCalculator.astro
+// Calculadora gratuita: cuántas ventas se pierden porque clientes abandonan la compra por la
+// fila en caja. Lead magnet del funnel: el resultado viaja pre-cargado al formulario de demo.
+// Honestidad (no negociable): todos los supuestos los ajusta el usuario y se muestran; no se
+// citan estudios ni se promete un % de recuperación (el escenario lo elige el usuario).
+// UX: 5 entradas (Miller), resultado grande junto a los datos, 1 acción primaria (demo),
+// respuesta instantánea (<400ms, Doherty) y cifras que se animan al cambiar (sin saltos).
+import Button from '../Button.astro';
+import { withBase } from '../../utils/base.js';
+
+// Valores iniciales conservadores: el primer número que ve el usuario debe ser creíble.
+const D = { stores: 3, customers: 120, abandon: 3, ticket: 30000, days: 26, recover: 50 };
+const lostMonth = D.stores * D.customers * (D.abandon / 100) * D.ticket * D.days;
+const clp = (n) => new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(n);
+const lostClients = Math.round(D.stores * D.customers * (D.abandon / 100) * D.days);
+---
+
+<div class="calc" data-calc>
+  <form class="calc__form" aria-label="Datos de tu operación" onsubmit="return false">
+    <fieldset class="calc__cur">
+      <legend>País</legend>
+      <label><input type="radio" name="cur" value="CLP" checked /> Chile (CLP)</label>
+      <label><input type="radio" name="cur" value="PEN" /> Perú (PEN)</label>
+    </fieldset>
+
+    <div class="calc__field">
+      <label for="c-stores">Tiendas</label>
+      <output for="c-stores" data-out="stores">{D.stores}</output>
+      <input id="c-stores" name="stores" type="range" min="1" max="100" step="1" value={D.stores} />
+    </div>
+    <div class="calc__field">
+      <label for="c-customers">Clientes que pasan por caja al día, por tienda</label>
+      <output for="c-customers" data-out="customers">{D.customers}</output>
+      <input id="c-customers" name="customers" type="range" min="10" max="1000" step="10" value={D.customers} />
+    </div>
+    <div class="calc__field">
+      <label for="c-ticket">Ticket promedio</label>
+      <div class="calc__money"><span data-sym>$</span><input id="c-ticket" name="ticket" type="number" inputmode="numeric" min="1" step="1" value={D.ticket} /></div>
+    </div>
+    <div class="calc__field">
+      <label for="c-abandon">Clientes que se van sin comprar por la fila</label>
+      <output for="c-abandon" data-out="abandon">{D.abandon}%</output>
+      <input id="c-abandon" name="abandon" type="range" min="1" max="20" step="1" value={D.abandon} />
+      <small>Piensa en las horas punta: ¿de cada 100 clientes en fila, cuántos dejan el producto y se van?</small>
+    </div>
+    <div class="calc__field">
+      <label for="c-days">Días de venta al mes</label>
+      <output for="c-days" data-out="days">{D.days}</output>
+      <input id="c-days" name="days" type="range" min="4" max="31" step="1" value={D.days} />
+    </div>
+  </form>
+
+  <div class="calc__result" aria-live="polite">
+    <p class="calc__eyebrow">Ventas que se van por la fila</p>
+    <p class="calc__big"><span data-res="month">{clp(lostMonth)}</span><small> al mes</small></p>
+    <dl class="calc__kpis">
+      <div><dt>Al año</dt><dd data-res="year">{clp(lostMonth * 12)}</dd></div>
+      <div><dt>Clientes perdidos al mes</dt><dd data-res="clients">{lostClients}</dd></div>
+    </dl>
+
+    <div class="calc__scenario">
+      <label for="c-recover">Escenario: si cobras en la sala y recuperas <output data-out="recover">{D.recover}%</output> de esos clientes</label>
+      <input id="c-recover" name="recover" type="range" min="10" max="100" step="10" value={D.recover} />
+      <p class="calc__gain">Recuperarías <strong data-res="gain">{clp(lostMonth * D.recover / 100)}</strong> al mes</p>
+    </div>
+
+    <Button href={withBase('/contacto?origen=calculadora')} variant="light" block track="calculadora" data-calc-cta>
+      Ver cómo recuperarlas en una demo
+    </Button>
+    <p class="calc__note">Demo de 30 minutos, sin compromiso. Llevamos tu cálculo a la reunión.</p>
+  </div>
+</div>
+
+<script>
+  const fmt = (cur, n) => new Intl.NumberFormat(cur === 'PEN' ? 'es-PE' : 'es-CL', { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(n);
+  const TICKET = { CLP: 30000, PEN: 120 };
+
+  function initCalc() {
+    const root = document.querySelector('[data-calc]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = (s) => root.querySelector(s);
+    const val = (n) => Number($(`[name="${n}"]`).value) || 0;
+    const cta = $('[data-calc-cta]');
+    const shown = new Map(); // valor que muestra cada cifra, para animar desde ahí
+
+    // Cifra que cambia: interpola ~300ms (Doherty) en vez de saltar; reduced-motion = directo.
+    const tween = (el, to, render) => {
+      const from = shown.get(el) ?? to;
+      shown.set(el, to);
+      if (reduce || from === to) { el.textContent = render(to); return; }
+      const t0 = performance.now();
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / 300), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = render(from + (to - from) * e);
+        if (k < 1 && shown.get(el) === to) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const update = () => {
+      const cur = root.querySelector('[name="cur"]:checked').value;
+      const s = val('stores'), c = val('customers'), a = val('abandon'), t = val('ticket'), d = val('days'), r = val('recover');
+      const lostClients = s * c * (a / 100) * d;
+      const month = lostClients * t;
+      root.querySelectorAll('[data-out]').forEach((o) => {
+        const k = o.dataset.out; o.textContent = k === 'abandon' || k === 'recover' ? `${val(k)}%` : String(val(k));
+      });
+      $('[data-sym]').textContent = cur === 'PEN' ? 'S/' : '$';
+      const money = (n) => fmt(cur, n);
+      tween($('[data-res="month"]'), month, money);
+      tween($('[data-res="year"]'), month * 12, money);
+      tween($('[data-res="clients"]'), lostClients, (n) => String(Math.round(n)));
+      tween($('[data-res="gain"]'), month * r / 100, money);
+
+      // El cálculo viaja al formulario de demo (campo "reto"): el comercial llega con contexto.
+      const reto = `Calculadora de filas: ${s} tienda(s), ${c} clientes/día por tienda, ticket ${money(t)}, `
+        + `${a}% abandona por la fila → ${money(month)} al mes en ventas perdidas.`;
+      const u = new URL(cta.href, location.href);
+      u.searchParams.set('reto', reto);
+      cta.href = u.pathname + u.search;
+    };
+
+    root.addEventListener('input', update);
+    root.addEventListener('input', () => window.__track?.('calculadora_uso'), { once: true });
+    root.addEventListener('change', (e) => {
+      if (e.target.name !== 'cur') return;
+      // Ticket por defecto según moneda, solo si el usuario no lo había cambiado.
+      const tk = $('[name="ticket"]');
+      if (Object.values(TICKET).includes(Number(tk.value))) tk.value = String(TICKET[e.target.value]);
+      update();
+    });
+    update();
+  }
+  document.addEventListener('astro:page-load', initCalc);
+</script>
+
+<style>
+  .calc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-md); align-items: start; }
+  .calc__form { display: grid; gap: var(--space-sm); background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-md); }
+  .calc__cur { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-sm); }
+  .calc__cur legend { font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-xs); }
+  .calc__cur label { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 .9rem; border: 1px solid var(--border); border-radius: var(--radius-full); cursor: pointer; font-size: var(--text-sm); color: var(--navy); transition: border-color .2s, background-color .2s; }
+  .calc__cur label:has(input:checked) { border-color: var(--accent); background: var(--tint); }
+  .calc__cur input { accent-color: var(--accent); }
+  .calc__field { display: grid; grid-template-columns: 1fr auto; gap: .35rem var(--space-sm); align-items: baseline; }
+  .calc__field label { font-size: var(--text-sm); color: var(--navy); font-weight: 500; }
+  .calc__field output { font-variant-numeric: tabular-nums; font-size: var(--text-lg); color: var(--accent); font-weight: 500; }
+  .calc__field input[type='range'], .calc__field small, .calc__money { grid-column: 1 / -1; }
+  .calc__field small { font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.4; }
+  input[type='range'] { width: 100%; accent-color: var(--accent); min-height: 32px; touch-action: manipulation; }
+  .calc__money { display: flex; align-items: center; gap: .4rem; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0 .8rem; min-height: 48px; transition: border-color .2s; }
+  .calc__money:focus-within { border-color: var(--accent); }
+  .calc__money span { color: var(--text-secondary); }
+  .calc__money input { border: 0; outline: 0; font: inherit; font-size: var(--text-lg); width: 100%; min-width: 0; color: var(--navy); background: transparent; font-variant-numeric: tabular-nums; }
+
+  .calc__result { position: sticky; top: 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); background: var(--grad-brand); color: var(--on-accent); border-radius: var(--radius-lg); padding: var(--space-md); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--accent-grad-start) 60%, transparent); }
+  .calc__eyebrow { font-size: var(--text-sm); letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+  .calc__big { font-family: var(--font-heading); font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; letter-spacing: -0.03em; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .calc__big small { font-size: var(--text-lg); opacity: .8; letter-spacing: 0; }
+  .calc__kpis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-sm); border-block: 1px solid color-mix(in srgb, var(--on-accent) 22%, transparent); padding-block: var(--space-sm); }
+  .calc__kpis dt { font-size: var(--text-xs); opacity: .8; }
+  .calc__kpis dd { font-size: var(--text-xl); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .calc__scenario { display: grid; gap: .4rem; font-size: var(--text-sm); }
+  .calc__scenario input { accent-color: var(--on-accent); }
+  .calc__gain { font-size: var(--text-base); }
+  .calc__gain strong { font-size: var(--text-xl); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .calc__note { font-size: var(--text-xs); opacity: .85; text-align: center; }
+
+  @media (max-width: 860px) {
+    .calc { grid-template-columns: minmax(0, 1fr); }
+    .calc__result { position: static; }
+    .calc__form, .calc__result { padding: var(--space-sm); }
+    .calc__kpis { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    .calc__kpis dd { font-size: clamp(1rem, 5vw, 1.25rem); white-space: nowrap; }
+    .calc__gain strong { font-size: var(--text-lg); }
+  }
+</style>

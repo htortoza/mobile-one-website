@@ -4,6 +4,7 @@
 // afirmaciones que ya publica el sitio. Sin CSS propio (CLAUDE.md §22).
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/pages/PageHero.astro';
+import Button from '../../components/Button.astro';
 import Section from '../../components/pages/Section.astro';
 import FaqList from '../../components/pages/FaqList.astro';
 import CtaBand from '../../components/pages/CtaBand.astro';
@@ -18,7 +19,6 @@ const { s } = Astro.props;
 const others = soluciones.filter((o) => o.slug !== s.slug);
 const trail = [
   { label: 'Inicio', href: '/' },
-  { label: 'Comparativas', href: '/comparativas' },
   { label: s.name, href: `/soluciones/${s.slug}` },
 ];
 const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(s.faqs));
@@ -26,7 +26,8 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(s.faqs));
 
 <Layout title={s.seo.title} description={s.seo.description} image="/images/og-default.jpg" schemaData={schemaData}>
   <PageHero
-    crumbs={[{ label: 'Comparativas', href: '/comparativas' }, { label: s.name }]}
+    crumbs={[{ label: s.name }]}
+    image={s.image} imageAlt={s.imageAlt} imageWidth={s.imageW} imageHeight={s.imageH}
     title={s.h1}
     lead={s.lead}
     ctaText="Agendar demo"
@@ -37,6 +38,10 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(s.faqs));
 
   <Section title={s.painsTitle}>
     <ul class="check-list">{s.pains.map((p) => <li>{p}</li>)}</ul>
+    <!-- Momento de mayor intención (el dolor recién nombrado): puente a la calculadora gratuita. -->
+    <div class="btn-group">
+      <Button href={withBase('/herramientas/calculadora-ventas-perdidas')} variant="ghost" track="solucion_calculadora">Calcula cuánto pierdes por las filas</Button>
+    </div>
   </Section>
 
   <Section bg="light" title={s.featuresTitle}>
@@ -59,6 +64,7 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(s.faqs));
 
   <Section title="Sigue explorando">
     <div class="card-grid">
+      <a href={withBase('/herramientas/calculadora-ventas-perdidas')}><span class="tag">Gratis</span><h3>Calculadora de ventas perdidas</h3><p>Cuánto vendes de menos cuando los clientes se van por la fila en caja.</p></a>
       {s.related.map((r) => (<a href={withBase(r.href)}><h3>{r.title}</h3><p>{r.text}</p></a>))}
       {others.map((o) => (<a href={withBase(`/soluciones/${o.slug}`)}><h3>{o.name}</h3><p>{o.card}</p></a>))}
     </div>

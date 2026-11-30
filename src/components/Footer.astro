@@ -19,7 +19,7 @@ const LIVE_ROUTES = new Set([
   '/recursos/industrias/moda-y-calzado', '/recursos/industrias/electronica-y-tecnologia',
   '/recursos/industrias/multitienda-y-holdings', '/recursos/industrias/retail-con-erp',
   '/comparativas', '/soluciones/pos-para-sap-business-one', '/soluciones/pos-movil-para-retail',
-  '/soluciones/pos-para-tiendas-de-ropa',
+  '/soluciones/pos-para-tiendas-de-ropa', '/herramientas/calculadora-ventas-perdidas',
 ]);
 const isLive = (href) => LIVE_ROUTES.has(href);
 
@@ -46,6 +46,7 @@ const allColumns = [
     links: [
       { label: 'Recursos', href: '/recursos' },
       { label: 'Comparativas', href: '/comparativas' },
+      { label: 'Calculadora de filas (gratis)', href: '/herramientas/calculadora-ventas-perdidas' },
       { label: 'Contacto', href: '/contacto' },
     ],
   },
@@ -175,10 +176,12 @@ const liveLegalLinks = legalLinks.filter((l) => isLive(l.href));
 
   @media (min-width: 1024px) {
     .site-footer__top {
-      grid-template-columns: 1fr 2fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
       align-items: start;
-      gap: var(--space-2xl);
+      gap: var(--space-lg);
     }
-    .site-footer__cols { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--space-lg); }
+    /* Columnas con ancho mínimo legible: si no caben todas en una fila, pasan a la siguiente
+       en vez de comprimirse hasta partir palabras (con 6 columnas quedaba "Electróni-ca"). */
+    .site-footer__cols { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-md) var(--space-lg); }
   }
 </style>

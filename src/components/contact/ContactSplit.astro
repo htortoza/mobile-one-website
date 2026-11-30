@@ -182,6 +182,18 @@ const ICONS = {
 
     const btnLabel = btn.textContent;
 
+    // Pre-carga desde el funnel (p. ej. la calculadora de filas manda ?origen=calculadora&reto=…):
+    // menos campos que escribir = menos abandono del formulario. Solo rellena campos vacíos.
+    const qs = new URLSearchParams(location.search);
+    const reto = form.querySelector('[name="reto"]');
+    if (qs.get('reto') && reto && !reto.value) reto.value = qs.get('reto').slice(0, 600);
+    const sol = form.querySelector('[name="solucion"]');
+    if (qs.get('origen') === 'calculadora' && sol && !sol.value) sol.value = 'Venta asistida y potenciada';
+
+    // Funnel en GA (ver GoogleAnalytics.astro). Sin datos personales: solo segmento y origen.
+    const origen = qs.get('origen') || 'directo';
+    form.addEventListener('focusin', () => window.__track?.('formulario_inicio', { origen }), { once: true });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) {
@@ -201,6 +213,7 @@ const ICONS = {
         const res = await fetch(withBase('/contact.php'), { method: 'POST', body });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'Error desconocido');
+        window.__track?.('generate_lead', { origen, industria: form.industria?.value, solucion: form.solucion?.value });
 
         form.querySelectorAll('input,select,textarea').forEach((el) => {
           if (el.type === 'checkbox') el.checked = false;
@@ -210,6 +223,7 @@ const ICONS = {
         success.hidden = false;
         success.focus?.();
       } catch (err) {
+        window.__track?.('formulario_error', { origen, error: String(err.message).slice(0, 100) });
         if (errorEl) {
           errorEl.textContent = `No se pudo enviar: ${err.message}. Vuelva a intentar en un momento.`;
           errorEl.hidden = false;

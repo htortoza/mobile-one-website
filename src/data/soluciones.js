@@ -6,11 +6,12 @@
 export const soluciones = [
   {
     slug: 'pos-para-sap-business-one',
+    image: '/images/solucion-backoffice.webp', imageW: 1760, imageH: 1328, imageAlt: 'Encargada revisando ventas y stock en el panel de Mobile One conectado a SAP Business One',
     name: 'POS para SAP Business One',
     card: 'Punto de venta móvil y caja conectados a SAP Business One, sin doble digitación.',
     seo: {
       title: 'POS para SAP Business One en Chile y Perú | Mobile One',
-      description: 'Punto de venta móvil y caja de pago integrados a SAP Business One: stock en línea, ventas registradas en el ERP y recepción de mercadería. Implementación en menos de una semana.',
+      description: 'POS móvil y caja integrados a SAP Business One: stock en línea, ventas registradas en el ERP y recepción de mercadería. Implementación en menos de una semana.',
     },
     h1: 'El punto de venta para tu retail con SAP Business One',
     lead: 'Mobile One conecta la sala de venta, la caja y la bodega con SAP Business One. Consulta el stock, registra cada venta en el ERP y cuadra la mercadería, sin reemplazar nada.',
@@ -29,7 +30,7 @@ export const soluciones = [
       { title: 'Maestros sincronizados', text: 'Tiendas, artículos, clientes y usuarios vienen de tu ERP y se gestionan en un panel sincronizado.' },
       { title: 'Documento electrónico', text: 'Boleta o factura en Chile y comprobante electrónico en Perú, emitidos al cobrar.' },
       { title: 'Tu terminal de pago', text: 'Cobra con Transbank, Getnet, Mercado Pago o Niubiz, según tu país.' },
-      { title: 'Vende sin internet', text: 'Si se cae la conexión, sigues vendiendo y facturando; todo se sincroniza al volver.' },
+      { title: 'Caja que vende sin internet', text: 'Si se cae la conexión, la caja de pago instalada sigue vendiendo y facturando; todo se sincroniza al volver.' },
     ],
     steps: [
       { title: 'Conectamos tu ERP', text: 'Mobile One se integra a SAP Business One sin cambiar tus reglas de negocio: el ERP sigue siendo la fuente de verdad.' },
@@ -51,11 +52,12 @@ export const soluciones = [
   },
   {
     slug: 'pos-movil-para-retail',
+    image: '/images/solucion-fila.webp', imageW: 1400, imageH: 1057, imageAlt: 'Vendedora cobrando a una clienta con el POS móvil en la sala de la tienda',
     name: 'POS móvil para retail',
     card: 'Vende y cobra en la sala, con el stock de toda tu red en la mano.',
     seo: {
       title: 'POS móvil para retail: vende y cobra en la sala | Mobile One',
-      description: 'POS móvil para tiendas: el vendedor ve el stock de toda la red, cobra con tu terminal de pago y emite la boleta al instante. Pasillo infinito y promociones automáticas. Chile y Perú.',
+      description: 'POS móvil para retail: el vendedor ve el stock de toda la red, cobra en la sala con tu terminal y emite la boleta al instante. Sin filas. Chile y Perú.',
     },
     h1: 'Un POS móvil para vender donde está el cliente',
     lead: 'Con Mobile One tu vendedor consulta, vende y cobra en el pasillo, con el terminal de pago que ya usas. Sin filas y sin decirle que no al cliente cuando falta stock.',
@@ -74,7 +76,7 @@ export const soluciones = [
       { title: 'Promociones automáticas', text: 'Descuentos por cliente, categoría, marca o ticket, aplicados al cobrar.' },
       { title: 'Cobro sin fricción', text: 'Pagos mixtos, vuelto automático y cobro con Transbank, Getnet, Mercado Pago o Niubiz.' },
       { title: 'Documento al instante', text: 'Boleta o factura apenas se aprueba el pago, integrada a tu facturador.' },
-      { title: 'Vende sin internet', text: 'Si se cae la conexión, sigues vendiendo y facturando; todo se sincroniza al volver.' },
+      { title: 'Caja que vende sin internet', text: 'El POS móvil necesita conexión. Si se cae, la caja de pago instalada sigue vendiendo y facturando en el mostrador, y sincroniza al volver.' },
     ],
     steps: [
       { title: 'Conectamos tu operación', text: 'Tu catálogo, tus tiendas y tu ERP, si tienes uno (SAP Business One, Retail Pro o Retail Pro Prism).' },
@@ -85,7 +87,7 @@ export const soluciones = [
       { q: '¿Necesito comprar terminales nuevos?', a: 'Mobile One cobra con el terminal de pago que ya usas: Transbank, Getnet o Mercado Pago en Chile, y Niubiz o Mercado Pago en Perú.' },
       { q: '¿Qué pasa si el producto no está en la tienda?', a: 'El vendedor ve el stock de toda la red y cierra la venta igual, con retiro en otra tienda o despacho a domicilio.' },
       { q: '¿También tienen caja fija?', a: 'Sí. La caja fija con pantalla táctil funciona en el mostrador sin necesidad del POS móvil, sobre la misma plataforma y pensada para el manejo de efectivo.' },
-      { q: '¿Funciona sin internet?', a: 'Sí. Mobile One sigue vendiendo y facturando sin conexión, y sincroniza todo cuando vuelve.' },
+      { q: '¿Funciona sin internet?', a: 'El POS móvil necesita conexión. La caja de pago instalada sí sigue vendiendo y facturando sin internet, y sincroniza todo al volver.' },
       { q: '¿En qué países funciona?', a: 'En Chile y Perú.' },
     ],
     related: [
@@ -96,11 +98,12 @@ export const soluciones = [
   },
   {
     slug: 'pos-para-tiendas-de-ropa',
+    image: '/images/solucion-promo.webp', imageW: 1760, imageH: 1328, imageAlt: 'Clienta pagando con el POS móvil en una tienda de ropa',
     name: 'POS para tiendas de ropa',
     card: 'Tallas y colores de toda la red, promociones solas y cambios desde el terminal.',
     seo: {
       title: 'POS para tiendas de ropa y calzado | Mobile One',
-      description: 'Punto de venta para moda y calzado: el vendedor ve tallas y colores de toda la red, vende aunque la talla esté en otra tienda, aplica promociones solas y gestiona cambios. Chile y Perú.',
+      description: 'POS para tiendas de ropa y calzado: tallas y colores de toda la red, venta aunque la talla esté en otra tienda y promociones automáticas. Chile y Perú.',
     },
     h1: 'El punto de venta para tiendas de ropa y calzado',
     lead: 'En moda el cliente se decide en el probador. Con Mobile One tu vendedor ve el stock de toda la red desde el terminal, cobra ahí mismo y cierra la venta aunque la talla esté en otra tienda.',
@@ -119,7 +122,7 @@ export const soluciones = [
       { title: 'Postventa', text: 'Cambios y devoluciones con autorización, desde el terminal.' },
       { title: 'Recepción por bulto', text: 'Se escanean los bultos, se cuadran las cantidades y el stock se actualiza para toda la red.' },
       { title: 'Cobro y boleta', text: 'Pago mixto y boleta al instante, con el terminal de pago que ya usas.' },
-      { title: 'Vende sin internet', text: 'Si se cae la conexión, sigues vendiendo y facturando; todo se sincroniza al volver.' },
+      { title: 'Caja que vende sin internet', text: 'Si se cae la conexión, la caja de pago instalada sigue vendiendo y facturando; todo se sincroniza al volver.' },
     ],
     steps: [
       { title: 'Conectamos tu catálogo', text: 'Artículos con sus variantes de talla y color, y el stock de cada tienda.' },

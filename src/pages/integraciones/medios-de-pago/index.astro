@@ -110,8 +110,8 @@ const related = [
 const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
 ---
 
-<Layout title="Medios de pago compatibles con Mobile One" description="Mobile One cobra con Transbank, Getnet, Mercado Pago y Niubiz, usando el terminal de pago que ya tienes. Compara cada medio y agenda una demo." image="/images/og-default.jpg" schemaData={schemaData}>
-  <IntegrationHero crumbs={crumbs} title="Cobra con" accent="el terminal que ya tienes" lead="Mobile One opera con cuatro medios de pago. Elige el tuyo para ver cómo funciona el cobro, el documento electrónico y los módulos que intervienen." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto"  focus="pay" />
+<Layout title="POS compatible con Transbank, Getnet y Mercado Pago" description="Mobile One cobra con Transbank, Getnet, Mercado Pago y Niubiz, usando el terminal de pago que ya tienes. Compara cada medio y agenda una demo." image="/images/og-default.jpg" schemaData={schemaData}>
+  <IntegrationHero crumbs={crumbs} title="Un POS que cobra con" accent="el terminal que ya tienes" lead="Mobile One opera con cuatro medios de pago. Elige el tuyo para ver cómo funciona el cobro, el documento electrónico y los módulos que intervienen." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto"  focus="pay" />
   <Section title="Medios de pago" intro="Una página por cada medio, con su flujo de cobro y sus preguntas frecuentes." bg="white">
     <div class="card-grid">{cards.map((c) => (<a href={withBase(c.href)}><span class="tag">{c.tag}</span><h3>{c.name}</h3><p>{c.text}</p></a>))}</div>
   </Section>

@@ -130,8 +130,8 @@ const related = [
 const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
 ---
 
-<Layout title="Mobile One con Transbank: POS móvil para retail" description="Cobra con el terminal de pago Transbank que ya usas desde el POS móvil de Mobile One y emite la boleta electrónica al instante. Demo de 30 minutos." image="/images/og-default.jpg" schemaData={schemaData}>
-  <IntegrationHero crumbs={crumbs} title="Mobile One con" accent="Transbank" lead="Tus vendedores cobran con el terminal Transbank que ya usa tu tienda, sin cambiar de adquirente y con la boleta o factura electrónica saliendo al mismo tiempo." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto"  focus="tbk" />
+<Layout title="POS con Transbank: cobra en la sala y en caja | Mobile One" description="Cobra con el terminal de pago Transbank que ya usas desde el POS móvil de Mobile One y emite la boleta electrónica al instante. Demo de 30 minutos." image="/images/og-default.jpg" schemaData={schemaData}>
+  <IntegrationHero crumbs={crumbs} title="POS integrado con" accent="Transbank" lead="Tus vendedores cobran con el terminal Transbank que ya usa tu tienda, sin cambiar de adquirente y con la boleta o factura electrónica saliendo al mismo tiempo." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto"  focus="tbk" />
   <Section bg="light">
     <div class="logo-strip">
       <span class="logo-chip logo-chip--dark"><img src={withBase("/images/logo-transbank-white.png")} alt="Transbank" loading="lazy" /></span>
@@ -139,7 +139,10 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
     </div>
   </Section>
   <Section title="Cómo se cobra con Transbank" bg="white">
-    <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    <div class="media-split">
+      <figure><img src={withBase("/images/retail-payment-scene-transbank.webp")} alt="Vendedora cobrando con un terminal Transbank y Mobile One en la tienda" width="928" height="1152" loading="lazy" decoding="async" /></figure>
+      <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    </div>
   </Section>
   <Section title="Dónde lo usas" bg="light">
     <div class="card-grid">{modules.map((m) => (<div><h3>{m.name}</h3><p>{m.text}</p></div>))}</div>

@@ -3,10 +3,12 @@
 // Cabecera común de las páginas interiores: migas, titular (h1), bajada y CTAs.
 import Button from '../Button.astro';
 import { withBase } from '../../utils/base.js';
-const { crumbs = [], title, lead, ctaText, ctaHref, ctaSecondaryText, ctaSecondaryHref, tone = 'light' } = Astro.props;
+// image: foto opcional a la derecha del texto (desktop) o debajo (móvil). Es la imagen LCP: carga prioritaria.
+const { crumbs = [], title, lead, ctaText, ctaHref, ctaSecondaryText, ctaSecondaryHref, tone = 'light', image, imageAlt = '', imageWidth = 1400, imageHeight = 1400 } = Astro.props;
 ---
-<section class={`phero phero--${tone}`}>
-  <div class="container phero__inner">
+<section class={`phero phero--${tone} ${image ? 'phero--media' : ''}`}>
+  <div class="container phero__wrap">
+  <div class="phero__inner">
     {crumbs.length > 0 && (
       <nav class="phero__crumbs" aria-label="Migas de pan">
         <a href={withBase('/')}>Inicio</a>
@@ -22,6 +24,12 @@ const { crumbs = [], title, lead, ctaText, ctaHref, ctaSecondaryText, ctaSeconda
       </div>
     )}
   </div>
+  {image && (
+    <figure class="phero__media">
+      <img src={withBase(image)} alt={imageAlt} width={imageWidth} height={imageHeight} fetchpriority="high" decoding="async" />
+    </figure>
+  )}
+  </div>
 </section>
 <style>
   .phero { padding-block: var(--space-xl) var(--space-lg); }
@@ -35,4 +43,13 @@ const { crumbs = [], title, lead, ctaText, ctaHref, ctaSecondaryText, ctaSeconda
   .phero__title { font-family:var(--font-heading); font-size:clamp(2.2rem,5.4vw,4.2rem); letter-spacing:-0.03em; line-height:1.04; font-weight:500; max-width:20ch; }
   .phero__lead { font-size:clamp(1.05rem,1.6vw,1.3rem); line-height:1.55; max-width:56ch; opacity:.88; }
   .phero__cta { margin-top:var(--space-xs); }
+  .phero__wrap { display:grid; gap:var(--space-lg); align-items:center; }
+  .phero__media { margin:0; border-radius:var(--radius-lg); overflow:hidden; aspect-ratio:4/3; box-shadow:0 30px 60px -30px color-mix(in srgb, var(--navy) 45%, transparent); animation: phero-in .9s cubic-bezier(.16,1,.3,1) both .1s; }
+  .phero__media img { width:100%; height:100%; object-fit:cover; display:block; }
+  @keyframes phero-in { from { opacity:0; transform:translateY(24px) scale(.98); } }
+  @media (prefers-reduced-motion: reduce) { .phero__media { animation:none; } }
+  @media (min-width: 900px) {
+    .phero--media .phero__wrap { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); }
+    .phero--media .phero__title { font-size:clamp(2.2rem,4.2vw,3.6rem); }
+  }
 </style>

@@ -127,8 +127,8 @@ const related = [
 const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
 ---
 
-<Layout title="Mobile One con Mercado Pago: POS móvil y caja" description="Cobra con tu terminal Mercado Pago desde el POS móvil y la caja de Mobile One, en Chile y Perú, con documento electrónico al instante. Demo de 30 minutos." image="/images/og-default.jpg" schemaData={schemaData}>
-  <IntegrationHero crumbs={crumbs} title="Mobile One con" accent="Mercado Pago" lead="Cobra con el terminal Mercado Pago que ya usas, en Chile y en Perú, y deja que Mobile One resuelva el stock, las promociones y el documento electrónico." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto"  focus="mp" />
+<Layout title="POS con Mercado Pago para retail en Chile y Perú | Mobile One" description="Cobra con tu terminal Mercado Pago desde el POS móvil y la caja de Mobile One, en Chile y Perú, con documento electrónico al instante. Demo de 30 minutos." image="/images/og-default.jpg" schemaData={schemaData}>
+  <IntegrationHero crumbs={crumbs} title="POS integrado con" accent="Mercado Pago" lead="Cobra con el terminal Mercado Pago que ya usas, en Chile y en Perú, y deja que Mobile One resuelva el stock, las promociones y el documento electrónico." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto"  focus="mp" />
   <Section bg="light">
     <div class="logo-strip">
       <span class="logo-chip logo-chip--light"><img src={withBase("/images/logo-mercadopago-color.svg")} alt="Mercado Pago" loading="lazy" /></span>
@@ -136,7 +136,10 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
     </div>
   </Section>
   <Section title="Cómo se cobra con Mercado Pago" bg="white">
-    <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    <div class="media-split">
+      <figure><img src={withBase("/images/retail-payment-scene-mercadopago.webp")} alt="Vendedora cobrando con un terminal Mercado Pago y Mobile One en la tienda" width="928" height="1152" loading="lazy" decoding="async" /></figure>
+      <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    </div>
   </Section>
   <Section title="Dónde lo usas" bg="light">
     <div class="card-grid">{modules.map((m) => (<div><h3>{m.name}</h3><p>{m.text}</p></div>))}</div>

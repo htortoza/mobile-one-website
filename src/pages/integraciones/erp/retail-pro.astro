@@ -138,11 +138,14 @@ const related = [
 const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
 ---
 
-<Layout title="Mobile One con Retail Pro: POS integrado al ERP" description="Mobile One consulta el stock en Retail Pro y registra cada venta, sin digitar dos veces. POS móvil y caja de pago. Chile y Perú." image="/images/og-default.jpg" schemaData={schemaData}>
-  <IntegrationHero crumbs={crumbs} title="Mobile One con" accent="Retail Pro" lead="El punto de venta que se integra a Retail Pro. Consulta el stock y registra cada venta, sin duplicar datos ni reemplazar tu sistema." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto" focus="erp2" />
+<Layout title="Integración de Retail Pro con tu POS | Mobile One" description="Mobile One consulta el stock en Retail Pro y registra cada venta, sin digitar dos veces. POS móvil y caja de pago. Chile y Perú." image="/images/og-default.jpg" schemaData={schemaData}>
+  <IntegrationHero crumbs={crumbs} title="Integración con" accent="Retail Pro" lead="El punto de venta que se integra a Retail Pro. Consulta el stock y registra cada venta, sin duplicar datos ni reemplazar tu sistema." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto" focus="erp2" />
   <Section title="Sobre Retail Pro" bg="light"><p class="text-lead">Retail Pro es un sistema de gestión retail que centraliza ventas, inventario y análisis para tiendas físicas. Existe en dos versiones con las que Mobile One se integra: Retail Pro y Retail Pro Prism.</p><div class="logo-strip"><span class="logo-chip logo-chip--light"><img src={withBase("/images/logo-retailpro.png")} alt="Retail Pro" loading="lazy" /></span><span class="tag">Chile y Perú</span></div></Section>
   <Section title="Cómo se conectan Mobile One y tu ERP" bg="white">
-    <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    <div class="media-split">
+      <figure><img src={withBase("/images/solucion-backoffice.webp")} alt="Encargada revisando en el panel las ventas y el stock sincronizados con el ERP" width="1760" height="1328" loading="lazy" decoding="async" /></figure>
+      <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    </div>
   </Section>
   <Section title="Qué módulos usan el ERP" bg="light">
     <div class="card-grid">{modules.map((m) => (<div><h3>{m.name}</h3><p>{m.text}</p></div>))}</div>

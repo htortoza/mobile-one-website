@@ -131,8 +131,8 @@ const related = [
 const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
 ---
 
-<Layout title="Mobile One con Getnet: cobra y factura en tienda" description="Usa el terminal de pago Getnet que ya tienes con el POS móvil de Mobile One: vende con el stock de toda tu red y emite la boleta al instante." image="/images/og-default.jpg" schemaData={schemaData}>
-  <IntegrationHero crumbs={crumbs} title="Mobile One con" accent="Getnet" lead="Si tu tienda ya cobra con Getnet, Mobile One le suma al vendedor el stock de toda tu red, las promociones automáticas y el documento electrónico en el mismo paso." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto"  focus="gnt" />
+<Layout title="POS con Getnet: cobra y emite la boleta en tienda | Mobile One" description="Usa el terminal de pago Getnet que ya tienes con el POS móvil de Mobile One: vende con el stock de toda tu red y emite la boleta al instante." image="/images/og-default.jpg" schemaData={schemaData}>
+  <IntegrationHero crumbs={crumbs} title="POS integrado con" accent="Getnet" lead="Si tu tienda ya cobra con Getnet, Mobile One le suma al vendedor el stock de toda tu red, las promociones automáticas y el documento electrónico en el mismo paso." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto"  focus="gnt" />
   <Section bg="light">
     <div class="logo-strip">
       <span class="logo-chip logo-chip--dark"><img src={withBase("/images/logo-getnet-white.png")} alt="Getnet" loading="lazy" /></span>
@@ -140,7 +140,10 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
     </div>
   </Section>
   <Section title="Cómo se cobra con Getnet" bg="white">
-    <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    <div class="media-split">
+      <figure><img src={withBase("/images/retail-payment-scene-getnet.webp")} alt="Vendedora cobrando con un terminal Getnet y Mobile One en la tienda" width="928" height="1152" loading="lazy" decoding="async" /></figure>
+      <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    </div>
   </Section>
   <Section title="Dónde lo usas" bg="light">
     <div class="card-grid">{modules.map((m) => (<div><h3>{m.name}</h3><p>{m.text}</p></div>))}</div>

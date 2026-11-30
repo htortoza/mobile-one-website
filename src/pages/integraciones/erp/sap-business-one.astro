@@ -138,11 +138,14 @@ const related = [
 const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
 ---
 
-<Layout title="Mobile One con SAP Business One: POS integrado" description="Mobile One consulta el stock en SAP Business One y registra cada venta, sin digitar dos veces. POS móvil y caja de pago. Chile y Perú." image="/images/og-default.jpg" schemaData={schemaData}>
-  <IntegrationHero crumbs={crumbs} title="Mobile One con" accent="SAP Business One" lead="El punto de venta que se integra a SAP Business One. Consulta el stock y registra cada venta, sin duplicar datos ni reemplazar tu ERP." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto" focus="erp1" />
+<Layout title="Integración de SAP Business One con tu POS | Mobile One" description="Mobile One consulta el stock en SAP Business One y registra cada venta, sin digitar dos veces. POS móvil y caja de pago. Chile y Perú." image="/images/og-default.jpg" schemaData={schemaData}>
+  <IntegrationHero crumbs={crumbs} title="Integración con" accent="SAP Business One" lead="El punto de venta que se integra a SAP Business One. Consulta el stock y registra cada venta, sin duplicar datos ni reemplazar tu ERP." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto" focus="erp1" />
   <Section title="Sobre SAP Business One" bg="light"><p class="text-lead">SAP Business One es un software de gestión empresarial para medianas y pequeñas empresas. Unifica finanzas, ventas e inventario en una sola plataforma.</p><div class="logo-strip"><span class="logo-chip logo-chip--light"><img src={withBase("/images/logo-sap-business-one.png")} alt="SAP Business One" loading="lazy" /></span><span class="tag">Chile y Perú</span></div></Section>
   <Section title="Cómo se conectan Mobile One y tu ERP" bg="white">
-    <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    <div class="media-split">
+      <figure><img src={withBase("/images/solucion-backoffice.webp")} alt="Encargada revisando en el panel las ventas y el stock sincronizados con el ERP" width="1760" height="1328" loading="lazy" decoding="async" /></figure>
+      <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    </div>
   </Section>
   <Section title="Qué módulos usan el ERP" bg="light">
     <div class="card-grid">{modules.map((m) => (<div><h3>{m.name}</h3><p>{m.text}</p></div>))}</div>

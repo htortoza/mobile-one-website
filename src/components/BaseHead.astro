@@ -7,11 +7,23 @@ import { withBase } from '../utils/base.js';
 const {
   title,
   description,
-  image = '/images/default-og.jpg',
+  image: imageProp,
   canonicalUrl = Astro.url.href,
   googleFontsUrl = 'https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap',
   noindex = false,
 } = Astro.props;
+
+// Imagen para compartir: si la página no trae una propia (o pasa la genérica), se usa la
+// tarjeta 1200x630 de su sección (public/images/og/, generadas con el título de la sección).
+const OG_BY_SECTION = {
+  '': 'home', producto: 'producto', integraciones: 'integraciones', comparativas: 'comparativas',
+  soluciones: 'soluciones', recursos: 'recursos', contacto: 'contacto', herramientas: 'calculadora',
+};
+const section = Astro.url.pathname.slice(import.meta.env.BASE_URL.length).split('/')[0] ?? '';
+const image = imageProp && imageProp !== '/images/og-default.jpg'
+  ? imageProp
+  : `/images/og/${OG_BY_SECTION[section] ?? 'home'}.jpg`;
+const imageUrl = new URL(withBase(image), Astro.url);
 ---
 
 <meta charset="utf-8" />
@@ -20,7 +32,8 @@ const {
 <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
 <meta name="generator" content={Astro.generator} />
 
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+<!-- noindex, follow: la página no se indexa pero sus links sí transmiten autoridad. -->
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
 <!-- Canonical -->
 <link rel="canonical" href={canonicalUrl} />
 
@@ -31,17 +44,21 @@ const {
 
 <!-- Open Graph -->
 <meta property="og:type"        content="website" />
+<meta property="og:locale"      content="es_CL" />
+<meta property="og:site_name"   content="Mobile One" />
 <meta property="og:url"         content={canonicalUrl} />
 <meta property="og:title"       content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image"       content={new URL(withBase(image), Astro.url)} />
+<meta property="og:image"       content={imageUrl} />
+<meta property="og:image:width"  content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt"   content={title} />
 
 <!-- Twitter Cards -->
-<meta property="twitter:card"        content="summary_large_image" />
-<meta property="twitter:url"         content={canonicalUrl} />
-<meta property="twitter:title"       content={title} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image"       content={new URL(withBase(image), Astro.url)} />
+<meta name="twitter:card"        content="summary_large_image" />
+<meta name="twitter:title"       content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image"       content={imageUrl} />
 
 <!-- Fuente (Fontshare — Satoshi) — URL inyectada via prop googleFontsUrl -->
 <link rel="preconnect" href="https://api.fontshare.com" />

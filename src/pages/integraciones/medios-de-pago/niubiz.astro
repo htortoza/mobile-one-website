@@ -131,8 +131,8 @@ const related = [
 const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
 ---
 
-<Layout title="Mobile One con Niubiz: POS para retail en Perú" description="Vende con el stock de toda tu red y cobra con Niubiz desde el POS móvil de Mobile One en tus tiendas de Perú, con comprobante electrónico." image="/images/og-default.jpg" schemaData={schemaData}>
-  <IntegrationHero crumbs={crumbs} title="Mobile One con" accent="Niubiz" lead="Para retailers en Perú: Mobile One le da al vendedor el stock de toda tu red y el cobro con Niubiz en un mismo flujo, con el comprobante electrónico al terminar." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto"  focus="nbz" />
+<Layout title="POS con Niubiz para retail en Perú | Mobile One" description="Vende con el stock de toda tu red y cobra con Niubiz desde el POS móvil de Mobile One en tus tiendas de Perú, con comprobante electrónico." image="/images/og-default.jpg" schemaData={schemaData}>
+  <IntegrationHero crumbs={crumbs} title="POS integrado con" accent="Niubiz" lead="Para retailers en Perú: Mobile One le da al vendedor el stock de toda tu red y el cobro con Niubiz en un mismo flujo, con el comprobante electrónico al terminar." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto"  focus="nbz" />
   <Section bg="light">
     <div class="logo-strip">
       <span class="logo-chip logo-chip--dark"><span class="logo-chip__text">Niubiz</span></span>
@@ -140,7 +140,10 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
     </div>
   </Section>
   <Section title="Cómo se cobra con Niubiz" bg="white">
-    <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    <div class="media-split">
+      <figure><img src={withBase("/images/hook-resuelto.webp")} alt="Venta cobrada en el mostrador con el terminal de pago y Mobile One" width="1400" height="1400" loading="lazy" decoding="async" /></figure>
+      <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    </div>
   </Section>
   <Section title="Dónde lo usas" bg="light">
     <div class="card-grid">{modules.map((m) => (<div><h3>{m.name}</h3><p>{m.text}</p></div>))}</div>

@@ -118,7 +118,7 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
 ---
 
 <Layout title="Facturación electrónica desde el POS | Mobile One" description="Emite boleta o factura electrónica al cobrar en el POS móvil o la caja de Mobile One. Boleta en Chile y comprobante electrónico en Perú." image="/images/og-default.jpg" schemaData={schemaData}>
-  <IntegrationHero crumbs={crumbs} title="Boleta o factura electrónica, al instante" lead="El documento se emite en el mismo momento en que el cliente paga, desde el POS móvil o la caja de pago, sin pasos extra ni sistemas aparte." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto"  focus="dte" />
+  <IntegrationHero crumbs={crumbs} title="POS con boleta y factura electrónica, al instante" lead="El documento se emite en el mismo momento en que el cliente paga, desde el POS móvil o la caja de pago, sin pasos extra ni sistemas aparte." ctaText="Agendar demo" ctaHref="/contacto" ctaSecondaryText="Ver el producto" ctaSecondaryHref="/producto"  focus="dte" />
   <section class="dte-band" aria-label="dotdte, facturación electrónica">
     <div class="container dte-band__inner">
       <img class="dte-band__logo" src={withBase("/brand/dte/dte-imagotipo-blanco.svg")} alt="dotdte, facturación electrónica" width="322" height="149" loading="lazy" />
@@ -126,7 +126,10 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
     </div>
   </section>
   <Section title="Cómo se emite el documento" bg="white">
-    <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    <div class="media-split">
+      <figure><img src={withBase("/images/solucion-promo.webp")} alt="Clienta pagando con el POS móvil; la boleta electrónica se emite al cobrar" width="1760" height="1328" loading="lazy" decoding="async" /></figure>
+      <ol class="step-list">{steps.map((s) => (<li><h3>{s.t}</h3><p>{s.d}</p></li>))}</ol>
+    </div>
   </Section>
   <Section title="Dónde se emite" bg="light">
     <div class="card-grid">{modules.map((m) => (<div><h3>{m.name}</h3><p>{m.text}</p></div>))}</div>

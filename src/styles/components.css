@@ -116,6 +116,14 @@
 .check-list li { position: relative; padding-left: 1.6rem; color: var(--text-primary); line-height: 1.5; }
 .check-list li::before { content: ''; position: absolute; left: 0; top: .5em; width: .7rem; height: .4rem; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
 
+/* Foto + contenido lado a lado (desktop); en móvil la foto va arriba */
+.media-split { display: grid; gap: var(--space-md); align-items: start; }
+.media-split > figure { margin: 0; border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--navy) 40%, transparent); }
+.media-split > figure { aspect-ratio: 4 / 5; }
+.media-split > figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.media-split .step-list { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+@media (min-width: 900px) { .media-split { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); } .media-split > figure { position: sticky; top: 96px; } }
+
 /* ── Utilidades ─────────────────────────────────────────────────────────── */
 /* Solo para lectores de pantalla (captions de tablas, etiquetas extra) */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

@@ -1,14 +1,14 @@
 ---
 // src/pages/contacto.astro — §11 doc maestro. Referencia de layout: adereso.ai/contacto.
+import { graph, orgSchema, breadcrumbSchema, ORG_ID } from '../utils/seo.js';
 import Layout from '../layouts/Layout.astro';
 import ContactSplit from '../components/contact/ContactSplit.astro';
 
-const schemaData = {
-  '@context': 'https://schema.org',
-  '@type': 'ContactPage',
-  name: 'Mobile One — Contacto',
-  url: 'https://mobile-one.io/contacto',
-};
+const schemaData = graph(
+  { '@type': 'ContactPage', url: 'https://mobile-one.io/contacto/', name: 'Agenda una demo de Mobile One', about: { '@id': ORG_ID } },
+  orgSchema,
+  breadcrumbSchema([{ label: 'Inicio', href: '/' }, { label: 'Agenda una demo', href: '/contacto' }]),
+);
 
 // Logos reales de clientes (autorizados, ver /public/logos-clientes). Variante
 // navy — sobre el panel claro de esta sección.
@@ -25,9 +25,9 @@ const contactLogos = CLIENT_LOGOS.map((c) => ({ src: `/logos-clientes/dark/${c.s
 ---
 
 <Layout
-  title="Agenda una demo | Mobile One"
-  description="Solicita una demo de Mobile One y te mostramos la plataforma funcionando con tu catálogo de productos."
-  image="/images/og-default.jpg"
+  title="Agenda una demo de POS para retail | Mobile One"
+  description="Demo de 30 minutos, sin costo: te mostramos Mobile One funcionando con tu catálogo, tus tiendas y tu terminal de pago. Sin compromiso."
+  image="/images/og/contacto.jpg"
   schemaData={schemaData}
 >
   <ContactSplit

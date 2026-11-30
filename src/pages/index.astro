@@ -4,6 +4,9 @@
 // Motion: init en astro:page-load, reduced-motion respetado. Solo variables de theme.css.
 // Los datos que se ven dentro de las pantallas (tienda, folios, montos) son ficticios.
 import Button from '../components/Button.astro';
+import { graph, websiteSchema, orgSchema, softwareSchema, faqSchema } from '../utils/seo.js';
+import Section from '../components/pages/Section.astro';
+import FaqList from '../components/pages/FaqList.astro';
 import Layout from '../layouts/Layout.astro';
 import ModuleShowcase from '../components/showcase/ModuleShowcase.astro';
 import MoreModules from '../components/showcase/MoreModules.astro';
@@ -12,15 +15,25 @@ import IntegrationHub from '../components/integraciones/IntegrationHub.astro';
 import { showcaseModules } from '../data/showcase-modules.js';
 import { withBase } from '../utils/base.js';
 import { darkClientLogos } from '../utils/client-logos.js';
+import { industrias } from '../data/industrias.js';
 
 const logos = darkClientLogos();
 
-const schemaData = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Mobile One',
-  url: 'https://mobile-one.io',
-};
+// Home: define las entidades del sitio (marca + software). El resto de páginas las referencia.
+// Objeciones antes de la demo (precio, equipo, ERP, internet, tiempos). Solo datos publicados en el sitio.
+const faqs = [
+  { q: '¿Qué es Mobile One?', a: 'Un sistema de punto de venta (POS) para retail con varias tiendas: POS móvil para vender y cobrar en la sala, caja fija con pantalla táctil, inventario, promociones y reportes, conectado a tu ERP.' },
+  { q: '¿Tengo que cambiar mi terminal de pago?', a: 'No. Cobras con el terminal que ya usas: Transbank, Getnet o Mercado Pago en Chile; Niubiz o Mercado Pago en Perú.' },
+  { q: '¿Se integra con mi ERP?', a: 'Sí, con SAP Business One, Retail Pro y Retail Pro Prism. Consulta el stock y registra cada venta en el ERP al momento.' },
+  { q: '¿Qué pasa si se cae internet?', a: 'El POS móvil necesita conexión. La caja de pago instalada sigue vendiendo y emitiendo boleta o factura, y todo se sincroniza cuando vuelve la conexión.' },
+  { q: '¿Qué diferencia hay entre un POS móvil y una caja tradicional?', a: 'La caja está fija en el mostrador y el cliente tiene que ir hasta ella. Con un POS móvil el vendedor consulta el stock, arma la venta, cobra y emite la boleta donde está el cliente. Mobile One tiene los dos: el POS móvil en la sala y la caja táctil en el mostrador, sobre el mismo sistema.' },
+  { q: '¿Qué es el pasillo infinito?', a: 'Es vender lo que no está en la tienda. Si falta la talla o el modelo, el vendedor ve el stock de toda tu red y deja la venta con retiro en otra tienda o despacho a domicilio, en vez de perderla.' },
+  { q: '¿Sirve para una cadena con varias tiendas?', a: 'Está hecho para eso. Todas las tiendas comparten stock, usuarios, precios y promociones, y desde el panel ves lo que pasa en cada una.' },
+  { q: '¿Qué documentos electrónicos emite?', a: 'Boleta o factura electrónica en Chile y comprobante electrónico en Perú, al momento de cobrar y desde el mismo equipo.' },
+  { q: '¿Cuánto demora la implementación?', a: 'Menos de una semana, con acompañamiento de nuestro equipo desde el primer día.' },
+  { q: '¿Cuánto cuesta?', a: 'Depende de tus tiendas, terminales e integraciones. Lo cotizamos en la demo, con tu operación real y sin compromiso.' },
+];
+const schemaData = graph(websiteSchema, orgSchema, softwareSchema, faqSchema(faqs));
 
 // Un chip flotante por pantalla del terminal: aparece cuando esa pantalla está activa.
 const heroScenes = [
@@ -39,9 +52,9 @@ const stats = [
 ---
 
 <Layout
-  title="Mobile One: POS móvil y caja de pago para retail"
-  description="POS móvil y caja de pago en una sola plataforma, integrada a SAP Business One, Retail Pro y a tu terminal de pago. Menos de una semana."
-  image="/images/og-default.jpg"
+  title="Mobile One | Sistema POS para retail con varias tiendas"
+  description="Vende y cobra en la sala o en caja, con stock de toda tu red, boleta electrónica y caja que vende sin internet. Integrado a SAP y Retail Pro. Agenda una demo."
+  image="/images/og/home.jpg"
   schemaData={schemaData}
 >
   <main class="pp">
@@ -52,16 +65,18 @@ const stats = [
       </div>
       <div class="container hero__inner">
         <div class="hero__copy">
-          <h1 class="hero__title" data-rise>Vende y cobra en sala <span class="hero__accent">y en caja.</span></h1>
-          <p class="hero__sub" data-rise>Un servicio integral para tu retail: vendedor, caja y ERP en una sola plataforma.</p>
+          <p class="hero__eyebrow" data-rise>Para retail con varias tiendas · Chile y Perú</p>
+          <h1 class="hero__title" data-rise>Sistema POS para vender y cobrar <span class="hero__accent">en sala y en caja.</span></h1>
+          <p class="hero__sub" data-rise>POS móvil en la sala, caja táctil en el mostrador y tu ERP al día. Con boleta electrónica y una caja que sigue vendiendo sin internet.</p>
           <div class="btn-group hero__cta" data-rise>
             <Button href={withBase('/contacto')} track="hero">Agendar demo</Button>
             <Button href="#modulos" variant="ghost">Ver módulos</Button>
           </div>
+          <p class="hero__risk" data-rise>Demo de 30 minutos, sin costo y sin compromiso.</p>
           <dl class="hero__stats" data-rise>
             {stats.map((st) => (
               <div class="hstat">
-                <dt class="hstat__num">{st.pre}<span data-count={st.n}>0</span>{st.suf}{st.unit && <span class="hstat__unit"> {st.unit}</span>}</dt>
+                <dt class="hstat__num">{st.pre}<span data-count={st.n}>{st.n}</span>{st.suf}{st.unit && <span class="hstat__unit"> {st.unit}</span>}</dt>
                 <dd class="hstat__label">{st.label}</dd>
               </div>
             ))}
@@ -71,7 +86,7 @@ const stats = [
         <figure class="live" data-live aria-label="Terminal de pago con Mobile One: venta, boleta, recepción y promociones">
           <div class="live__halo" aria-hidden="true"></div>
           <div class="live__pos" data-pos>
-            <img src={withBase('/images/hero-mobile-pos-mirror.webp')} alt="" width="1958" height="1722" />
+            <img src={withBase('/images/hero-mobile-pos-mirror.webp')} alt="" width="1958" height="1722" fetchpriority="high" decoding="async" />
             <div class="live__screen" data-screen><div class="live__canvas"><ScreensMobile /></div></div>
           </div>
           {heroScenes.map((c) => (
@@ -94,10 +109,31 @@ const stats = [
       </div>
     </section>
 
+    <!-- 2b. Problema (PAS): lo que cuesta vender solo en caja. Sin cifras inventadas. -->
+    <Section title="Lo que pierde tu retail cuando todo pasa por la caja" intro="Tres fugas que se repiten cada día en una cadena de tiendas, y que un sistema POS pensado para la sala resuelve.">
+      <div class="card-grid">
+        <article data-reveal>
+          <h3>Clientes que se van por la fila</h3>
+          <p>En horas punta, el cliente que ya eligió deja el producto y se va. Con el POS móvil el vendedor cobra en la sala y la caja deja de ser un embudo.</p>
+          <a class="pp-more" href={withBase('/herramientas/calculadora-ventas-perdidas')}>Calcula cuánto te cuesta →</a>
+        </article>
+        <article data-reveal>
+          <h3>Ventas perdidas por stock que sí tenías</h3>
+          <p>No hay la talla en esta tienda, pero sí en otra. Con el stock de toda tu red a la vista, el vendedor la vende con retiro o despacho en vez de decir “no hay”.</p>
+          <a class="pp-more" href={withBase('/soluciones/pos-movil-para-retail')}>Cómo funciona el POS móvil →</a>
+        </article>
+        <article data-reveal>
+          <h3>Ventas que se digitan dos veces</h3>
+          <p>Si la tienda y el ERP no conversan, alguien vuelve a cargar las ventas y el stock nunca cuadra. Mobile One registra cada venta en SAP Business One o Retail Pro al cobrar.</p>
+          <a class="pp-more" href={withBase('/integraciones/erp')}>Ver la integración con tu ERP →</a>
+        </article>
+      </div>
+    </Section>
+
     <!-- 3. La plataforma: explorador con dispositivos -->
     <ModuleShowcase
       eyebrow="La plataforma"
-      title="Una plataforma completa, del terminal al panel"
+      title="Módulos del sistema POS, del terminal al panel"
       intro="Del vendedor en sala a la caja de pago y al panel de control, todo sobre una misma plataforma. Elige un módulo y mira cómo funciona."
       modules={showcaseModules}
     />
@@ -123,6 +159,29 @@ const stats = [
 
     <!-- 5. Cifras -->
 
+    <!-- 5b. Por rubro: enlaces internos a las páginas de industria -->
+    <Section bg="light" title="Un sistema POS para tu tipo de retail" intro="Elige tu rubro y mira cómo se ve Mobile One en una operación como la tuya.">
+      <div class="card-grid">
+        {industrias.map((n) => (
+          <a href={withBase(`/recursos/industrias/${n.slug}`)} data-reveal>
+            <h3>{n.name}</h3>
+            <p>{n.short}</p>
+            <span class="pp-more">Ver {n.name.toLowerCase()} →</span>
+          </a>
+        ))}
+      </div>
+    </Section>
+
+    <!-- 5c. Cómo empiezas: baja el riesgo percibido antes del cierre -->
+    <Section title="Empieza a vender en menos de una semana" intro="Sin reemplazar tu ERP ni tu terminal de pago. Te acompañamos en cada paso.">
+      <ol class="step-list">
+        <li data-reveal><h3>Demo con tu catálogo</h3><p>En 30 minutos te mostramos el flujo completo con tus productos y tus tiendas.</p></li>
+        <li data-reveal><h3>Conectamos tus sistemas</h3><p>Integramos tu ERP y tu terminal de pago, y configuramos la boleta o factura electrónica de tu país.</p></li>
+        <li data-reveal><h3>Configuras la red</h3><p>Tiendas, usuarios, precios y promociones se administran desde el panel, para todas las tiendas o para una.</p></li>
+        <li data-reveal><h3>Tu equipo sale a vender</h3><p>Cada vendedor entra con su credencial QR y empieza a vender y cobrar en la sala.</p></li>
+      </ol>
+    </Section>
+
     <!-- 6. Equipo -->
     <section class="team">
       <img class="team__mark" src={withBase('/brand/Isotipo-logo.svg')} alt="" aria-hidden="true" />
@@ -138,13 +197,28 @@ const stats = [
       </div>
     </section>
 
+    <!-- 6b. Objeciones + enlaces a las páginas por necesidad (SEO interno) -->
+    <Section bg="light" title="Preguntas antes de la demo">
+      <FaqList items={faqs} />
+      <div class="btn-group">
+        <Button href={withBase('/soluciones/pos-movil-para-retail')} variant="ghost">POS móvil para retail</Button>
+        <Button href={withBase('/soluciones/pos-para-sap-business-one')} variant="ghost">POS para SAP Business One</Button>
+        <Button href={withBase('/soluciones/pos-para-tiendas-de-ropa')} variant="ghost">POS para tiendas de ropa</Button>
+      </div>
+    </Section>
+
     <!-- 7. Cierre -->
     <section class="close">
       <span class="close__blob" aria-hidden="true"></span>
       <div class="container close__inner" data-reveal>
         <h2 class="close__title">¿Listo para potenciar a tu equipo de venta?</h2>
         <p class="close__sub">Agenda una demo de 30 minutos con tu catálogo.</p>
-        <Button href={withBase('/contacto')} variant="light" track="cierre">Agendar demo</Button>
+        <div class="btn-group">
+          <Button href={withBase('/contacto')} variant="light" track="cierre">Agendar demo</Button>
+          <!-- Micro-compromiso para quien aún no está listo para una demo: la calculadora
+               gratuita lo devuelve al formulario con su propio número. -->
+          <Button href={withBase('/herramientas/calculadora-ventas-perdidas')} variant="outline-light" track="cierre_calculadora">Calcula cuánto pierdes por las filas</Button>
+        </div>
       </div>
     </section>
   </main>
@@ -189,7 +263,9 @@ const stats = [
     // Contadores (el valor real; solo cambia cómo se muestra)
     document.querySelectorAll('[data-count]').forEach((el) => {
       const target = Number(el.dataset.count);
-      if (reduce) { el.textContent = String(target); return; }
+      // El HTML trae la cifra real (SEO, sin JS, lectores de pantalla); con JS se anima desde 0.
+      if (reduce) return;
+      el.textContent = '0';
       const o = { v: 0 };
       gsap.to(o, { v: target, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true }, onUpdate: () => { el.textContent = String(Math.round(o.v)); } });
     });
@@ -218,6 +294,9 @@ const stats = [
 <style>
   .pp { background: var(--bg-primary); }
 
+  /* Enlace al pie de cada tarjeta del bloque de problema */
+  .pp-more { color: var(--accent); font-weight: 500; text-decoration: none; margin-top: auto; padding-top: var(--space-xs); transition: color var(--transition-fast); }
+  .pp-more:hover { color: var(--accent-hover); }
   /* ── 1. Hero ── */
   .hero { position: relative; min-height: calc(100svh - 70px); display: grid; align-items: center; overflow: clip; background: var(--grad-soft); isolation: isolate; }
   /* Fondo claro y limpio: blanco → tinte azul, con luz de gradiente y cuadrícula tenue de marca */
@@ -230,6 +309,8 @@ const stats = [
   @keyframes hero-drift { to { transform: translate(5vw, 4vw) scale(1.1); } }
   .hero__inner { display: grid; gap: var(--space-md); padding-block: var(--space-lg); align-items: center; }
   .hero__copy { display: grid; gap: var(--space-md); max-width: 40rem; }
+  .hero__eyebrow { font-size: var(--text-sm); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: calc(var(--space-sm) * -1); }
+  .hero__risk { font-size: var(--text-sm); color: var(--text-secondary); margin-top: calc(var(--space-sm) * -1); }
   .hero__title { font-family: var(--font-heading); font-size: clamp(2.5rem, 5vw, 3.9rem); line-height: 1.02; letter-spacing: -0.035em; color: var(--navy); font-weight: 500; }
   .hero__accent { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.08em; }
   .hero__sub { font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--text-secondary); line-height: 1.5; max-width: 34ch; }

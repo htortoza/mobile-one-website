@@ -1,6 +1,17 @@
 ---
 // src/components/GoogleAnalytics.astro
-// Google Analytics 4 (gtag.js), medido SOLO en las rutas de TRACKED_PATHS.
+// Google Analytics 4 (gtag.js): mide TODO el sitio salvo EXCLUDED_PATHS (área privada de clientes).
+//
+// Funnel (eventos propios; en GA4 marcar generate_lead como evento clave):
+//   page_view             → cada página (enviado a mano, ver abajo)
+//   clic_agendar_demo     → link a /contacto cuyo texto menciona "demo"
+//   clic_contacto         → otro link a /contacto
+//   clic_calculadora      → link a la calculadora de filas
+//   calculadora_uso       → primera vez que el usuario mueve un valor (LostSalesCalculator)
+//   formulario_inicio     → primer campo tocado del formulario de demo (ContactSplit)
+//   generate_lead         → formulario enviado OK (origen, industria, solucion; sin datos personales)
+//   formulario_error      → el envío falló
+// Otros componentes envían eventos con window.__track(nombre, params): no hace nada si GA no está.
 //
 // El sitio navega con <ClientRouter /> (sin recargar la página), así que una
 // vez cargado, gtag.js queda vivo en memoria y seguiría midiendo (page_view,
@@ -24,8 +35,9 @@ import { withBase } from '../utils/base.js';
 
 const GA_ID = 'G-2NHX587FLQ';
 
-// Rutas medidas, relativas a `base` y sin barras: '' = home, 'producto' = /producto/
-const TRACKED_PATHS = ['', 'producto'];
+// Rutas NO medidas (prefijo), relativas a `base` y sin barras.
+const EXCLUDED_PATHS = ['clientes'];
+const CALC_PATH = withBase('/herramientas/calculadora-ventas-perdidas');
 
 const base = import.meta.env.BASE_URL;
 const orderPath = withBase(site.orderUrl ?? '/contacto');
@@ -41,7 +53,7 @@ const CTA_LOCATIONS = {
 };
 ---
 
-<script is:inline define:vars={{ GA_ID, TRACKED_PATHS, base, orderPath, loginUrl, CTA_LOCATIONS }}>
+<script is:inline define:vars={{ GA_ID, EXCLUDED_PATHS, CALC_PATH, base, orderPath, loginUrl, CTA_LOCATIONS }}>
   // El ClientRouter puede re-ejecutar este script al navegar: inicializar una sola vez.
   if (!window.__gaInit) {
     window.__gaInit = true;
@@ -50,10 +62,14 @@ const CTA_LOCATIONS = {
       const path = url.pathname.startsWith(base)
         ? url.pathname.slice(base.length)
         : url.pathname;
-      return TRACKED_PATHS.includes(path.replace(/^\/+|\/+$/g, ''));
+      const p = path.replace(/^\/+|\/+$/g, '');
+      return !EXCLUDED_PATHS.some((x) => p === x || p.startsWith(x + '/'));
     };
 
     let gaLoaded = false;
+    window.__track = (name, params = {}) => {
+      if (gaLoaded && isTracked(location)) gtag('event', name, { page_location: location.href, ...params });
+    };
     const loadGA = () => {
       gaLoaded = true;
       window.dataLayer = window.dataLayer || [];
@@ -100,7 +116,9 @@ const CTA_LOCATIONS = {
       if (loginUrl && url.href === new URL(loginUrl).href) {
         name = 'clic_iniciar_sesion';
       } else if (url.origin === location.origin && normalize(url.pathname) === normalize(orderPath)) {
-        name = /agendar demo/i.test(a.textContent) ? 'clic_agendar_demo' : 'clic_contacto';
+        name = /demo/i.test(a.textContent) ? 'clic_agendar_demo' : 'clic_contacto';
+      } else if (url.origin === location.origin && normalize(url.pathname) === normalize(CALC_PATH)) {
+        name = 'clic_calculadora';
       } else {
         return;
       }
