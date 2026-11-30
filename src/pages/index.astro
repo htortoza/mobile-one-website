@@ -3,6 +3,7 @@
 // 7 secciones: hero, logos de clientes, módulos (principales + más módulos), integraciones, cifras, equipo, cierre-demo.
 // Motion: init en astro:page-load, reduced-motion respetado. Solo variables de theme.css.
 // Los datos que se ven dentro de las pantallas (tienda, folios, montos) son ficticios.
+import TeamDot from '../components/TeamDot.astro';
 import Button from '../components/Button.astro';
 import { graph, websiteSchema, orgSchema, softwareSchema, faqSchema } from '../utils/seo.js';
 import Section from '../components/pages/Section.astro';
@@ -182,20 +183,8 @@ const stats = [
       </ol>
     </Section>
 
-    <!-- 6. Equipo -->
-    <section class="team">
-      <img class="team__mark" src={withBase('/brand/Isotipo-logo.svg')} alt="" aria-hidden="true" />
-      <div class="container team__inner" data-reveal>
-        <div class="team__lead">
-          <h2 class="team__title">Detrás de cada sistema, <span class="team__accent">un equipo.</span></h2>
-        </div>
-        <div class="team__body">
-          <p>Mobile One lo desarrolla DOT Solutions, y te acompañamos desde la primera semana.</p>
-          <ul role="list"><li>Implementación en menos de una semana</li><li>Acompañamiento desde el primer día</li><li>Operación en Chile y Perú</li></ul>
-          <img class="team__logo" src={withBase('/brand/bydot-blanco.svg')} alt="Mobile One by DOT Solutions" />
-        </div>
-      </div>
-    </section>
+    <!-- 6. Quiénes somos -->
+    <TeamDot bg="secondary" />
 
     <!-- 6b. Objeciones + enlaces a las páginas por necesidad (SEO interno) -->
     <Section bg="light" title="Preguntas antes de la demo">
@@ -368,16 +357,6 @@ const stats = [
   /* ── 5. Cifras ── */
 
   /* ── 6. Equipo ── */
-  .team { position: relative; background: var(--bg-secondary); padding-block: var(--space-xl); overflow: clip; }
-  .team__mark { position: absolute; right: -6%; top: 50%; translate: 0 -50%; width: min(46vw, 520px); height: auto; opacity: .07; pointer-events: none; }
-  .team__inner { position: relative; display: grid; gap: var(--space-lg); align-items: center; }
-  .team__title { font-family: var(--font-heading); font-size: clamp(2.2rem, 5vw, 4.2rem); letter-spacing: -.035em; line-height: 1.02; color: var(--navy); font-weight: 500; max-width: 14ch; }
-  .team__accent { color: var(--accent); }
-  .team__body { display: grid; gap: var(--space-sm); justify-items: start; max-width: 30rem; }
-  .team__body p { font-size: var(--text-lg); line-height: 1.55; color: var(--text-secondary); }
-  .team__body ul { list-style: none; display: grid; gap: .5rem; } .team__body li { position: relative; padding-left: 1.5rem; color: var(--navy); } .team__body li::before { content: ''; position: absolute; left: 0; top: .5em; width: .65rem; height: .38rem; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
-  .team__logo { height: 34px; width: auto; margin-top: var(--space-xs); padding: .7rem 1.1rem; box-sizing: content-box; background: var(--grad-brand); border-radius: var(--radius-md); }
-  @media (min-width: 900px) { .team__inner { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
 
   /* ── 7. Cierre ── */
   .close { position: relative; overflow: clip; isolation: isolate; background: var(--accent-gradient); color: var(--on-accent); padding-block: var(--space-xl); }

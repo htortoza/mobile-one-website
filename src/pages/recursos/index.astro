@@ -3,6 +3,7 @@
 import Layout from '../../layouts/Layout.astro';
 import ResourcesHero from '../../components/recursos/ResourcesHero.astro';
 import CtaBand from '../../components/pages/CtaBand.astro';
+import TeamDot from '../../components/TeamDot.astro';
 import { withBase } from '../../utils/base.js';
 import { graph, orgSchema, breadcrumbSchema } from '../../utils/seo.js';
 
@@ -101,17 +102,8 @@ import { industrias } from '../../data/industrias.js';
     </div>
   </section>
 
-  <!-- Equipo -->
-  <section class="team" id="equipo">
-    <img class="team__mark" src={withBase('/brand/Isotipo-logo.svg')} alt="" aria-hidden="true" />
-    <div class="container team__inner" data-rv>
-      <h2 class="team__title">Detrás de cada sistema, <span>un equipo.</span></h2>
-      <div class="team__body">
-        <p>Mobile One lo desarrolla DOT Solutions y acompaña a cada cliente desde la primera semana.</p>
-        <img class="team__logo" src={withBase('/brand/bydot-blanco.svg')} alt="Mobile One by DOT Solutions" />
-      </div>
-    </div>
-  </section>
+  <!-- Quiénes somos -->
+  <TeamDot bg="primary" />
 
   <!-- Industrias: lista editorial -->
   <section class="ind" id="industrias">
@@ -200,13 +192,6 @@ import { industrias } from '../../data/industrias.js';
   @media (min-width: 1100px) { .prof__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pcard:nth-child(even) { margin-top: var(--space-md); } }
 
   /* Equipo */
-  .team { position: relative; background: var(--bg-primary); padding-block: var(--space-xl); overflow: clip; }
-  .team__mark { position: absolute; right: -6%; top: 50%; translate: 0 -50%; width: min(46vw, 520px); height: auto; opacity: .06; pointer-events: none; }
-  .team__inner { position: relative; display: grid; gap: var(--space-md); align-items: center; }
-  .team__title { font-family: var(--font-heading); font-size: clamp(2.2rem, 5vw, 4.2rem); letter-spacing: -.035em; line-height: 1.02; color: var(--navy); font-weight: 500; max-width: 14ch; } .team__title span { color: var(--accent); }
-  .team__body { display: grid; gap: var(--space-sm); justify-items: start; max-width: 28rem; } .team__body p { font-size: var(--text-lg); line-height: 1.55; color: var(--text-secondary); }
-  .team__logo { height: 34px; width: auto; padding: .7rem 1.1rem; box-sizing: content-box; background: var(--grad-brand); border-radius: var(--radius-md); }
-  @media (min-width: 900px) { .team__inner { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
 
   /* Industrias */
   .ind { background: var(--bg-secondary); padding-block: var(--space-xl); }

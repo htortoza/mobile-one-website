@@ -1,0 +1,101 @@
+---
+// src/pages/nosotros.astro — Quiénes somos: Mobile One by DOT Solutions.
+// Fuente: dotsolutions.io (home y /nosotros, revisado 2026-11-30). No inventar cifras:
+// las de DOT viven en TeamDot.astro; Mobile One opera en Chile y Perú.
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/pages/PageHero.astro';
+import Section from '../components/pages/Section.astro';
+import CtaBand from '../components/pages/CtaBand.astro';
+import TeamDot from '../components/TeamDot.astro';
+import { graph, orgSchema, breadcrumbSchema } from '../utils/seo.js';
+
+const pillars = [
+  { t: 'Expertos certificados', d: 'Consultores certificados por SAP y un equipo Partner Gold de SAP Business One.' },
+  { t: 'Soluciones a la medida', d: 'Mobile One se conecta a tu ERP, tu terminal de pago y tu facturación, sin reemplazarlos.' },
+  { t: 'Acompañamiento integral', d: 'El mismo equipo diseña, implementa y da soporte, desde la primera semana.' },
+  { t: 'Resultados medibles', d: 'Ventas, cajas y stock de toda tu red, en vivo desde el panel.' },
+];
+const leaders = [
+  { n: 'Héctor Vera', r: 'Chief Executive Officer' },
+  { n: 'Felipe Machuca', r: 'Chief Operating Officer' },
+  { n: 'Manuel Villavicencio', r: 'Chief Commercial Officer' },
+  { n: 'Benjamin Belfus', r: 'Chief Growth Officer' },
+  { n: 'Cristian Huerta', r: 'Gerente de Retail' },
+  { n: 'Juan Vásquez', r: 'Gerente de SAP' },
+  { n: 'David Miranda', r: 'Gerente de Desarrollo' },
+  { n: 'Luis Felipe', r: 'Gerente de Infraestructura' },
+];
+
+const schemaData = graph(
+  { '@type': 'AboutPage', name: 'Quiénes somos', url: 'https://mobile-one.io/nosotros/', inLanguage: 'es' },
+  orgSchema,
+  breadcrumbSchema([{ label: 'Inicio', href: '/' }, { label: 'Quiénes somos', href: '/nosotros' }]),
+);
+---
+
+<Layout
+  title="Quiénes somos | Mobile One by DOT Solutions"
+  description="Mobile One lo desarrolla DOT Solutions, Partner Gold de SAP Business One con sede en Santiago. Un solo equipo diseña, implementa y da soporte."
+  image="/images/og/home.jpg"
+  schemaData={schemaData}
+>
+  <PageHero
+    crumbs={[{ label: 'Quiénes somos' }]}
+    title="Software de retail hecho por quienes implementan retail"
+    lead="Mobile One lo desarrolla DOT Solutions: el equipo que lleva años conectando tiendas, ERP y medios de pago en Latinoamérica."
+    image="/images/solucion-fila.webp" imageWidth={1400} imageHeight={1057} imageAlt="Vendedora cobrando a una clienta con el POS móvil en la sala de la tienda"
+    ctaText="Agendar demo" ctaHref="/contacto"
+  />
+
+  <TeamDot bg="primary" link={false} />
+
+  <!-- Misión: cita editorial grande, única de esta página. -->
+  <section class="mission">
+    <div class="container mission__inner" data-rv>
+      <p class="mission__kicker">Nuestra misión</p>
+      <p class="mission__quote">Impulsamos eficiencia. <span>Transformamos tu negocio.</span></p>
+      <p class="mission__text">No vendemos software: diseñamos e implementamos la arquitectura que tu empresa necesita para crecer.</p>
+    </div>
+  </section>
+
+  <Section bg="light" title="Cómo trabajamos" intro="Un socio, no un proveedor.">
+    <ol class="step-list">
+      {pillars.map((p) => <li data-rv><h3>{p.t}</h3><p>{p.d}</p></li>)}
+    </ol>
+  </Section>
+
+  <Section title="El equipo" intro="Las personas que lideran DOT Solutions y Mobile One.">
+    <ul class="leaders" role="list">
+      {leaders.map((l) => <li data-rv><strong>{l.n}</strong><span>{l.r}</span></li>)}
+    </ul>
+  </Section>
+
+  <Section bg="light" title="Dónde estamos">
+    <ul class="check-list">
+      <li data-rv>Mobile One opera hoy en <strong>Chile y Perú</strong>, con boleta y factura electrónica en Chile y comprobante electrónico en Perú.</li>
+      <li data-rv>DOT Solutions acompaña e implementa en 8 países de Latinoamérica.</li>
+      <li data-rv>Sede: Av. del Valle Norte 928, oficina 503, Huechuraba, Santiago de Chile.</li>
+    </ul>
+  </Section>
+
+  <CtaBand title="Conversemos con tu catálogo" text="30 minutos con el equipo que implementa Mobile One." />
+</Layout>
+
+<style>
+  /* Solo de esta página: cita de misión y lista de equipo (no se reutilizan). */
+  .mission { background: var(--navy); padding-block: var(--space-xl); }
+  .mission__inner { display: grid; gap: var(--space-sm); max-width: 60rem; }
+  .mission__kicker { font-size: var(--text-sm); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--bg-primary) 70%, transparent); }
+  .mission__quote { font-family: var(--font-heading); font-size: clamp(2.2rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -.04em; font-weight: 500; color: var(--bg-primary); text-wrap: balance; }
+  .mission__quote span { color: color-mix(in srgb, var(--bg-primary) 55%, transparent); }
+  .mission__text { font-size: var(--text-lg); line-height: 1.6; color: color-mix(in srgb, var(--bg-primary) 78%, transparent); max-width: 46ch; }
+  .leaders { list-style: none; padding: 0; display: grid; gap: var(--space-sm); grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .leaders li { display: grid; gap: .2rem; padding-top: var(--space-xs); border-top: 2px solid var(--accent); min-width: 0; }
+  .leaders strong { font-family: var(--font-heading); font-size: var(--text-xl); font-weight: 500; color: var(--navy); letter-spacing: -.01em; }
+  .leaders span { font-size: var(--text-sm); color: var(--text-secondary); }
+  @media (min-width: 900px) { .leaders { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>
+
+<script>
+  import '../scripts/reveal.js';
+</script>
