@@ -18,6 +18,15 @@ const { eyebrow, title, intro, modules = [] } = Astro.props;
   </div>
 
   <div class="container msh__body" data-msh>
+    <!-- Móvil/tablet: pestañas tipo chip en una fila deslizable, justo sobre el visual (lo que se
+         toca y lo que cambia quedan juntos en pantalla). En escritorio se ocultan (display:none,
+         fuera del árbol de accesibilidad) y mandan las pestañas de la lista. -->
+    <div class="msh__chips" role="tablist" aria-label="Módulos de Mobile One" data-chips>
+      {modules.map((m, i) => (
+        <button class="msh__chip" role="tab" type="button" id={`msh-chip-${m.key}`} aria-controls={`msh-panel-${m.key}`}
+          aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-chip={i}>{m.name}</button>
+      ))}
+    </div>
     <div class="msh__list" role="tablist" aria-label="Módulos de Mobile One">
       {modules.map((m, i) => (
         <div class={`msh__item ${i === 0 ? 'is-active' : ''}`} data-item>
@@ -90,6 +99,9 @@ const { eyebrow, title, intro, modules = [] } = Astro.props;
     const order = window.__mshOrder ?? [];
     const items = [...root.querySelectorAll('[data-item]')];
     const tabs = [...root.querySelectorAll('[data-tab]')];
+    const chips = [...root.querySelectorAll('[data-chip]')];
+    const chipRow = root.querySelector('[data-chips]');
+    const mobile = window.matchMedia('(max-width: 1023px)');
     const devs = Object.fromEntries([...root.querySelectorAll('[data-dev]')].map((d) => [d.dataset.dev, d]));
     const screensOf = (name) => [...devs[name].querySelectorAll('.msc')];
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -125,7 +137,10 @@ const { eyebrow, title, intro, modules = [] } = Astro.props;
       current = i;
       const { device, screen, shot } = order[i];
       items.forEach((it, k) => it.classList.toggle('is-active', k === i));
-      tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+      [tabs, chips].forEach((set) => set.forEach((t, k) => { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; }));
+      // Chip activo a la vista dentro de su fila (scroll horizontal de la fila, nunca de la página)
+      const c = chips[i];
+      if (c && chipRow.offsetParent) chipRow.scrollTo({ left: c.offsetLeft - (chipRow.clientWidth - c.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
       Object.entries(devs).forEach(([name, el]) => {
         const on = name === device;
         el.classList.toggle('is-on', on);
@@ -138,7 +153,8 @@ const { eyebrow, title, intro, modules = [] } = Astro.props;
       if (device === 'phone' || device === 'phoneL') screensOf(device).find((s) => s.dataset.screen === screen)?.classList.add('is-on');
     };
     const stop = () => { clearInterval(timer); timer = null; };
-    const play = () => { if (reduce || tookOver || timer) return; timer = setInterval(() => show((current + 1) % order.length), 6500); };
+    // Sin avance automático en móvil: cambiaría la tarjeta mientras se lee.
+    const play = () => { if (reduce || mobile.matches || tookOver || timer) return; timer = setInterval(() => show((current + 1) % order.length), 6500); };
 
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => { tookOver = true; stop(); show(i); });
@@ -148,6 +164,23 @@ const { eyebrow, title, intro, modules = [] } = Astro.props;
         const n = (i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
         show(n); tabs[n].focus();
       });
+    });
+    const go = (n, focus) => { tookOver = true; stop(); show(n); if (focus) focus[n].focus(); };
+    chips.forEach((c, i) => {
+      c.addEventListener('click', () => go(i));
+      c.addEventListener('keydown', (e) => {
+        if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+        e.preventDefault(); go((i + (e.key === 'ArrowRight' ? 1 : -1) + chips.length) % chips.length, chips);
+      });
+    });
+    // Deslizar el visual con el dedo pasa al módulo siguiente/anterior (umbral 40px, solo gesto horizontal)
+    const stage = root.querySelector('[data-stage]');
+    let sx = 0, sy = 0;
+    stage.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; });
+    stage.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!mobile.matches || Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+      go((current + (dx < 0 ? 1 : -1) + order.length) % order.length);
     });
     new IntersectionObserver((e) => (e[0].isIntersecting ? play() : stop()), { threshold: 0.4 }).observe(root.querySelector('[data-stage]'));
     show(0);
@@ -202,7 +235,28 @@ const { eyebrow, title, intro, modules = [] } = Astro.props;
   .msh__detail h3 { font-family: var(--font-heading); font-size: var(--text-xl); letter-spacing: -.02em; line-height: 1.12; font-weight: 500; } .msh__detail p { color: color-mix(in srgb, var(--on-accent) 82%, transparent); line-height: 1.55; }
   .msh__detail ul { list-style: none; display: grid; gap: .4rem; font-size: var(--text-sm); } .msh__detail li { padding-left: 1.3rem; position: relative; } .msh__detail li::before { content: ''; position: absolute; left: 0; top: .5em; width: .6rem; height: .35rem; border-left: 2px solid var(--accent-grad-end); border-bottom: 2px solid var(--accent-grad-end); transform: rotate(-45deg); }
 
+  /* ── Móvil/tablet: chips → visual → tarjeta del módulo activo ──
+     Todo en ~1 pantalla. Las tarjetas se apilan en la misma celda (la más alta fija el alto):
+     cambiar de módulo no mueve nada de lo que está debajo. */
+  .msh__chips { display: flex; gap: .5rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(-1 * var(--container-pad)); padding: 2px var(--container-pad) 4px; }
+  .msh__chips::-webkit-scrollbar { display: none; }
+  .msh__chip { flex: none; scroll-snap-align: center; min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--border); border-radius: var(--radius-full); background: var(--bg-primary); color: var(--navy); font: 500 var(--text-sm) / 1 var(--font-body); cursor: pointer; touch-action: manipulation; transition: background-color .25s, color .25s, border-color .25s; }
+  .msh__chip[aria-selected='true'] { background: var(--grad-brand); border-color: transparent; color: var(--on-accent); }
+  .msh__chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 1023px) {
+    .msh__body { gap: var(--space-sm); }
+    .msh__stage { order: 0; min-height: clamp(260px, 62vw, 420px); touch-action: pan-y; cursor: grab; }
+    .msh__chips { order: -1; }
+    .msh__list { display: grid; order: 1; }
+    .msh__item { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .35s var(--ease-expo), visibility 0s .35s; }
+    .msh__item.is-active { visibility: visible; opacity: 1; transition: opacity .35s var(--ease-expo); }
+    .msh__tab { display: none; }
+    .msh__detail { grid-template-rows: 1fr; }
+    .msh__detail-in { padding: 1.25rem; }
+    .msh__item.is-active .msh__detail-in { padding-bottom: 1.25rem; }
+  }
   @media (min-width: 1024px) {
+    .msh__chips { display: none; }
     .msh__body { grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr); align-items: stretch; }
     .msh__stage { order: 0; min-height: 560px; }
   }
