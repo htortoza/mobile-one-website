@@ -46,6 +46,41 @@ const {
       })();
     </script>
 
+    <!-- Navegación interna: la página nueva SIEMPRE arranca arriba (salvo #ancla o atrás/adelante).
+         En el celular, si se toca un link mientras la página aún se desliza por inercia, ese impulso
+         seguía en la página nueva y la dejaba abajo (incluso en el footer). Se congela el scroll del
+         documento durante la carga (corta la inercia) y se vuelve arriba al hacer el swap. -->
+    <script is:inline>
+      (() => {
+        if (window.__navScrollReset) return; // el ClientRouter puede re-ejecutar scripts del head
+        window.__navScrollReset = true;
+        const root = document.documentElement;
+        let type = 'push', t = 0;
+        const release = () => { clearTimeout(t); root.style.overflow = ''; };
+        document.addEventListener('astro:before-preparation', (e) => {
+          type = e.navigationType;
+          if (type === 'traverse') return;
+          root.style.overflow = 'hidden';
+          t = setTimeout(release, 4000); // respaldo si la navegación se cancela
+        });
+        // Inercia del trackpad (macOS): sigue enviando eventos de rueda ~1s después del clic y
+        // bajaba la página nueva. Se ignoran hasta que la ráfaga se corta (150ms sin eventos, tope 1s).
+        let swallow = false, idle = 0, cap = 0;
+        window.addEventListener('wheel', (e) => {
+          if (!swallow) return;
+          e.preventDefault();
+          clearTimeout(idle); idle = setTimeout(() => { swallow = false; }, 150);
+        }, { passive: false });
+        document.addEventListener('astro:after-swap', () => {
+          release();
+          if (type === 'traverse' || location.hash) return;
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          swallow = true; clearTimeout(cap); cap = setTimeout(() => { swallow = false; }, 1000);
+          idle = setTimeout(() => { swallow = false; }, 150);
+        });
+      })();
+    </script>
+
     <!-- View Transitions: fade suave entre páginas (Astro 5) -->
     <ClientRouter />
 
@@ -82,6 +117,16 @@ const {
       // Registrar plugin una sola vez a nivel de módulo
       gsap.registerPlugin(ScrollTrigger);
 
+      // Un refresh nunca debe mover a la persona de donde está. Tras navegar desde el menú móvil,
+      // ScrollTrigger.refresh() reaplicaba la posición de la página anterior y la nueva (más
+      // corta) quedaba al final, en el footer. Se guarda la posición y se repone si cambió.
+      const refresh = () => {
+        const y = window.scrollY;
+        ScrollTrigger.clearScrollMemory();
+        ScrollTrigger.refresh();
+        if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+      };
+
       // Interruptor de scroll suave. false = scroll nativo del navegador (prueba pedida por el
       // usuario, 2026-12-01). Los componentes que usan window.__lenis ya caen a scroll nativo.
       const SMOOTH_SCROLL = false;
@@ -91,8 +136,8 @@ const {
 
       function init() {
         if (!SMOOTH_SCROLL) {
-          document.fonts?.ready?.then(() => ScrollTrigger.refresh());
-          window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+          document.fonts?.ready?.then(refresh);
+          window.addEventListener('load', refresh, { once: true });
           return;
         }
         lenis = new Lenis({
@@ -123,8 +168,8 @@ const {
         // siguiente arranca "adelantado/atrasado" respecto al scroll real.
         // Se refresca atado a eventos reales de carga, nunca a un timeout
         // arbitrario (un refresh a mitad de un pin activo rompe el layout).
-        document.fonts?.ready?.then(() => ScrollTrigger.refresh());
-        window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+        document.fonts?.ready?.then(refresh);
+        window.addEventListener('load', refresh, { once: true });
       }
 
       // Antes del swap: destruir Lenis y matar todos los ScrollTriggers

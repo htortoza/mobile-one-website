@@ -11,12 +11,15 @@ import FaqList from '../components/pages/FaqList.astro';
 import CtaBand from '../components/pages/CtaBand.astro';
 import Button from '../components/Button.astro';
 import { withBase } from '../utils/base.js';
-import { graph, orgSchema, breadcrumbSchema, faqSchema } from '../utils/seo.js';
+import { graph, orgSchema, softwareSchema, breadcrumbSchema, faqSchema, PLANS, APP_ID } from '../utils/seo.js';
+
+// Precio con coma decimal (es-CL), leído de la fuente única PLANS (seo.js)
+const uf = (name) => PLANS.find((p) => p.name === name).price.toLocaleString('es-CL');
 
 const plans = [
-  { id: 'digital', name: 'Digital', for: 'Para tiendas que cobran en caja.', price: '1,3', cta: 'Probar 30 días gratis',
+  { id: 'digital', name: 'Digital', for: 'Para tiendas que cobran en caja.', price: uf('Digital'), cta: 'Probar 30 días gratis',
     items: ['Caja de pago web, también sin internet', 'Panel web con ventas en vivo y reportes', 'Boleta y factura electrónica', 'Cobro integrado con tu terminal', 'Promociones automáticas', 'Recepción de mercadería'] },
-  { id: 'estandar', name: 'Estándar', for: 'Para vender en la sala y en línea.', price: '1,9', cta: 'Probar 30 días gratis', featured: true,
+  { id: 'estandar', name: 'Estándar', for: 'Para vender en la sala y en línea.', price: uf('Estándar'), cta: 'Probar 30 días gratis', featured: true,
     lead: 'Todo lo de Digital, más:',
     items: ['POS móvil: vende y cobra en la sala desde el terminal', 'E-commerce'], soon: ['E-commerce'] },
   { id: 'enterprise', name: 'Enterprise', for: 'Para cadenas, holdings y retail con ERP.', cta: 'Hablar con ventas',
@@ -61,8 +64,9 @@ const faqs = [
 ];
 
 const schemaData = graph(
-  { '@type': 'WebPage', name: 'Precios', url: 'https://mobile-one.io/precios/', inLanguage: 'es' },
+  { '@type': 'WebPage', name: 'Precios de Mobile One', url: 'https://mobile-one.io/precios/', inLanguage: 'es', about: { '@id': APP_ID } },
   orgSchema,
+  softwareSchema,
   breadcrumbSchema([{ label: 'Inicio', href: '/' }, { label: 'Precios', href: '/precios' }]),
   faqSchema(faqs),
 );

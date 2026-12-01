@@ -1,6 +1,6 @@
 // src/utils/seo.js — helpers de datos estructurados (JSON-LD).
 // Reglas: solo datos verificables (nada de ratings, precios ni reseñas inventadas: Google
-// penaliza el marcado engañoso). Las URLs van con barra final = canonical real del sitio.
+// penaliza el marcado engañoso). Los precios de PLANS son los publicados en /precios. Las URLs van con barra final = canonical real del sitio.
 const SITE = 'https://mobile-one.io';
 const url = (href = '/') => SITE + (href.endsWith('/') ? href : `${href}/`).replace(/\/+$/, '/');
 
@@ -19,6 +19,28 @@ export const orgSchema = {
   areaServed: [{ '@type': 'Country', name: 'Chile' }, { '@type': 'Country', name: 'Perú' }],
   parentOrganization: { '@type': 'Organization', name: 'DOT Solutions', url: 'https://dotsolutions.io' },
 };
+
+// Planes publicados en /precios (Chile, por POS, al mes, + IVA). CLF = Unidad de Fomento (ISO 4217).
+// Fuente única: /precios y este esquema leen de aquí. Enterprise no tiene precio publicado.
+export const PLANS = [
+  { name: 'Digital', price: 1.3, desc: 'Caja de pago, panel web, boleta y factura electrónica, cobro integrado, promociones y recepción de mercadería.' },
+  { name: 'Estándar', price: 1.9, desc: 'Todo lo de Digital más POS móvil para vender y cobrar en la sala. E-commerce próximamente.' },
+];
+const offers = PLANS.map((p) => ({
+  '@type': 'Offer',
+  name: `Plan ${p.name}`,
+  description: p.desc,
+  url: `${SITE}/precios/`,
+  areaServed: { '@type': 'Country', name: 'Chile' },
+  priceSpecification: {
+    '@type': 'UnitPriceSpecification',
+    price: p.price,
+    priceCurrency: 'CLF',
+    valueAddedTaxIncluded: false,
+    unitText: 'POS al mes',
+    referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+  },
+}));
 
 export const softwareSchema = {
   '@type': 'SoftwareApplication',
@@ -46,6 +68,7 @@ export const softwareSchema = {
   areaServed: [{ '@type': 'Country', name: 'Chile' }, { '@type': 'Country', name: 'Perú' }],
   publisher: { '@id': ORG_ID },
   image: `${SITE}/images/og/producto.jpg`,
+  offers,
 };
 
 export const websiteSchema = {

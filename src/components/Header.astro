@@ -368,6 +368,7 @@ const ICON_HEADSET = 'M4 13v-2a8 8 0 0 1 16 0v2|M3 13h4v6H4.5A1.5 1.5 0 0 1 3 17
   const closeSoon = () => { if (!frozen && openItem && !hideT) hideT = setTimeout(close, 80); };
   const sync = (target) => {
     if (frozen) return;
+    if (!armed) { if (!target?.closest?.('.nav-item')) armed = true; return; }
     const item = target?.closest?.('.nav-item');
     const link = item && target.closest('.dd__link, .dd__all');
     link ? setHot(link) : item ? clearHotSoon() : setHot(null);
@@ -383,15 +384,16 @@ const ICON_HEADSET = 'M4 13v-2a8 8 0 0 1 16 0v2|M3 13h4v6H4.5A1.5 1.5 0 0 1 3 17
   // Congelar desde que empieza la navegación hasta que la View Transition TERMINA
   // (viewTransition.finished, que Astro expone en before-swap). Descongelar antes —p. ej. en
   // page-load— falla: la transición sigue activa, el hit-test devuelve <html> y el menú se cierra.
-  let vtDone = Promise.resolve();
-  document.addEventListener('astro:before-preparation', () => { frozen = true; });
+  // Al navegar el mega-menú se CIERRA (pedido del usuario) y no se reabre solo por quedar el
+  // puntero encima: queda "desarmado" hasta que el puntero salga del menú y vuelva a entrar.
+  let vtDone = Promise.resolve(), armed = true;
+  document.addEventListener('astro:before-preparation', () => { close(); armed = false; frozen = true; });
   document.addEventListener('astro:before-swap', (e) => { vtDone = e.viewTransition?.finished ?? Promise.resolve(); });
   document.addEventListener('astro:page-load', () => {
     syncCurrent();
     onScroll();
     vtDone.catch(() => {}).finally(() => {
       frozen = false;
-      if (px >= 0) sync(document.elementFromPoint(px, py));
     });
   });
 

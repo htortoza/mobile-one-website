@@ -30,6 +30,8 @@ h1, h2, h3, h4, h5, h6 {
 
 }
 img, svg, video { max-width: 100%; }
+/* Anclas (#seccion): el título no queda tapado por el header fijo */
+[id] { scroll-margin-top: 88px; }
 
 /* ─── CONTRATO: Variables que la Fábrica manipula ─────────── */
 :root {
