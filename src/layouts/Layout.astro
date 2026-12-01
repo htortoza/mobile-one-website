@@ -82,10 +82,19 @@ const {
       // Registrar plugin una sola vez a nivel de módulo
       gsap.registerPlugin(ScrollTrigger);
 
+      // Interruptor de scroll suave. false = scroll nativo del navegador (prueba pedida por el
+      // usuario, 2026-12-01). Los componentes que usan window.__lenis ya caen a scroll nativo.
+      const SMOOTH_SCROLL = false;
+
       let lenis: InstanceType<typeof Lenis> | undefined;
       let rafCallback: ((time: number) => void) | undefined;
 
       function init() {
+        if (!SMOOTH_SCROLL) {
+          document.fonts?.ready?.then(() => ScrollTrigger.refresh());
+          window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+          return;
+        }
         lenis = new Lenis({
           duration: 1.2,
           easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
