@@ -1,0 +1,210 @@
+---
+// src/pages/precios.astro — Planes y precios (Chile).
+// Fuente: doc interno "Mobile One: cómo se vende" (decidido 2026-12-01). Reglas:
+// - Solo Chile; Perú sin precio publicado por ahora. Pago anual en standby: no mostrarlo.
+// - E-commerce es roadmap: siempre "Próximamente", nunca como disponible.
+// - Enterprise sin precio: va al formulario de contacto.
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/pages/PageHero.astro';
+import Section from '../components/pages/Section.astro';
+import FaqList from '../components/pages/FaqList.astro';
+import CtaBand from '../components/pages/CtaBand.astro';
+import Button from '../components/Button.astro';
+import { withBase } from '../utils/base.js';
+import { graph, orgSchema, breadcrumbSchema, faqSchema } from '../utils/seo.js';
+
+const plans = [
+  { id: 'digital', name: 'Digital', for: 'Para tiendas que cobran en caja.', price: '1,3', cta: 'Probar 30 días gratis',
+    items: ['Caja de pago web, también sin internet', 'Panel web con ventas en vivo y reportes', 'Boleta y factura electrónica', 'Cobro integrado con tu terminal', 'Promociones automáticas', 'Recepción de mercadería'] },
+  { id: 'estandar', name: 'Estándar', for: 'Para vender en la sala y en línea.', price: '1,9', cta: 'Probar 30 días gratis', featured: true,
+    lead: 'Todo lo de Digital, más:',
+    items: ['POS móvil: vende y cobra en la sala desde el terminal', 'E-commerce'], soon: ['E-commerce'] },
+  { id: 'enterprise', name: 'Enterprise', for: 'Para cadenas, holdings y retail con ERP.', cta: 'Hablar con ventas',
+    lead: 'Todo, configurable para tu operación:',
+    items: ['Multitienda con stock y ventas compartidos', 'Holdings: varias empresas en un panel', 'Funciones activadas por tienda o empresa', 'Pasillo infinito: stock de toda la red'] },
+];
+
+const included = [
+  { t: 'Usuarios ilimitados', d: 'Sin costo por vendedor ni por cajero.' },
+  { t: 'Productos sin límite', d: 'Sin tope de productos al mes.' },
+  { t: 'Implementación sin costo', d: 'Te acompañamos en la puesta en marcha.' },
+  { t: 'Caja incluida', d: 'La caja de pago viene en todos los planes.' },
+  { t: '30 días de prueba gratis', d: 'Pruébalo con tu catálogo antes de pagar.' },
+  { t: 'Sin permanencia', d: 'Te das de baja cualquier mes.' },
+];
+
+// Tabla de comparación. true = incluido, 'soon' = próximamente, false = no incluido.
+const rows = [
+  { k: 'Caja de pago web', v: [true, true, true] },
+  { k: 'Panel web y reportes', v: [true, true, true] },
+  { k: 'Boleta y factura electrónica', v: [true, true, true] },
+  { k: 'Cobro integrado con el terminal', v: [true, true, true] },
+  { k: 'Promociones automáticas', v: [true, true, true] },
+  { k: 'Recepción de mercadería', v: [true, true, true] },
+  { k: 'POS móvil', v: [false, true, true] },
+  { k: 'E-commerce', v: [false, 'soon', 'soon'] },
+  { k: 'Pasillo infinito', v: [false, false, true] },
+  { k: 'Multitienda', v: [false, false, true] },
+  { k: 'Holdings y funciones por empresa', v: [false, false, true] },
+];
+
+const faqs = [
+  { q: '¿Cómo se cobra Mobile One?', a: 'Por POS, al mes. Digital cuesta 1,3 UF + IVA y Estándar 1,9 UF + IVA por cada POS. Enterprise se cotiza según tu operación.' },
+  { q: '¿Puedo contratar solo el POS móvil?', a: 'Sí. El POS móvil se puede contratar solo, sin sumar cajas.' },
+  { q: '¿Tiene costo la implementación?', a: 'No. La implementación no tiene costo en ningún plan.' },
+  { q: '¿Hay prueba gratis?', a: 'Sí, 30 días. Y sin contrato de permanencia: te das de baja cualquier mes.' },
+  { q: '¿La integración con mi ERP está incluida?', a: 'Las integraciones con SAP Business One, Retail Pro y Retail Pro Prism se trabajan con un presupuesto personalizado, en cualquier plan.' },
+  { q: '¿Incluye equipos?', a: 'No. El terminal de pago lo entrega tu proveedor de pagos y el equipo de caja se cotiza aparte.' },
+  { q: '¿Y si quiero sumar otra tienda?', a: 'Lo evaluamos contigo: según tu operación puede convenir sumar POS o pasar a Enterprise, que incluye multitienda.' },
+  { q: '¿Cuándo me conviene Enterprise?', a: 'Si tienes más de una empresa, trabajas con un ERP o manejas muchos productos. Escríbenos y lo armamos a tu medida.' },
+  { q: '¿Tienen precios para Perú?', a: 'Mobile One opera en Perú, pero por ahora los precios se cotizan directamente. Escríbenos.' },
+];
+
+const schemaData = graph(
+  { '@type': 'WebPage', name: 'Precios', url: 'https://mobile-one.io/precios/', inLanguage: 'es' },
+  orgSchema,
+  breadcrumbSchema([{ label: 'Inicio', href: '/' }, { label: 'Precios', href: '/precios' }]),
+  faqSchema(faqs),
+);
+---
+
+<Layout
+  title="Precios | Mobile One POS para retail"
+  description="Planes de Mobile One en Chile: Digital desde 1,3 UF + IVA y Estándar 1,9 UF + IVA al mes por POS. Usuarios ilimitados, implementación sin costo y 30 días gratis."
+  image="/images/og/home.jpg"
+  schemaData={schemaData}
+>
+  <PageHero
+    crumbs={[{ label: 'Precios' }]}
+    title="Un precio por POS. Todo lo demás, incluido."
+    lead="Usuarios ilimitados, productos sin límite e implementación sin costo. Pruébalo 30 días gratis y sin permanencia."
+  />
+
+  <section class="plans" aria-label="Planes">
+    <div class="container">
+      <ul class="plans__grid" role="list">
+        {plans.map((p) => (
+          <li class={`plan ${p.featured ? 'plan--featured' : ''}`} data-rv>
+            {p.featured && <span class="plan__badge">Recomendado</span>}
+            <h2 class="plan__name">{p.name}</h2>
+            <p class="plan__for">{p.for}</p>
+            <div class="plan__price">
+              {p.price ? (
+                <><strong>{p.price} UF</strong><span>+ IVA al mes<br />por POS</span></>
+              ) : (
+                <strong class="plan__quote">A tu medida</strong>
+              )}
+            </div>
+            <Button href={withBase('/contacto')} variant={p.featured ? 'primary' : 'ghost'} block track={`precios-${p.id}`}>{p.cta}</Button>
+            {p.lead && <p class="plan__lead">{p.lead}</p>}
+            <ul class="plan__list" role="list">
+              {p.items.map((it) => (
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7" /></svg>
+                  <span>{it}{p.soon?.includes(it) && <em class="soon">Próximamente</em>}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+      <p class="plans__note" data-rv>Precios en Chile, en UF + IVA, por POS al mes. Las integraciones con ERP se cotizan aparte.</p>
+    </div>
+  </section>
+
+  <Section bg="light" title="Incluido en todos los planes">
+    <ul class="incl" role="list">
+      {included.map((i) => <li data-rv><strong>{i.t}</strong><span>{i.d}</span></li>)}
+    </ul>
+  </Section>
+
+  <Section title="Compara los planes">
+    <div class="cmp" data-rv>
+      <table>
+        <caption class="sr-only">Qué incluye cada plan de Mobile One</caption>
+        <thead>
+          <tr><th scope="col">Función</th>{plans.map((p) => <th scope="col" class={p.featured ? 'is-featured' : ''}>{p.name}</th>)}</tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <th scope="row">{r.k}</th>
+              {r.v.map((v, i) => (
+                <td class={plans[i].featured ? 'is-featured' : ''}>
+                  {v === true && <svg class="ok" viewBox="0 0 24 24" role="img" aria-label="Incluido"><path d="M5 12.5 10 17 19 7" /></svg>}
+                  {v === 'soon' && <em class="soon" title="Próximamente">Pronto</em>}
+                  {v === false && <span class="no" aria-label="No incluido">—</span>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section bg="light" title="Se cotiza aparte">
+    <ul class="incl incl--two" role="list">
+      <li data-rv><strong>Integraciones</strong><span>SAP Business One, Retail Pro y Retail Pro Prism, con un presupuesto personalizado para tu operación.</span></li>
+      <li data-rv><strong>Equipos</strong><span>El terminal lo entrega tu proveedor de pagos y el equipo de caja se cotiza aparte.</span></li>
+    </ul>
+  </Section>
+
+  <Section title="Preguntas frecuentes">
+    <FaqList items={faqs} />
+  </Section>
+
+  <CtaBand title="Pruébalo 30 días con tu catálogo" text="Sin costo de implementación y sin permanencia." ctaText="Empezar prueba gratis" />
+</Layout>
+
+<style>
+  .plans { background: var(--bg-primary); padding-block: var(--space-md) var(--space-xl); }
+  .plans__grid { list-style: none; padding: 0; display: grid; gap: var(--space-sm); }
+  @media (min-width: 900px) { .plans__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } }
+  .plan { position: relative; display: grid; gap: var(--space-sm); align-content: start; padding: 1.75rem 1.5rem; background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: transform .3s ease, box-shadow .3s ease; }
+  .plan:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--navy) 45%, transparent); }
+  .plan--featured { border: 2px solid var(--accent); box-shadow: 0 22px 44px -24px color-mix(in srgb, var(--accent-grad-start) 70%, transparent); }
+  .plan__badge { position: absolute; top: -.8rem; left: 1.5rem; padding: .25rem .7rem; border-radius: 999px; background: var(--grad-brand); color: var(--on-accent); font-size: var(--text-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .plan__name { font-family: var(--font-heading); font-size: var(--text-2xl, 1.8rem); font-weight: 500; letter-spacing: -.02em; color: var(--navy); }
+  .plan__for { color: var(--text-secondary); margin-top: -.5rem; }
+  .plan__price { display: flex; align-items: flex-end; gap: .6rem; min-height: 3.6rem; }
+  .plan__price strong { font-family: var(--font-heading); font-size: clamp(2.4rem, 5vw, 3.2rem); line-height: 1; letter-spacing: -.04em; font-weight: 500; color: var(--navy); }
+  .plan--featured .plan__price strong { color: var(--accent); }
+  .plan__price span { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.3; padding-bottom: .2rem; }
+  .plan__price .plan__quote { font-size: clamp(1.9rem, 4vw, 2.4rem); }
+  .plan__lead { font-size: var(--text-sm); font-weight: 600; color: var(--navy); margin-top: var(--space-xs); }
+  .plan__list { list-style: none; padding: 0; display: grid; gap: .6rem; }
+  .plan__list li { display: grid; grid-template-columns: 20px 1fr; gap: .6rem; align-items: start; color: var(--text-secondary); line-height: 1.45; }
+  .plan__list svg, .cmp .ok { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .soon { display: inline-block; margin-left: .4rem; padding: .1rem .5rem; border-radius: 999px; font-style: normal; font-size: var(--text-xs); font-weight: 600; color: var(--navy); background: color-mix(in srgb, var(--accent) 12%, var(--bg-primary)); white-space: nowrap; }
+  .plans__note { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--text-secondary); }
+
+  .incl { list-style: none; padding: 0; display: grid; gap: var(--space-sm); grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .incl li { display: grid; gap: .3rem; padding: 1.25rem; background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius-lg); transition: transform .3s ease; }
+  .incl li:hover { transform: translateY(-3px); }
+  .incl strong { font-family: var(--font-heading); font-size: var(--text-lg); font-weight: 500; color: var(--navy); }
+  .incl span { color: var(--text-secondary); line-height: 1.5; }
+  @media (min-width: 900px) { .incl--two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* Cabe en 360px sin scroll lateral: columnas de íconos angostas */
+  .cmp table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .cmp thead th:first-child { width: 34%; }
+  .cmp thead th { padding-inline: .25rem; }
+  .cmp th, .cmp td { padding: .8rem .5rem; border-bottom: 1px solid var(--border); text-align: center; }
+  .cmp tbody tr:last-child > * { border-bottom: 0; }
+  .cmp thead th { font-size: var(--text-xs); font-weight: 600; color: var(--navy); background: var(--bg-secondary); }
+  .cmp thead th.is-featured { background: var(--grad-brand); color: var(--on-accent); }
+  .cmp tbody th { text-align: left; font-weight: 500; color: var(--navy); }
+  .cmp td.is-featured { background: color-mix(in srgb, var(--accent) 5%, var(--bg-primary)); }
+  .cmp .ok { display: inline-block; vertical-align: middle; }
+  .cmp .soon { margin: 0; white-space: normal; padding: .1rem .35rem; font-size: .65rem; }
+  .cmp tbody th { padding-left: 1rem; font-size: var(--text-sm); }
+  @media (min-width: 720px) { .cmp th, .cmp td { padding: .85rem 1rem; } .cmp thead th { font-size: var(--text-sm); } .cmp tbody th { font-size: var(--text-base); } .cmp .soon { font-size: var(--text-xs); } }
+  .cmp .no { color: color-mix(in srgb, var(--text-secondary) 55%, transparent); }
+
+  @media (prefers-reduced-motion: reduce) { .plan, .incl li { transition: none; } .plan:hover, .incl li:hover { transform: none; } }
+</style>
+
+<script>
+  import '../scripts/reveal.js';
+</script>

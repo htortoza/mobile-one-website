@@ -244,7 +244,7 @@ const ICONS = {
      respecto al 2xl original (era excesivo). */
   .contact {
     position: relative;
-    padding-block: 24px;
+    padding-block: var(--space-md);
     background: var(--accent-gradient);
     overflow: hidden;
   }
@@ -269,7 +269,10 @@ const ICONS = {
     background-color: color-mix(in srgb, var(--on-accent) 90%, transparent);
     border: 1px solid var(--on-accent);
     border-radius: var(--radius-lg);
-    padding: 36px;
+    /* .container + panel en el mismo nodo: el panel deja el margen lateral del sitio */
+    width: calc(100% - 2 * var(--container-pad));
+    max-width: calc(var(--container-max) - 2 * var(--container-pad));
+    padding: var(--space-md);
   }
 
   /* ── Columna info ── */
@@ -348,7 +351,7 @@ const ICONS = {
     background-color: var(--bg-secondary);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    padding: 28px;
+    padding: var(--space-md);
     box-shadow: var(--shadow-md);
   }
   .contact__form-note { margin-bottom: var(--space-md); }

@@ -64,7 +64,7 @@ const { eyebrow, headline, subheadline } = Astro.props;
 <style>
   .phero2 {
     position: relative;
-    padding-block: var(--space-xl) var(--space-2xl);
+    padding-block: var(--space-xl);
     background-color: var(--bg-primary);
     overflow: hidden;
   }
@@ -88,7 +88,6 @@ const { eyebrow, headline, subheadline } = Astro.props;
     text-align: center;
     width: 100%;
     margin-inline: auto;
-    margin-bottom: var(--space-xl);
   }
   .phero2__eyebrow { font-size: var(--text-sm); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
   .phero2__headline {
@@ -106,6 +105,8 @@ const { eyebrow, headline, subheadline } = Astro.props;
   }
   .phero2__word-outer { overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
   .phero2__break { flex-basis: 100%; height: 0; }
+  /* Móvil: sin cortes forzados, el titular fluye (evita una "y" sola en su línea) */
+  @media (max-width: 799px) { .phero2__break { display: none; } }
   .phero2__word { display: block; }
   .phero2__word--accent { color: var(--accent); }
   .phero2__word--navy { color: var(--accent-hover); }

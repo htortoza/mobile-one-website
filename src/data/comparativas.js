@@ -15,7 +15,7 @@
 const MO = {
   para: 'Retail con varias tiendas: moda, electrónica, multitienda y retail con ERP.',
   paises: 'Chile y Perú.',
-  precio: 'Según tu operación. Se cotiza en una demo.', // DATO PENDIENTE: confirmar modelo de precio con comercial
+  precio: 'Desde 1,3 UF + IVA al mes por POS en Chile, con usuarios ilimitados, implementación sin costo y 30 días gratis. Enterprise se cotiza.',
   equipo: 'POS móvil para vender en la sala, y caja fija con pantalla táctil para el mostrador, que funciona sin el POS móvil.',
   offline: 'Sí, en la caja de pago instalada: sigue vendiendo y facturando sin internet, y sincroniza al volver. El POS móvil necesita conexión.',
   cobro: 'Con el terminal que ya usas: Transbank, Getnet o Mercado Pago en Chile; Niubiz o Mercado Pago en Perú.',
@@ -70,7 +70,7 @@ export const comparativas = [
     faqs: [
       { q: '¿Cuál es una buena alternativa a Bsale para retail con ERP?', a: 'Mobile One es un POS móvil y caja de pago pensado para retail con varias tiendas, integrado a SAP Business One, Retail Pro y Retail Pro Prism, en Chile y Perú.' },
       { q: '¿Cuánto cuesta Bsale?', a: 'Según su sitio (revisado en noviembre de 2026), en Chile el plan con punto de venta parte en 1,9 UF + IVA al mes con una sucursal, y cada sucursal adicional cuesta 1 UF + IVA. En Perú parte en S/233 al mes.' },
-      { q: '¿Cuánto cuesta Mobile One?', a: 'Depende de tu operación: número de tiendas, terminales e integraciones. Lo cotizamos en una demo de 30 minutos.' },
+      { q: '¿Cuánto cuesta Mobile One?', a: 'En Chile, desde 1,3 UF + IVA al mes por POS (plan Digital) y 1,9 UF + IVA con POS móvil (plan Estándar). Usuarios ilimitados, implementación sin costo y 30 días de prueba gratis. Enterprise se cotiza.' },
       { q: '¿Mobile One se integra con SAP Business One?', a: 'Sí. Consulta el stock en SAP Business One y registra cada venta en el ERP, sin doble digitación.' },
     ],
     sources: [
@@ -124,7 +124,7 @@ export const comparativas = [
     faqs: [
       { q: '¿Cuál es una alternativa a relBase para retail con varias tiendas?', a: 'Mobile One: POS móvil y caja de pago con stock de toda la red, integrado a SAP Business One, Retail Pro y Retail Pro Prism, en Chile y Perú.' },
       { q: '¿Cuánto cuesta relBase?', a: 'Según su sitio (revisado en noviembre de 2026), desde 1 UF + IVA al mes con una sucursal, y 0,5 UF por cada sucursal adicional.' },
-      { q: '¿Cuánto cuesta Mobile One?', a: 'Depende de tu operación: número de tiendas, terminales e integraciones. Lo cotizamos en una demo de 30 minutos.' },
+      { q: '¿Cuánto cuesta Mobile One?', a: 'En Chile, desde 1,3 UF + IVA al mes por POS (plan Digital) y 1,9 UF + IVA con POS móvil (plan Estándar). Usuarios ilimitados, implementación sin costo y 30 días de prueba gratis. Enterprise se cotiza.' },
       { q: '¿Mobile One cobra con Transbank y Getnet?', a: 'Sí. Cobra con el terminal que ya usas: Transbank, Getnet o Mercado Pago en Chile, y Niubiz o Mercado Pago en Perú.' },
     ],
     sources: [
@@ -176,7 +176,7 @@ export const comparativas = [
     faqs: [
       { q: '¿Cuál es una alternativa a Tivendo si uso SAP Business One?', a: 'Mobile One es un POS móvil y caja de pago integrado a SAP Business One, Retail Pro y Retail Pro Prism, para retail en Chile y Perú.' },
       { q: '¿Cuánto cuesta Tivendo?', a: 'Según el sitio de Defontana (revisado en noviembre de 2026), en Chile desde 2 UF + IVA al mes, y la conexión con el ERP Defontana suma 1 UF.' },
-      { q: '¿Cuánto cuesta Mobile One?', a: 'Depende de tu operación: número de tiendas, terminales e integraciones. Lo cotizamos en una demo de 30 minutos.' },
+      { q: '¿Cuánto cuesta Mobile One?', a: 'En Chile, desde 1,3 UF + IVA al mes por POS (plan Digital) y 1,9 UF + IVA con POS móvil (plan Estándar). Usuarios ilimitados, implementación sin costo y 30 días de prueba gratis. Enterprise se cotiza.' },
       { q: '¿Mobile One reemplaza mi ERP?', a: 'No. Mobile One se conecta a tu ERP y no lo reemplaza: consulta el stock y registra las ventas.' },
     ],
     sources: [
@@ -225,7 +225,7 @@ export const comparativas = [
     faqs: [
       { q: '¿Lightspeed funciona en Chile y Perú?', a: 'Según su sitio (revisado en noviembre de 2026), en Chile y Perú ofrece sus servicios a través de socios.' },
       { q: '¿Cuál es una alternativa local a Lightspeed?', a: 'Mobile One: POS móvil y caja de pago para retail en Chile y Perú, con documentos electrónicos locales, terminales locales e integración con SAP Business One y Retail Pro.' },
-      { q: '¿Cuánto cuesta Mobile One?', a: 'Depende de tu operación: número de tiendas, terminales e integraciones. Lo cotizamos en una demo de 30 minutos.' },
+      { q: '¿Cuánto cuesta Mobile One?', a: 'En Chile, desde 1,3 UF + IVA al mes por POS (plan Digital) y 1,9 UF + IVA con POS móvil (plan Estándar). Usuarios ilimitados, implementación sin costo y 30 días de prueba gratis. Enterprise se cotiza.' },
     ],
     sources: [
       { label: 'Lightspeed México: presencia por socios', url: 'https://www.lightspeedhq.com/mx/' },
@@ -271,7 +271,7 @@ export const comparativas = [
     faqs: [
       { q: '¿Shopify POS emite boleta electrónica en Chile?', a: 'No de forma nativa: se hace con apps de terceros de su App Store (revisado en noviembre de 2026).' },
       { q: '¿Shopify Payments funciona en Chile o Perú?', a: 'Según el centro de ayuda de Shopify (revisado en noviembre de 2026), no está disponible en esos países y se necesita un proveedor de pagos externo.' },
-      { q: '¿Cuánto cuesta Mobile One?', a: 'Depende de tu operación: número de tiendas, terminales e integraciones. Lo cotizamos en una demo de 30 minutos.' },
+      { q: '¿Cuánto cuesta Mobile One?', a: 'En Chile, desde 1,3 UF + IVA al mes por POS (plan Digital) y 1,9 UF + IVA con POS móvil (plan Estándar). Usuarios ilimitados, implementación sin costo y 30 días de prueba gratis. Enterprise se cotiza.' },
     ],
     sources: [
       { label: 'Shopify Chile: precios de POS', url: 'https://www.shopify.com/cl/pos/precios' },

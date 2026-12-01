@@ -77,7 +77,7 @@
 /* Grupo de botones: fila que envuelve; en móvil se apila a ancho completo */
 .btn-group { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 @media (max-width: 480px) {
-  .btn-group { flex-direction: column; }
+  .btn-group { flex-direction: column; width: 100%; justify-self: stretch; align-self: stretch; }
   .btn-group > .btn { width: 100%; }
 }
 

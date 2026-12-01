@@ -21,7 +21,7 @@ const LIVE_ROUTES = new Set([
   '/recursos/industrias/belleza-y-cosmetica', '/recursos/industrias/deporte-y-outdoor',
   '/recursos/industrias/hogar-y-decoracion', '/recursos/industrias/opticas-y-accesorios',
   '/comparativas', '/soluciones/pos-para-sap-business-one', '/soluciones/pos-movil-para-retail',
-  '/soluciones/pos-para-tiendas-de-ropa', '/herramientas/calculadora-ventas-perdidas', '/nosotros',
+  '/soluciones/pos-para-tiendas-de-ropa', '/herramientas/calculadora-ventas-perdidas', '/nosotros', '/precios',
 ]);
 const isLive = (href) => LIVE_ROUTES.has(href);
 
@@ -47,6 +47,7 @@ const allColumns = [
     title: 'Compañía',
     links: [
       { label: 'Quiénes somos', href: '/nosotros' },
+      { label: 'Precios', href: '/precios' },
       { label: 'Recursos', href: '/recursos' },
       { label: 'Comparativas', href: '/comparativas' },
       { label: 'Calculadora de filas (gratis)', href: '/herramientas/calculadora-ventas-perdidas' },

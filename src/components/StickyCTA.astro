@@ -179,12 +179,18 @@ const orderUrl = withBase(site.orderUrl ?? '#');
     100% { box-shadow: var(--shadow-lg), 0 0 0 18px color-mix(in srgb, var(--accent) 0%, transparent); }
   }
 
+  /* Móvil: CTA y "volver arriba" comparten una sola fila al pie (antes el botón flotaba
+     sobre el contenido y tapaba texto a la derecha). */
   @media (max-width: 640px) {
     .sticky-cta {
-      left: var(--space-md);
-      right: var(--space-md);
+      left: var(--container-pad);
+      right: calc(var(--container-pad) + 48px + var(--space-xs));
+      bottom: var(--space-sm);
+      min-height: 48px;
+      padding-block: 0;
       justify-content: center;
     }
+    .back-top, .back-top.is-low { right: var(--container-pad); bottom: var(--space-sm); }
   }
 
   @media (prefers-reduced-motion: reduce) {
