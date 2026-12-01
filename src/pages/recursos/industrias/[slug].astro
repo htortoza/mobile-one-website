@@ -9,7 +9,7 @@ import FaqList from '../../../components/pages/FaqList.astro';
 import CtaBand from '../../../components/pages/CtaBand.astro';
 import { withBase } from '../../../utils/base.js';
 import { graph, faqSchema, breadcrumbSchema, orgSchema } from '../../../utils/seo.js';
-import { industrias } from '../../../data/industrias.js';
+import { industrias, ICONS } from '../../../data/industrias.js';
 
 export function getStaticPaths() {
   return industrias.map((ind) => ({ params: { slug: ind.slug }, props: { ind } }));
@@ -46,13 +46,17 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(ind.faqs)
         </div>
       </div>
 
-      <figure class="tk" aria-label="Ejemplo de venta en el terminal (datos ilustrativos)" data-rv>
+      <figure class={`tk tk--${ind.ticket.layout}`} aria-label="Ejemplo de venta en el terminal (datos ilustrativos)" data-rv>
         <div class="tk__glow" aria-hidden="true"></div>
+        {ind.ticket.photos.map((alt, i) => (
+          <span class={`tk__ph tk__ph--${i}`} aria-hidden="true"><img src={withBase(`/images/industrias/${ind.slug}-${i + 1}.webp`)} alt={alt} width="560" height="560" loading={i ? 'lazy' : 'eager'} /></span>
+        ))}
         <div class="tk__card">
-          <div class="tk__head"><span class="tk__store">{ind.ticket.store}</span><span class="tk__live"><i></i>en vivo</span></div>
+          <div class="tk__head"><span class="tk__store"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS.store.split('|').map((d) => <path d={d} />)}</svg>{ind.ticket.store}</span><span class="tk__live"><i></i>en vivo</span></div>
           <ul class="tk__list">
             {ind.ticket.items.map((it, i) => (
               <li class="tk__row" style={`--i:${i}`}>
+                <span class="tk__ico" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS[it.icon].split('|').map((d) => <path d={d} />)}</svg></span>
                 <span class="tk__main"><b>{it.name}</b><small>{it.meta}</small></span>
                 <span class={`tk__tag tk__tag--${it.tone}`}>{it.tag}</span>
               </li>
@@ -61,6 +65,7 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(ind.faqs)
           <div class="tk__foot"><span>Total</span><strong>{ind.ticket.total}</strong></div>
         </div>
         <div class="tk__float" aria-hidden="true"><i></i>{ind.ticket.float}</div>
+        <div class="tk__crowd" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS.people.split('|').map((d) => <path d={d} />)}</svg>{ind.ticket.crowd}</div>
       </figure>
     </div>
   </section>
@@ -188,7 +193,7 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(ind.faqs)
   /* Tarjeta ticket */
   .tk { position: relative; margin: 0; display: grid; place-items: center; min-width: 0; padding: var(--space-md) var(--space-sm); }
   .tk__glow { position: absolute; inset: 6% 4%; border-radius: 40px; background: var(--grad-brand); opacity: .9; transform: rotate(-3deg); box-shadow: 0 40px 80px -30px color-mix(in srgb, var(--accent-grad-start) 70%, transparent); }
-  .tk__card { position: relative; width: min(100%, 400px); background: var(--bg-primary); border-radius: 26px; padding: 1.2rem; display: grid; gap: .9rem; box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--navy) 55%, transparent); transform: rotate(1.5deg); }
+  .tk__card { position: relative; z-index: 1; width: min(100%, 400px); background: var(--bg-primary); border-radius: 26px; padding: 1.2rem; display: grid; gap: .9rem; box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--navy) 55%, transparent); transform: rotate(1.5deg); }
   .tk__head { display: flex; justify-content: space-between; align-items: center; gap: .6rem; font-size: var(--text-sm); }
   .tk__store { font-weight: 600; color: var(--navy); }
   .tk__live { display: inline-flex; align-items: center; gap: .4rem; color: var(--accent); font-size: var(--text-xs); letter-spacing: .08em; text-transform: uppercase; }
@@ -207,6 +212,28 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(ind.faqs)
   .tk__float { position: absolute; right: 0; top: 4%; display: inline-flex; align-items: center; gap: .5rem; background: var(--bg-primary); color: var(--navy); font-size: var(--text-sm); font-weight: 500; padding: .6rem 1rem; border-radius: var(--radius-full); box-shadow: 0 18px 36px -16px color-mix(in srgb, var(--navy) 50%, transparent); animation: tk-float 5s ease-in-out infinite; max-width: 80%; }
   .tk__float i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
   @keyframes tk-float { 50% { transform: translateY(-8px); } }
+  /* Escena del rubro: íconos por producto, burbujas flotantes y chip de clientes (aria-hidden, decorativo) */
+  .tk svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tk__store { display: inline-flex; align-items: center; gap: .45rem; } .tk__store svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+  .tk__row { grid-template-columns: auto minmax(0, 1fr); column-gap: .75rem; align-items: center; }
+  .tk__ico { grid-row: span 2; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--bg-primary); color: var(--accent); border: 1px solid var(--border); }
+  .tk__ico svg { width: 22px; height: 22px; }
+  .tk__row .tk__tag { grid-column: 2; }
+  /* Fotos del rubro (Unsplash, con azul en la escena, sin filtro). Posición por layout a–d. */
+  .tk__ph { position: absolute; z-index: 3; width: var(--s, 140px); aspect-ratio: 1; border-radius: 22px; overflow: hidden; border: 4px solid var(--bg-primary); box-shadow: 0 24px 48px -20px color-mix(in srgb, var(--navy) 60%, transparent); animation: tk-bob 7s ease-in-out infinite; }
+  .tk__ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tk__ph--0 { z-index: 0; --s: 250px; border-radius: 28px; animation-delay: -1s; }
+  .tk__ph--1 { z-index: 0; --s: 170px; animation-delay: -3.5s; }
+  .tk__ph--2 { --s: 132px; animation-delay: -5.5s; }
+  .tk--a .tk__ph--0 { right: -18%; top: -8%; }  .tk--a .tk__ph--1 { left: -3%; bottom: -6%; } .tk--a .tk__ph--2 { right: -7%; top: 44%; }
+  .tk--b .tk__ph--0 { right: -20%; bottom: -8%; } .tk--b .tk__ph--1 { left: -3%; top: -6%; }  .tk--b .tk__ph--2 { right: -7%; top: 16%; }
+  .tk--c .tk__ph--0 { right: -22%; top: 20%; }  .tk--c .tk__ph--1 { left: -3%; top: 28%; }   .tk--c .tk__ph--2 { right: -10%; top: -14%; }
+  .tk--d .tk__ph--0 { right: -14%; top: -12%; } .tk--d .tk__ph--1 { left: -3%; bottom: 0; }  .tk--d .tk__ph--2 { right: -8%; bottom: 22%; }
+  .tk .tk__float, .tk .tk__crowd { z-index: 5; }
+  .tk__crowd { position: absolute; z-index: 2; left: 6%; bottom: 0; display: inline-flex; align-items: center; gap: .5rem; background: var(--navy); color: var(--on-accent); font-size: var(--text-sm); font-weight: 500; padding: .55rem .95rem; border-radius: var(--radius-full); box-shadow: 0 18px 36px -16px color-mix(in srgb, var(--navy) 60%, transparent); animation: tk-float 5s ease-in-out infinite; animation-delay: -2.5s; }
+  .tk__crowd svg { width: 18px; height: 18px; flex: none; }
+  @keyframes tk-bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-10px) rotate(4deg); } }
+  @media (max-width: 899px) { .tk__ph--0 { --s: 130px; } .tk__ph--1 { --s: 96px; } .tk__ph--2 { --s: 80px; } .tk__ph { border-radius: 16px; border-width: 3px; } .tk .tk__ph--0 { left: auto; bottom: auto; right: -2%; top: -2%; } .tk .tk__ph--1 { right: auto; top: auto; left: -2%; bottom: 0; } .tk .tk__ph--2 { left: auto; bottom: auto; right: -2%; top: 46%; } }
   @media (min-width: 900px) { .ih__inner { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
 
   /* ── Antes / con Mobile One ── */
@@ -279,5 +306,5 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(ind.faqs)
   .io__card i { font-style: normal; color: var(--accent); margin-top: .3rem; transition: transform .5s var(--ease-expo); } .io__card:hover i { transform: translateX(5px); }
   @media (min-width: 800px) { .io__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-  @media (prefers-reduced-motion: reduce) { .tk__row, .tk__float, .tk__live i { animation: none; } .id__track::after { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .tk__row, .tk__float, .tk__live i, .tk__ph, .tk__crowd { animation: none; } .id__track::after { transform: none; } }
 </style>

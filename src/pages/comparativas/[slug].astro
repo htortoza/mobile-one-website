@@ -1,8 +1,8 @@
 ---
 // src/pages/comparativas/[slug].astro — Una página "Alternativa a <competidor>" por cada entrada de
 // src/data/comparativas.js. SEO: captura búsquedas tipo "alternativa a X", "X vs", "X opiniones".
-// Reglas (no negociables): datos del competidor solo verificados y con fuente + fecha; sin logos de
-// terceros; sin descalificar. La página vende Mobile One: no recomienda al competidor.
+// Reglas (no negociables): datos del competidor solo verificados y con fuente + fecha; logo del
+// competidor solo para identificarlo, sin alterar y con aviso de marcas; sin descalificar. La página vende Mobile One: no recomienda al competidor.
 // Sin CSS propio: compone componentes y clases del design system (CLAUDE.md §22).
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/pages/PageHero.astro';
@@ -48,7 +48,7 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(c.faqs));
   </Section>
 
   <Section id="comparacion" bg="light" title={`Mobile One vs ${c.name}`} intro="Lo que importa al elegir un punto de venta para retail con tiendas físicas.">
-    <CompareTable rows={c.rows} name={c.name} verifiedAt={c.verifiedAt} />
+    <CompareTable rows={c.rows} name={c.name} logo={c.logo} verifiedAt={c.verifiedAt} />
   </Section>
 
   <Section title={`Por qué elegir Mobile One en vez de ${c.name}`}>

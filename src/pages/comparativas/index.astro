@@ -33,12 +33,14 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail));
     <div class="card-grid">
       {comparativas.map((c) => (
         <a href={withBase(`/comparativas/${c.slug}`)} data-rv>
+          <span class="cmp-logo"><img src={withBase(c.logo)} alt={c.name} loading="lazy" /></span>
           <span class="tag">{c.segment}</span>
           <h3>Alternativa a {c.name}</h3>
           <p>{c.card}</p>
         </a>
       ))}
     </div>
+    <p class="cmp-note">Las marcas y logos de otros sistemas pertenecen a sus respectivos dueños y se usan solo para identificarlos. Mobile One no tiene relación con ellos.</p>
   </Section>
 
   <Section bg="light" title="Según lo que necesitas">
@@ -58,3 +60,10 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail));
 <script>
   import '../../scripts/reveal.js';
 </script>
+
+<style>
+  /* Logo del sistema comparado (solo identificación, sin alterar). Único de esta página. */
+  .cmp-logo { display: flex; align-items: center; height: 40px; margin-bottom: var(--space-xs); }
+  .cmp-logo img { display: block; max-height: 30px; max-width: 140px; width: auto; height: auto; }
+  .cmp-note { font-size: var(--text-sm); color: var(--text-secondary); }
+</style>

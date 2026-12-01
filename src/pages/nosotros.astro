@@ -104,8 +104,8 @@ const schemaData = graph(
   .mission__text { font-size: var(--text-lg); line-height: 1.6; color: color-mix(in srgb, var(--bg-primary) 78%, transparent); max-width: 46ch; }
   .leaders { list-style: none; padding: 0; display: grid; gap: var(--space-md) var(--space-sm); grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .leaders li { display: grid; gap: .2rem; min-width: 0; }
-  .leaders img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: var(--space-xs); filter: grayscale(1); transition: filter .4s ease, transform .4s ease; }
-  .leaders li:hover img { filter: none; transform: translateY(-3px); }
+  .leaders img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: var(--space-xs); transition: transform .4s ease; }
+  .leaders li:hover img { transform: translateY(-3px); }
   .leaders strong { font-family: var(--font-heading); font-size: var(--text-xl); font-weight: 500; color: var(--navy); letter-spacing: -.01em; }
   .leaders span { font-size: var(--text-sm); color: var(--text-secondary); }
   @media (prefers-reduced-motion: reduce) { .mission__photo img, .leaders img { transition: none; } }

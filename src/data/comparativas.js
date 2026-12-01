@@ -4,8 +4,9 @@
 // 1. Datos del competidor: SOLO verificados en su sitio oficial (o tercero marcado), con fuente
 //    numerada (`src` → índice 1..n de `sources`) y fecha de revisión (`verifiedAt`).
 // 2. Si algo no se pudo verificar se escribe "No lo menciona en su sitio", nunca "no tiene".
-// 3. Sin logos de terceros y sin descalificar. La página vende Mobile One: NO recomienda al
-//    competidor (decisión comercial, 26-11-2026).
+// 3. Sin descalificar. La página vende Mobile One: NO recomienda al competidor (decisión comercial,
+//    26-11-2026). Logos de terceros: permitidos desde 30-11-2026 solo para identificar la marca,
+//    oficiales y sin alterar (public/logos-competencia/), siempre con el aviso de marcas visible.
 // 5. Roadmap (e-commerce, tótem de autoatención con hardware propio, gastronomía/TCPOS) NO se
 //    publica como disponible hasta que exista.
 // 4. Columna Mobile One: solo lo que el sitio ya publica (producto, integraciones, industrias).
@@ -30,6 +31,7 @@ export const comparativas = [
   // ───────────────────────────── Bsale ─────────────────────────────
   {
     slug: 'alternativa-a-bsale',
+    logo: '/logos-competencia/bsale.webp',
     name: 'Bsale',
     segment: 'Pymes y emprendedores',
     card: 'Si tu retail ya creció a varias tiendas y corre sobre un ERP.',
@@ -83,6 +85,7 @@ export const comparativas = [
   // ───────────────────────────── relBase ─────────────────────────────
   {
     slug: 'alternativa-a-relbase',
+    logo: '/logos-competencia/relbase.webp',
     name: 'relBase',
     segment: 'Pymes y emprendedores',
     card: 'Cuando necesitas POS móvil, stock de la red e integración con tu ERP.',
@@ -133,6 +136,7 @@ export const comparativas = [
   // ───────────────────────────── Defontana / Tivendo ─────────────────────────────
   {
     slug: 'alternativa-a-defontana-tivendo',
+    logo: '/logos-competencia/defontana.svg',
     name: 'Defontana (Tivendo)',
     segment: 'ERP con punto de venta',
     card: 'Si tu ERP es SAP Business One o Retail Pro, y no Defontana.',
@@ -185,6 +189,7 @@ export const comparativas = [
   // ───────────────────────────── Lightspeed ─────────────────────────────
   {
     slug: 'alternativa-a-lightspeed',
+    logo: '/logos-competencia/lightspeed.svg',
     name: 'Lightspeed Retail',
     segment: 'POS internacional',
     card: 'Un POS hecho para Chile y Perú: SII, SUNAT y terminales locales.',
@@ -231,6 +236,7 @@ export const comparativas = [
   // ───────────────────────────── Shopify POS ─────────────────────────────
   {
     slug: 'alternativa-a-shopify-pos',
+    logo: '/logos-competencia/shopify.svg',
     name: 'Shopify POS',
     segment: 'Ecommerce con POS',
     card: 'Para retail físico que necesita boleta local y cobro con terminales locales.',
@@ -279,6 +285,7 @@ export const comparativas = [
   // respecto y va con noindex hasta el lanzamiento: quitar `noindex` cuando exista la versión.
   {
     slug: 'alternativa-a-toteat',
+    logo: '/logos-competencia/toteat.svg',
     name: 'Toteat',
     noindex: true,
     segment: 'Restaurantes',

@@ -52,25 +52,25 @@ const MENUS = {
   ],
   '/integraciones': [
     { heading: 'Tu ERP', links: [
-      { label: 'SAP Business One', href: '/integraciones/erp/sap-business-one', desc: 'Stock y ventas sincronizados',
+      { label: 'SAP Business One', href: '/integraciones/erp/sap-business-one', logo: '/logos-integraciones/sap.webp', desc: 'Stock y ventas sincronizados',
         icon: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z|M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6|M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3' },
-      { label: 'Retail Pro', href: '/integraciones/erp/retail-pro', desc: 'El stock de toda tu red',
+      { label: 'Retail Pro', href: '/integraciones/erp/retail-pro', logo: '/logos-integraciones/retailpro.webp', desc: 'El stock de toda tu red',
         icon: 'M4 10v10h16V10|M3 10l2-6h14l2 6H3Z|M10 20v-5h4v5' },
-      { label: 'Retail Pro Prism', href: '/integraciones/erp/retail-pro-prism', desc: 'Ventas sin digitar dos veces',
+      { label: 'Retail Pro Prism', href: '/integraciones/erp/retail-pro-prism', logo: '/logos-integraciones/retailpro.webp', desc: 'Ventas sin digitar dos veces',
         icon: 'M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-1 9H7Z' },
     ] },
     { heading: 'Medios de pago', links: [
-      { label: 'Transbank', href: '/integraciones/medios-de-pago/transbank', desc: 'Cobra con el terminal que ya usas',
+      { label: 'Transbank', href: '/integraciones/medios-de-pago/transbank', logo: '/logos-integraciones/transbank.webp', desc: 'Cobra con el terminal que ya usas',
         icon: 'M3 6h18v12H3Z|M3 10h18|M7 15h3' },
-      { label: 'Getnet', href: '/integraciones/medios-de-pago/getnet', desc: 'Tu terminal Getnet, sin cambios',
+      { label: 'Getnet', href: '/integraciones/medios-de-pago/getnet', logo: '/logos-integraciones/getnet.webp', desc: 'Tu terminal Getnet, sin cambios',
         icon: 'M7 2h10v20H7Z|M10 6h4|M10 11h.01|M14 11h.01|M10 15h.01|M14 15h.01' },
-      { label: 'Mercado Pago', href: '/integraciones/medios-de-pago/mercado-pago', desc: 'Cobros en Chile y Perú',
+      { label: 'Mercado Pago', href: '/integraciones/medios-de-pago/mercado-pago', logo: '/logos-integraciones/mercadopago.webp', desc: 'Cobros en Chile y Perú',
         icon: 'M4 4h6v6H4Z|M14 4h6v6h-6Z|M4 14h6v6H4Z|M14 14h2v2h-2Z|M18 18h2v2h-2Z' },
-      { label: 'Niubiz', href: '/integraciones/medios-de-pago/niubiz', desc: 'Cobra en tus tiendas de Perú',
+      { label: 'Niubiz', href: '/integraciones/medios-de-pago/niubiz', logo: '/logos-integraciones/niubiz.webp', desc: 'Cobra en tus tiendas de Perú',
         icon: 'M6 9a4 4 0 0 1 0 6|M10 6a8 8 0 0 1 0 12|M14 3a12 12 0 0 1 0 18' },
     ] },
     { heading: 'Documentos', links: [
-      { label: 'Facturación electrónica', href: '/integraciones/facturacion', desc: 'Boleta o factura al cobrar',
+      { label: 'Facturación electrónica', href: '/integraciones/facturacion', logo: '/logos-integraciones/dotdte.webp', desc: 'Boleta o factura al cobrar',
         icon: 'M6 2h12v20l-3-2-3 2-3-2-3 2Z|M9 7h6|M9 11h6|M9 15h4' },
     ] },
   ],
@@ -94,6 +94,14 @@ const MENUS = {
         icon: 'M3 21h18|M5 21V7l7-4v18|M19 21V10l-7-3|M9 9h.01|M9 13h.01|M9 17h.01' },
       { label: 'Retail con ERP', href: '/recursos/industrias/retail-con-erp', desc: 'Tu ERP, ahora en el piso de venta',
         icon: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1|M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1' },
+      { label: 'Belleza y cosmética', href: '/recursos/industrias/belleza-y-cosmetica', desc: 'Asesora y cobra en el mismo lugar',
+        icon: 'M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3Z' },
+      { label: 'Deporte y outdoor', href: '/recursos/industrias/deporte-y-outdoor', desc: 'Temporada alta sin filas',
+        icon: 'M3 20 9 8l4 7 3-4 5 9Z' },
+      { label: 'Hogar y decoración', href: '/recursos/industrias/hogar-y-decoracion', desc: 'Vende en sala, despacha a casa',
+        icon: 'M3 11 12 4l9 7|M5 10v10h14V10|M10 20v-5h4v5' },
+      { label: 'Ópticas y accesorios', href: '/recursos/industrias/opticas-y-accesorios', desc: 'Atención uno a uno',
+        icon: 'M3 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0|M15 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0|M9 12h6' },
     ] },
     { heading: 'Compara', links: [
       { label: 'Comparativas', href: '/comparativas', desc: 'Mobile One frente a otros POS',
@@ -150,9 +158,13 @@ const ICON_HEADSET = 'M4 13v-2a8 8 0 0 1 16 0v2|M3 13h4v6H4.5A1.5 1.5 0 0 1 3 17
                     <p class="dd__head">{g.heading}</p>
                     {g.links.map((l) => (
                       <a class="dd__link" href={l.url}>
-                        <svg class="dd__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          {l.icon.split('|').map((d) => <path d={d} />)}
-                        </svg>
+                        {l.logo ? (
+                          <span class="dd__icon dd__mark" style={`--mark: url(${withBase(l.logo)})`} aria-hidden="true"></span>
+                        ) : (
+                          <svg class="dd__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            {l.icon.split('|').map((d) => <path d={d} />)}
+                          </svg>
+                        )}
                         <span class="dd__txt">
                           <span class="dd__label">{l.label}</span>
                           <span class="dd__desc">{l.desc}</span>
@@ -682,6 +694,8 @@ const ICON_HEADSET = 'M4 13v-2a8 8 0 0 1 16 0v2|M3 13h4v6H4.5A1.5 1.5 0 0 1 3 17
   .dd__link { display: flex; align-items: flex-start; gap: .65rem; }
   /* Icono y descripción en tono más claro que el nombre; el icono toma el acento al hover */
   .dd__icon { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; color: color-mix(in srgb, var(--navy) 45%, transparent); transition: color .15s, transform .3s var(--ease-expo); }
+  /* Isotipo de la integración como silueta monocroma (máscara): mismo color, tamaño y hover que los íconos de línea */
+  .dd__mark { display: block; background: currentColor; -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat; }
   .dd__link.is-hot .dd__icon, .dd__link:focus-visible .dd__icon { color: var(--accent); transform: translateX(1px) scale(1.06); }
   .dd__txt { display: grid; gap: 1px; }
   .dd__label { line-height: 1.3; }

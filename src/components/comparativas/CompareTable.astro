@@ -3,49 +3,78 @@
 // Tabla "Mobile One vs <competidor>". Escritorio: tabla real (accesible, SEO). Móvil: cada fila
 // se apila como tarjeta con las dos respuestas. Los datos del competidor llevan su fuente.
 // rows: [{ k: 'Criterio', mo: 'Mobile One', c: 'Competidor', src?: índice de fuente (1..n) }]
-const { rows = [], name, verifiedAt } = Astro.props;
+import { withBase } from '../../utils/base.js';
+const { rows = [], name, logo, verifiedAt } = Astro.props;
 ---
 <div class="ctab" data-rv>
+  {logo && (
+    <div class="ctab__vs">
+      <span class="ctab__brand ctab__brand--mo"><img src={withBase('/brand/Logotipo-logo.svg')} alt="Mobile One" /></span>
+      <span class="ctab__x" aria-hidden="true">vs</span>
+      <span class="ctab__brand"><img src={withBase(logo)} alt={name} loading="lazy" /></span>
+    </div>
+  )}
   <table>
     <caption class="sr-only">Comparación entre Mobile One y {name}</caption>
     <thead>
-      <tr><th scope="col">Criterio</th><th scope="col" class="ctab__mo">Mobile One</th><th scope="col">{name}</th></tr>
+      <tr><th scope="col">Criterio</th><th scope="col" class="ctab__mo">Mobile One</th><th scope="col" class="ctab__c">{name}</th></tr>
     </thead>
     <tbody>
       {rows.map((r) => (
         <tr>
           <th scope="row">{r.k}</th>
-          <td class="ctab__mo" data-label="Mobile One">{r.mo}</td>
-          <td data-label={name}>{r.c}{r.src && <sup><a href={`#fuente-${r.src}`} aria-label={`Fuente ${r.src}`}>[{r.src}]</a></sup>}</td>
+          <td class="ctab__mo" data-label="Mobile One"><span class="ctab__in"><span class="ctab__ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7" /></svg></span><span>{r.mo}</span></span></td>
+          <td class="ctab__c" data-label={name}>{r.c}{r.src && <sup><a href={`#fuente-${r.src}`} aria-label={`Fuente ${r.src}`}>[{r.src}]</a></sup>}</td>
         </tr>
       ))}
     </tbody>
   </table>
   {verifiedAt && <p class="ctab__note">Información de {name} revisada en su sitio oficial y fuentes públicas en {verifiedAt}. Puede haber cambiado: confírmala con {name}.</p>}
+  {logo && <p class="ctab__note">{name} y su logo son marcas de sus respectivos dueños y se usan solo para identificarlas.</p>}
 </div>
 
 <style>
+  /* Mobile One es el protagonista: columna en blanco enmarcada con el acento, cabecera con el
+     degradado de marca y check en cada respuesta. El competidor va en tono neutro y más tenue. */
   .ctab { display: grid; gap: var(--space-xs); }
+  .ctab__vs { display: flex; align-items: center; justify-content: center; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-xs); }
+  .ctab__brand { display: grid; place-items: center; height: 84px; min-width: 200px; padding: 0 1.6rem; background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+  .ctab__brand img { display: block; max-height: 34px; max-width: 150px; width: auto; height: auto; }
+  .ctab__brand--mo { height: 96px; min-width: 230px; background: var(--grad-brand); border: 0; box-shadow: 0 22px 44px -20px color-mix(in srgb, var(--accent-grad-start) 75%, transparent); }
+  .ctab__brand--mo img { max-height: 38px; max-width: 170px; filter: brightness(0) invert(1); }
+  .ctab__x { font-family: var(--font-heading); font-size: var(--text-lg); color: var(--text-secondary); }
+  @media (max-width: 480px) { .ctab__brand { min-width: 0; flex: 1; height: 68px; padding: 0 1rem; } .ctab__brand--mo { height: 76px; } .ctab__brand img { max-width: 110px; max-height: 28px; } }
+
   table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; font-size: var(--text-base); }
   th, td { text-align: left; vertical-align: top; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); line-height: 1.5; }
   tbody tr:last-child > * { border-bottom: 0; }
-  thead th { font-size: var(--text-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--text-secondary); font-weight: 500; background: var(--bg-secondary); }
-  tbody th { color: var(--navy); font-weight: 500; width: 24%; }
-  td { color: var(--text-secondary); }
-  .ctab__mo { background: color-mix(in srgb, var(--tint-strong) 55%, transparent); color: var(--navy); }
-  thead .ctab__mo { color: var(--accent); }
+  thead th { font-size: var(--text-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--text-secondary); font-weight: 500; background: var(--bg-primary); }
+  tbody th { color: var(--navy); font-weight: 500; width: 22%; }
+  .ctab__c { color: var(--text-secondary); font-size: var(--text-sm); }
+  thead .ctab__c { font-size: var(--text-xs); }
+  /* Columna Mobile One */
+  .ctab__mo { position: relative; width: 42%; color: var(--navy); font-weight: 500; background: var(--bg-primary); border-left: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+  thead .ctab__mo { background: var(--grad-brand); color: var(--on-accent); font-size: var(--text-sm); letter-spacing: .08em; border-color: transparent; }
+  tbody tr:last-child .ctab__mo { border-bottom: 2px solid var(--accent); }
+  .ctab__in { display: grid; grid-template-columns: auto 1fr; gap: .6rem; align-items: start; }
+  .ctab__ok { display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+  .ctab__ok svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  tbody tr { transition: background-color .2s ease; }
+  tbody tr:hover .ctab__mo { background: color-mix(in srgb, var(--accent) 5%, var(--bg-primary)); }
   sup a { color: var(--accent); text-decoration: none; font-size: .75em; margin-left: .2em; }
   .ctab__note { font-size: var(--text-sm); color: var(--text-secondary); }
 
-  /* Móvil: fila = tarjeta (criterio arriba, dos respuestas etiquetadas) */
+  /* Móvil: fila = tarjeta (criterio arriba; Mobile One destacado, competidor debajo y tenue) */
   @media (max-width: 720px) {
     table, tbody, tr, th, td { display: block; width: 100%; }
     thead { display: none; }
     table { border: 0; background: none; display: grid; gap: var(--space-sm); }
     tbody { display: grid; gap: var(--space-sm); }
     tr { background: var(--bg-primary); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
-    tbody th { width: 100%; background: var(--bg-secondary); }
+    tbody th { width: 100%; background: var(--bg-primary); }
+    .ctab__mo, tbody tr:last-child .ctab__mo { width: 100%; border: 0; border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--bg-primary)); }
     td::before { content: attr(data-label); display: block; font-size: var(--text-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: .25rem; }
-    .ctab__mo::before { color: var(--accent); }
+    td.ctab__mo::before { color: var(--accent); font-weight: 600; }
   }
+  @media (prefers-reduced-motion: reduce) { tbody tr { transition: none; } }
 </style>
