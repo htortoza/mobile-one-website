@@ -1,31 +1,124 @@
 ---
-// src/pages/privacidad.astro — Marco de la página legal. El texto lo redacta Legal.
+// src/pages/privacidad.astro — Política de Privacidad (Ley 19.628 / Ley 21.719 de Chile, Ley 29733 de Perú).
+// Estructura según el deber de información (art. 14 ter, Ley 21.719). Al cambiar el tratamiento
+// (nuevo proveedor, nuevo uso de datos) actualizar el texto, VERSION y UPDATED.
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/pages/PageHero.astro';
 import Section from '../components/pages/Section.astro';
+import Button from '../components/Button.astro';
 import { graph, orgSchema, breadcrumbSchema } from '../utils/seo.js';
 
-const schemaData = graph(orgSchema, breadcrumbSchema([
-  { label: 'Inicio', href: '/' },
-  { label: 'Política de Privacidad', href: '/privacidad' },
-]));
+const VERSION = '1.0';
+const UPDATED = '2026-12-02';
+const updatedLabel = new Date(UPDATED + 'T12:00').toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+const EMAIL = 'contacto@dotsolutions.io';
+
+const schemaData = graph(
+  { '@type': 'WebPage', name: 'Política de Privacidad', url: 'https://mobile-one.io/privacidad/', inLanguage: 'es', dateModified: UPDATED },
+  orgSchema,
+  breadcrumbSchema([{ label: 'Inicio', href: '/' }, { label: 'Política de Privacidad', href: '/privacidad' }]),
+);
 ---
 
 <Layout
   title="Política de Privacidad | Mobile One"
-  description="Política de privacidad de Mobile One. Cómo tratamos los datos que nos compartes al solicitar una demo."
+  description="Cómo trata DOT Solutions los datos que nos compartes en mobile-one.io: qué datos, para qué, con quién, cuánto tiempo y cómo ejercer tus derechos."
   image="/images/og-default.jpg"
   schemaData={schemaData}
-  noindex={true}
 >
-  <PageHero tone="light" crumbs={[{ label: 'Política de Privacidad' }]} title="Política de Privacidad" lead="Mobile One es un producto de DOT Solutions." />
+  <PageHero tone="light" crumbs={[{ label: 'Política de Privacidad' }]} title="Política de Privacidad" lead={`Versión ${VERSION}, vigente desde el ${updatedLabel}.`} />
 
   <Section>
-    <!-- TEXTO LEGAL PENDIENTE: pegar aquí el contenido que entregue Legal. -->
-    <p class="legal-note">Texto legal en revisión por Legal.</p>
+    <article class="legal">
+      <p class="legal__summary"><strong>En resumen:</strong> usamos los datos del formulario solo para responder tu solicitud y coordinar una demo. No los vendemos. Las cookies de analítica solo se activan si las aceptas. Puedes pedirnos acceder, corregir o borrar tus datos escribiendo a <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+
+      <h2>1. Quién es responsable de tus datos</h2>
+      <p>DOT Solutions, empresa que desarrolla Mobile One, con domicilio en Av. del Valle Norte 928, oficina 503, Huechuraba, Santiago de Chile. Para cualquier tema de privacidad escríbenos a <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+
+      <h2>2. Qué datos tratamos y de dónde vienen</h2>
+      <p>Todos los datos los recibimos directamente de ti:</p>
+      <ul>
+        <li><strong>Formulario de contacto:</strong> nombre, apellido, correo, teléfono (opcional), empresa, industria, solución de interés, el reto que nos describes y la página desde la que llegaste al formulario.</li>
+        <li><strong>Analítica, solo si la aceptas:</strong> páginas visitadas, clics en botones, tipo de dispositivo y navegador, ubicación aproximada y un identificador anónimo que guarda una cookie de Google Analytics.</li>
+        <li><strong>Datos técnicos del servidor:</strong> dirección IP y fecha de cada solicitud, que nuestro proveedor de hosting registra por seguridad.</li>
+      </ul>
+      <p>No pedimos datos sensibles ni tratamos datos de menores de edad.</p>
+
+      <h2>3. Para qué los usamos y con qué base legal</h2>
+      <ul>
+        <li><strong>Responder tu solicitud, coordinar y realizar la demo, y hacer el seguimiento comercial de esa solicitud.</strong> Base: medidas precontractuales que tú solicitas al enviar el formulario.</li>
+        <li><strong>Medir el uso del sitio de forma agregada para mejorarlo.</strong> Base: tu consentimiento, que puedes retirar cuando quieras.</li>
+        <li><strong>Proteger el sitio contra abusos y spam.</strong> Base: interés legítimo en la seguridad del sitio.</li>
+      </ul>
+      <p>No usamos tus datos para enviarte publicidad ni newsletters sin pedirte un consentimiento aparte. No tomamos decisiones automatizadas ni hacemos perfiles sobre ti.</p>
+
+      <h2>4. Con quién los compartimos</h2>
+      <p>No vendemos ni cedemos tus datos. Solo los compartimos con proveedores que trabajan por encargo nuestro y bajo contrato:</p>
+      <ul>
+        <li><strong>Google Analytics</strong> (Estados Unidos): analítica del sitio, solo si la aceptas.</li>
+        <li><strong>Proveedor de hosting y correo electrónico:</strong> aloja el sitio y envía los correos de confirmación y aviso.</li>
+      </ul>
+      <p>Además, podríamos entregar datos a una autoridad cuando la ley lo exija.</p>
+
+      <h2>5. Transferencias internacionales</h2>
+      <p>Google procesa los datos de analítica en Estados Unidos. Esa transferencia se hace con las cláusulas contractuales y garantías de protección de datos que Google ofrece a sus clientes.</p>
+
+      <h2>6. Cuánto tiempo los guardamos</h2>
+      <ul>
+        <li><strong>Datos del formulario:</strong> hasta 24 meses desde nuestro último contacto contigo, salvo que te conviertas en cliente (en ese caso rige el contrato) o que antes nos pidas borrarlos.</li>
+        <li><strong>Analítica:</strong> según la retención configurada en Google Analytics, como máximo 14 meses.</li>
+        <li><strong>Datos técnicos del servidor:</strong> el tiempo que los conserva nuestro proveedor de hosting por seguridad.</li>
+      </ul>
+
+      <h2>7. Cómo los protegemos</h2>
+      <p>El sitio funciona sobre conexión cifrada (HTTPS). Las credenciales de nuestros sistemas se guardan fuera del sitio público. El formulario valida el origen de cada envío contra el spam, y solo el equipo que atiende las solicitudes accede a ellas.</p>
+
+      <h2>8. Tus derechos</h2>
+      <p>Puedes pedirnos, en forma gratuita:</p>
+      <ul>
+        <li><strong>Acceso:</strong> saber qué datos tuyos tenemos.</li>
+        <li><strong>Rectificación:</strong> corregir datos inexactos o incompletos.</li>
+        <li><strong>Supresión:</strong> borrar tus datos.</li>
+        <li><strong>Oposición:</strong> que dejemos de usarlos para un fin.</li>
+        <li><strong>Portabilidad:</strong> recibirlos en un formato estructurado.</li>
+        <li><strong>Bloqueo:</strong> suspender temporalmente su uso.</li>
+        <li><strong>Retirar tu consentimiento</strong> a la analítica, en cualquier momento y sin efecto hacia atrás.</li>
+      </ul>
+      <p>Escríbenos a <a href={`mailto:${EMAIL}`}>{EMAIL}</a> desde el correo con que nos contactaste, o indicando cómo verificar que eres tú. Respondemos dentro de 30 días corridos, prorrogables una vez por otros 30 si el caso lo requiere; te avisaremos si eso pasa.</p>
+      <p>Si no quedas conforme con nuestra respuesta, puedes reclamar ante la Agencia de Protección de Datos Personales de Chile, una vez que esté operativa, o ante los tribunales de justicia. Si estás en Perú, puedes acudir a la Autoridad Nacional de Protección de Datos Personales.</p>
+
+      <h2 id="cookies">9. Cookies</h2>
+      <p>Usamos dos tipos de almacenamiento en tu navegador:</p>
+      <div class="legal__table">
+        <table>
+          <thead><tr><th scope="col">Nombre</th><th scope="col">Para qué</th><th scope="col">Duración</th><th scope="col">¿Requiere tu permiso?</th></tr></thead>
+          <tbody>
+            <tr><td><code>mo-consent</code></td><td>Recordar si aceptaste o rechazaste la analítica. No te identifica.</td><td>Hasta que borres los datos del navegador</td><td>No (necesaria)</td></tr>
+            <tr><td><code>_ga</code>, <code>_ga_*</code></td><td>Google Analytics: distinguir visitas y medir el uso del sitio de forma agregada.</td><td>Hasta 2 años</td><td>Sí</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Si rechazas, Google Analytics no se carga y no se crea ninguna de sus cookies. Puedes cambiar tu decisión cuando quieras:</p>
+      <p><Button variant="ghost" size="sm" data-consent-open>Cambiar preferencias de cookies</Button></p>
+
+      <h2>10. Cambios a esta política</h2>
+      <p>Si cambiamos cómo tratamos tus datos, actualizaremos esta página con una nueva versión y fecha. Si el cambio es importante y tenemos tu correo, te avisaremos.</p>
+    </article>
   </Section>
 </Layout>
 
 <style>
-  .legal-note { color: var(--text-secondary); font-size: var(--text-base); padding: var(--space-sm) var(--space-md); border: 1px dashed var(--border); border-radius: var(--radius-md); max-width: 36rem; }
+  /* Tipografía de documento legal: única de esta página (texto largo y tabla de cookies). */
+  .legal { max-width: 46rem; display: grid; gap: var(--space-xs); color: var(--text-secondary); line-height: 1.65; }
+  .legal h2 { margin-top: var(--space-md); font-size: var(--text-xl); font-weight: 500; color: var(--navy); scroll-margin-top: 96px; }
+  .legal strong { color: var(--text-primary); font-weight: 500; }
+  .legal a:not(.btn) { color: var(--accent); }
+  .legal ul { display: grid; gap: .5rem; padding-left: 1.2rem; }
+  .legal__summary { padding: var(--space-sm); background: var(--bg-secondary); border-radius: var(--radius-lg); color: var(--text-primary); }
+  .legal__table { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); }
+  .legal table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: var(--text-sm); }
+  .legal th, .legal td { text-align: left; vertical-align: top; padding: .75rem 1rem; border-bottom: 1px solid var(--border); }
+  .legal th { color: var(--navy); font-weight: 500; background: var(--bg-secondary); }
+  .legal tbody tr:last-child td { border-bottom: 0; }
+  .legal code { white-space: nowrap; font-family: var(--font-body); font-variant-numeric: tabular-nums; color: var(--navy); }
 </style>

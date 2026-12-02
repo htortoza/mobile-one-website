@@ -1,0 +1,72 @@
+---
+// src/components/ConsentBanner.astro — Aviso de cookies de analítica (opt-in).
+// Google Analytics NO se carga hasta que la persona acepta (ver GoogleAnalytics.astro).
+// Aceptar y Rechazar tienen el mismo peso visual. La decisión se guarda en este navegador
+// (localStorage 'mo-consent') y se puede cambiar desde "Preferencias de cookies" en el footer
+// (cualquier elemento con data-consent-open). Emite 'mo:consent' con detail 'granted' | 'denied'.
+import Button from './Button.astro';
+import { withBase } from '../utils/base.js';
+---
+<div class="consent" data-consent hidden transition:persist role="region" aria-label="Aviso de cookies">
+  <p class="consent__text">
+    Usamos cookies de analítica (Google Analytics) para saber qué páginas se visitan y mejorar el sitio. Solo las activamos si aceptas.
+    <a href={withBase('/privacidad#cookies')}>Más información</a>
+  </p>
+  <div class="consent__actions">
+    <Button variant="ghost" size="sm" data-consent-choice="denied">Rechazar</Button>
+    <Button variant="ghost" size="sm" data-consent-choice="granted">Aceptar</Button>
+  </div>
+</div>
+
+<script is:inline>
+  // Inline + guard: corre una vez aunque el ClientRouter re-ejecute el script.
+  if (!window.__consentInit) {
+    window.__consentInit = true;
+    const KEY = 'mo-consent';
+    const read = () => { try { return JSON.parse(localStorage.getItem(KEY))?.v ?? null; } catch { return null; } };
+    window.__consent = read; // GoogleAnalytics lo consulta
+
+    const el = () => document.querySelector('[data-consent]');
+    const show = () => { const b = el(); if (!b) return; b.hidden = false; requestAnimationFrame(() => b.classList.add('is-in')); };
+    const hide = () => {
+      const b = el(); if (!b) return;
+      b.classList.remove('is-in');
+      setTimeout(() => { b.hidden = true; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300);
+    };
+
+    document.addEventListener('click', (e) => {
+      const choice = e.target.closest?.('[data-consent-choice]')?.dataset.consentChoice;
+      if (choice) {
+        const prev = read();
+        try { localStorage.setItem(KEY, JSON.stringify({ v: choice, t: new Date().toISOString(), version: 1 })); } catch {}
+        hide();
+        if (choice !== prev) document.dispatchEvent(new CustomEvent('mo:consent', { detail: choice }));
+        return;
+      }
+      if (e.target.closest?.('[data-consent-open]')) { e.preventDefault(); show(); }
+    });
+
+    document.addEventListener('astro:page-load', () => { if (!read()) show(); });
+  }
+</script>
+
+<style>
+  .consent {
+    position: fixed; z-index: calc(var(--z-modal) + 1);
+    left: var(--container-pad); bottom: var(--space-sm);
+    width: min(34rem, calc(100% - 2 * var(--container-pad)));
+    display: grid; gap: var(--space-xs);
+    padding: var(--space-sm);
+    background: var(--bg-primary); color: var(--text-primary);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--navy) 45%, transparent);
+    opacity: 0; transform: translateY(16px);
+    transition: opacity .3s var(--ease-expo), transform .3s var(--ease-expo);
+  }
+  .consent.is-in { opacity: 1; transform: none; }
+  .consent__text { font-size: var(--text-sm); line-height: 1.55; color: var(--text-secondary); }
+  .consent__text a { color: var(--accent); }
+  .consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xs); }
+  .consent__actions :global(.btn) { min-height: 44px; justify-content: center; }
+  @media (prefers-reduced-motion: reduce) { .consent { transition: none; transform: none; } }
+</style>

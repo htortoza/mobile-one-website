@@ -1,6 +1,7 @@
 ---
 // src/components/GoogleAnalytics.astro
-// Google Analytics 4 (gtag.js): mide TODO el sitio salvo EXCLUDED_PATHS (área privada de clientes).
+// Google Analytics 4 (gtag.js): mide TODO el sitio salvo EXCLUDED_PATHS (área privada de clientes),
+// solo en mobile-one.io y solo si la persona aceptó cookies de analítica (ConsentBanner.astro).
 //
 // Funnel (eventos propios; en GA4 marcar generate_lead como evento clave):
 //   page_view             → cada página (enviado a mano, ver abajo)
@@ -135,13 +136,24 @@ const CTA_LOCATIONS = {
       });
     }, true);
 
-    document.addEventListener('astro:page-load', () => {
-      if (!isTracked(location)) return;
+    // Consentimiento (ConsentBanner): sin "Aceptar" no se carga gtag ni se crean cookies.
+    const granted = () => window.__consent?.() === 'granted';
+    const pageView = () => {
+      if (!isTracked(location) || !granted()) return;
       if (!gaLoaded) loadGA();
       gtag('event', 'page_view', {
         page_location: location.href,
         page_title: document.title,
       });
+    };
+    document.addEventListener('astro:page-load', pageView);
+    document.addEventListener('mo:consent', (e) => {
+      if (e.detail === 'granted') return pageView(); // mide desde esta misma página
+      if (!gaLoaded) return;
+      // Revocó: borrar cookies _ga* y recargar para descargar gtag de memoria.
+      document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => n.startsWith('_ga'))
+        .forEach((n) => { document.cookie = `${n}=; Max-Age=0; path=/; domain=.${location.hostname.replace(/^www\./, '')}`; document.cookie = `${n}=; Max-Age=0; path=/`; });
+      location.reload();
     });
   }
 </script>

@@ -136,6 +136,7 @@ const ICONS = {
           <span>Acepto que Mobile One me contacte según la <a href={withBase('/privacidad')}>Política de Privacidad</a> y los <a href={withBase('/terminos')}>Términos</a>.</span>
         </label>
 
+        <input type="hidden" name="origen" />
         <p class="contact__hp" aria-hidden="true"><label>No llenar<input name="hp" tabindex="-1" autocomplete="off" /></label></p>
 
         <p class="contact__form-error" data-form-error hidden></p>
@@ -192,6 +193,7 @@ const ICONS = {
 
     // Funnel en GA (ver GoogleAnalytics.astro). Sin datos personales: solo segmento y origen.
     const origen = qs.get('origen') || 'directo';
+    if (form.origen) form.origen.value = origen; // llega al lead (correo y ClickUp)
     form.addEventListener('focusin', () => window.__track?.('formulario_inicio', { origen }), { once: true });
 
     form.addEventListener('submit', async (e) => {

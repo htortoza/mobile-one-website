@@ -9,6 +9,7 @@
  * se pierde aunque ClickUp/SMTP fallen.
  */
 header('Content-Type: application/json; charset=UTF-8');
+require __DIR__ . '/contact-emails.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -45,6 +46,7 @@ $industria = s('industria');
 $solucion  = s('solucion');
 $reto      = s('reto');
 $hp        = s('hp'); // honeypot
+$origen    = preg_match('/^[a-z0-9-]{1,40}$/', $_POST['origen'] ?? '') ? $_POST['origen'] : 'directo';
 
 // Bot silencioso
 if ($hp !== '') { exit(json_encode(['ok' => true])); }
@@ -67,7 +69,7 @@ $fecha    = date('d/m/Y H:i');
     $LEADS_LOG,
     json_encode([
         'ts' => date('c'), 'nombre' => $fullName, 'email' => $email, 'telefono' => $telefono,
-        'empresa' => $empresa, 'industria' => $industria, 'solucion' => $solucion, 'reto' => $reto,
+        'empresa' => $empresa, 'industria' => $industria, 'solucion' => $solucion, 'reto' => $reto, 'origen' => $origen,
     ], JSON_UNESCAPED_UNICODE) . "\n",
     FILE_APPEND | LOCK_EX
 );
@@ -102,7 +104,7 @@ function clickup_create_task(array $cfg, string $fullName, string $email, string
           . "**Industria:** {$industria}\n"
           . "**Solución de interés:** {$solucion}\n\n"
           . "**Reto empresarial:**\n{$reto}\n\n"
-          . "---\nOrigen: mobileone.dotsolutions.io/contacto · {$fecha}";
+          . "---\nOrigen: " . origen_label($GLOBALS['origen']) . " · {$fecha}";
 
     $payload = [
         'name'                 => $empresa,
@@ -146,7 +148,7 @@ function clickup_create_task(array $cfg, string $fullName, string $email, string
 }
 
 // ── 2) Notificación por correo (SMTP) ───────────────────────────────────────
-function smtp_send(array $cfg, string $toAddr, string $subject, string $html, string $plain): void {
+function smtp_send(array $cfg, string $toAddr, string $subject, string $html, string $plain, string $replyTo = ''): void {
     $prefix = ((int)$cfg['SMTP_PORT'] === 465) ? 'ssl://' : '';
     $ctx    = stream_context_create(['ssl' => ['verify_peer' => false, 'verify_peer_name' => false]]);
     $sock   = @stream_socket_client("{$prefix}{$cfg['SMTP_HOST']}:{$cfg['SMTP_PORT']}", $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $ctx);
@@ -184,6 +186,7 @@ function smtp_send(array $cfg, string $toAddr, string $subject, string $html, st
     $msg  = "Date: " . date('r') . "\r\n";
     $msg .= "From: {$fromEnc} <{$cfg['SMTP_FROM']}>\r\n";
     $msg .= "To: " . implode(', ', $recipients) . "\r\n";
+    if ($replyTo !== '') $msg .= "Reply-To: <{$replyTo}>\r\n";
     $msg .= "Subject: {$subjEnc}\r\n";
     $msg .= "MIME-Version: 1.0\r\n";
     $msg .= "Content-Type: multipart/alternative; boundary=\"{$boundary}\"\r\n\r\n";
@@ -199,64 +202,52 @@ function smtp_send(array $cfg, string $toAddr, string $subject, string $html, st
     fclose($sock);
 }
 
-function tpl_admin(string $fullName, string $email, string $tel, string $empresa, string $industria, string $solucion, string $reto, string $fecha): string {
-    $reto = nl2br($reto);
-    return <<<HTML
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#f5f7fb;font-family:Arial,Helvetica,sans-serif">
-<table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f7fb;padding:32px 16px"><tr><td align="center">
-<table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%">
-  <tr><td style="background:#132d46;border-radius:12px 12px 0 0;padding:26px 34px">
-    <span style="font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#4a90e2">Nuevo lead · Mobile One</span>
-    <h1 style="margin:8px 0 0;font-size:22px;font-weight:600;color:#ffffff;line-height:1.2">{$empresa}</h1>
-  </td></tr>
-  <tr><td style="background:#0000ff;height:3px;font-size:0;line-height:0">&nbsp;</td></tr>
-  <tr><td style="background:#ffffff;padding:30px 34px">
-    <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
-      <tr><td style="padding:11px 0;border-bottom:1px solid #e3e6ec;width:34%;font-size:13px;color:#5a6472;font-weight:600">Nombre</td>
-          <td style="padding:11px 0;border-bottom:1px solid #e3e6ec;font-size:14px;color:#1c1c1c">{$fullName}</td></tr>
-      <tr><td style="padding:11px 0;border-bottom:1px solid #e3e6ec;font-size:13px;color:#5a6472;font-weight:600">Correo</td>
-          <td style="padding:11px 0;border-bottom:1px solid #e3e6ec;font-size:14px"><a href="mailto:{$email}" style="color:#0022aa;text-decoration:none">{$email}</a></td></tr>
-      <tr><td style="padding:11px 0;border-bottom:1px solid #e3e6ec;font-size:13px;color:#5a6472;font-weight:600">Número</td>
-          <td style="padding:11px 0;border-bottom:1px solid #e3e6ec;font-size:14px"><a href="tel:{$tel}" style="color:#1c1c1c;text-decoration:none">{$tel}</a></td></tr>
-      <tr><td style="padding:11px 0;border-bottom:1px solid #e3e6ec;font-size:13px;color:#5a6472;font-weight:600">Empresa</td>
-          <td style="padding:11px 0;border-bottom:1px solid #e3e6ec;font-size:14px;color:#1c1c1c">{$empresa}</td></tr>
-      <tr><td style="padding:11px 0;border-bottom:1px solid #e3e6ec;font-size:13px;color:#5a6472;font-weight:600">Industria</td>
-          <td style="padding:11px 0;border-bottom:1px solid #e3e6ec;font-size:14px;color:#1c1c1c">{$industria}</td></tr>
-      <tr><td style="padding:11px 0;border-bottom:1px solid #e3e6ec;font-size:13px;color:#5a6472;font-weight:600">Solución de interés</td>
-          <td style="padding:11px 0;border-bottom:1px solid #e3e6ec;font-size:14px;color:#1c1c1c">{$solucion}</td></tr>
-      <tr><td style="padding:11px 0;font-size:13px;color:#5a6472;font-weight:600;vertical-align:top">Reto</td>
-          <td style="padding:11px 0;font-size:14px;color:#1c1c1c;line-height:1.6">{$reto}</td></tr>
-    </table>
-    <div style="margin-top:24px;padding:14px 18px;background:#f5f7fb;border-left:3px solid #0000ff;border-radius:0 8px 8px 0">
-      <p style="margin:0;font-size:12px;color:#5a6472">Recibido el {$fecha} · Responder a <a href="mailto:{$email}" style="color:#0022aa">{$email}</a></p>
-    </div>
-  </td></tr>
-  <tr><td style="background:#ffffff;border-radius:0 0 12px 12px;padding:18px 34px;text-align:center">
-    <p style="margin:0;font-size:12px;color:#8a94a3">Mobile One · mobileone.dotsolutions.io</p>
-  </td></tr>
-</table></td></tr></table></body></html>
-HTML;
-}
-
 // ── Ejecutar acciones ───────────────────────────────────────────────────────
 $clickupOk = clickup_create_task($CFG, $fullName, $email, $telefono, $empresa, $industria, $solucion, $reto, $fecha);
 
+// Base de links e imágenes de los correos: SITE_URL en la config o el host que sirve este PHP.
+$site = rtrim($CFG['SITE_URL'] ?? ('https://' . $_SERVER['HTTP_HOST']), '/');
+$e164 = to_e164($telefono);
+$d = [
+    'nombre' => $fullName, 'nombre_pila' => mb_substr($nombre, 0, 40), 'email' => $email, 'telefono' => $telefono,
+    'empresa' => $empresa, 'industria' => $industria, 'solucion' => $solucion, 'reto' => $reto,
+    'origen' => $origen, 'fecha' => $fecha,
+];
+$txt = fn(string $v) => html_entity_decode($v, ENT_QUOTES, 'UTF-8');
+
+// 2a) Aviso interno. Reply-To = el lead: "Responder" le escribe directo.
 $mailOk = false;
 try {
     smtp_send(
         $CFG,
         $CFG['ADMIN_TO'],
-        "[Mobile One] Nuevo lead — {$empresa}",
-        tpl_admin($fullName, $email, $telefono, $empresa, $industria, $solucion, $reto, $fecha),
-        "Producto: Mobile One\nNuevo lead de {$fullName} ({$empresa})\nCorreo: {$email}\nNúmero: {$telefono}\nIndustria: {$industria}\nSolución de interés: {$solucion}\n\nReto:\n{$reto}\n\nRecibido: {$fecha}"
+        $txt("Nuevo lead: {$empresa} · {$industria}"),
+        tpl_lead($d, $site, $e164),
+        $txt("Nuevo lead de Mobile One\n\nEmpresa: {$empresa}\nNombre: {$fullName}\nCorreo: {$email}\nTeléfono: {$telefono}\nIndustria: {$industria}\nSolución de interés: {$solucion}\nOrigen: " . origen_label($origen) . "\n\nReto:\n{$reto}\n\nRecibido: {$fecha}"),
+        $email
     );
     $mailOk = true;
 } catch (\Throwable $e) {
-    error_log('[mobile-one-contact] SMTP: ' . $e->getMessage());
+    error_log('[mobile-one-contact] SMTP admin: ' . $e->getMessage());
 }
 
-// El lead ya quedó en el log. Éxito si al menos una vía funcionó.
+// 2b) Confirmación al cliente (si falla, el lead igual quedó registrado). Reply-To = el equipo.
+if ($clickupOk || $mailOk) {
+    try {
+        smtp_send(
+            $CFG,
+            $email,
+            $txt("Recibimos tu mensaje, {$d['nombre_pila']}"),
+            tpl_client($d, $site),
+            $txt("Hola {$d['nombre_pila']}, recibimos tu mensaje.\n\nGracias por escribirnos. Un especialista de Mobile One se pondrá en contacto contigo para coordinar una demo.\n\nQué pasa ahora:\n1. Revisamos lo que nos contaste sobre {$empresa}.\n2. Coordinamos una demo de 30 minutos con tu catálogo.\n3. Si te hace sentido, usas Mobile One 30 días gratis. La implementación no tiene costo.\n\nPlanes y precios: {$site}/precios/\n\n¿Quieres agregar algo? Responde este correo.\n\nMobile One by DOT Solutions · Av. del Valle Norte 928, oficina 503, Huechuraba, Santiago de Chile.\nPolítica de Privacidad: {$site}/privacidad/"),
+            $CFG['ADMIN_TO']
+        );
+    } catch (\Throwable $e) {
+        error_log('[mobile-one-contact] SMTP cliente: ' . $e->getMessage());
+    }
+}
+
+// El lead ya quedó en el log. Éxito si al menos una vía interna funcionó.
 if ($clickupOk || $mailOk) {
     echo json_encode(['ok' => true]);
 } else {

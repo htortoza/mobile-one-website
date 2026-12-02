@@ -21,7 +21,7 @@ const LIVE_ROUTES = new Set([
   '/recursos/industrias/belleza-y-cosmetica', '/recursos/industrias/deporte-y-outdoor',
   '/recursos/industrias/hogar-y-decoracion', '/recursos/industrias/opticas-y-accesorios',
   '/comparativas', '/soluciones/pos-para-sap-business-one', '/soluciones/pos-movil-para-retail',
-  '/soluciones/pos-para-tiendas-de-ropa', '/herramientas/calculadora-ventas-perdidas', '/nosotros', '/precios',
+  '/soluciones/pos-para-tiendas-de-ropa', '/herramientas/calculadora-ventas-perdidas', '/nosotros', '/precios', '/privacidad',
 ]);
 const isLive = (href) => LIVE_ROUTES.has(href);
 
@@ -108,6 +108,7 @@ const liveLegalLinks = legalLinks.filter((l) => isLive(l.href));
           {liveLegalLinks.map((item) => (
             <li><a href={withBase(item.href)}>{item.label}</a></li>
           ))}
+          <li><a href={withBase('/privacidad#cookies')} data-consent-open>Preferencias de cookies</a></li>
           {company.email && <li><a href={`mailto:${company.email}`}>{company.email}</a></li>}
         </ul>
       </div>

@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyCTA from '../components/StickyCTA.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import { ClientRouter } from 'astro:transitions';
 
 const {
@@ -84,7 +85,7 @@ const {
     <!-- View Transitions: fade suave entre páginas (Astro 5) -->
     <ClientRouter />
 
-    <!-- Google Analytics 4: solo mide home y /producto/ (ver componente) -->
+    <!-- Google Analytics 4: solo en mobile-one.io y con consentimiento (ver componente) -->
     <GoogleAnalytics />
 
     <!-- JSON-LD inyectado por el Agente SEO -->
@@ -106,6 +107,7 @@ const {
     </div>
 
     <StickyCTA />
+    <ConsentBanner />
 
 
     <!-- Motor de movimiento global — Lenis + GSAP -->

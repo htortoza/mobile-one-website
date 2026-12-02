@@ -38,6 +38,9 @@ return [
     'SMTP_FROM'      => 'contacto@dotsolutions.io',
     'SMTP_FROM_NAME' => 'Mobile One',
 
+    // ── Sitio público: base de links e imágenes de los correos (si se omite, el host que sirve contact.php)
+    'SITE_URL'       => 'https://mobile-one.io',
+
     // ── Destino de la notificación ───────────────────────────────────────────
     'ADMIN_TO'       => 'contacto@dotsolutions.io',
 ];
