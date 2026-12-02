@@ -99,7 +99,7 @@ const schemaData = graph(
                 <strong class="plan__quote">A tu medida</strong>
               )}
             </div>
-            <Button href={withBase('/contacto')} variant={p.featured ? 'primary' : 'ghost'} block track={`precios-${p.id}`}>{p.cta}</Button>
+            <Button href={withBase(`/contacto?origen=precios-${p.id}`)} variant={p.featured ? 'primary' : 'ghost'} block track={`precios-${p.id}`}>{p.cta}</Button>
             {p.lead && <p class="plan__lead">{p.lead}</p>}
             <ul class="plan__list" role="list">
               {p.items.map((it) => (
