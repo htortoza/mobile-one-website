@@ -5,7 +5,9 @@
 // docs/superpowers/specs/2026-08-24-mobile-one-producto-chapters-design.md).
 // Reemplaza el modelo de switcher (ver git history de este archivo antes de
 // este commit para el modelo anterior).
-import { graph, softwareSchema, orgSchema, breadcrumbSchema, APP_ID } from '../utils/seo.js';
+import { graph, softwareSchema, orgSchema, breadcrumbSchema, faqSchema, PLANS, APP_ID } from '../utils/seo.js';
+import Section from '../components/pages/Section.astro';
+import FaqList from '../components/pages/FaqList.astro';
 import Layout from '../layouts/Layout.astro';
 import ProductoHero from '../components/producto/ProductoHero.astro';
 import ProductoChapterNav from '../components/producto/ProductoChapterNav.astro';
@@ -25,11 +27,25 @@ import { showcaseModules } from '../data/showcase-modules.js';
 import CtaClose from '../components/home/CtaClose.astro';
 import { whiteClientLogos } from '../utils/client-logos.js';
 
+const uf = (n) => PLANS.find((p) => p.name === n).price.toLocaleString('es-CL');
+// Respuestas directas (AEO): solo datos publicados en el sitio.
+const faqs = [
+  { q: '¿Qué es Mobile One?', a: 'Un sistema de punto de venta (POS) para retail con varias tiendas en Chile y Perú: POS móvil para vender y cobrar en la sala, caja de pago para el mostrador y un panel web para controlar ventas, cajas y stock.' },
+  { q: '¿Funciona sin internet?', a: 'Sí. La caja de pago instalada sigue vendiendo y facturando sin internet, y sincroniza todo al volver la conexión.' },
+  { q: '¿Emite boleta y factura electrónica?', a: 'Sí. Boleta y factura electrónica en Chile (SII) y comprobante electrónico en Perú (SUNAT), con DotDTE.' },
+  { q: '¿Con qué medios de pago funciona?', a: 'Transbank, Getnet y Mercado Pago en Chile; Niubiz y Mercado Pago en Perú. Acepta pagos mixtos, como efectivo más tarjeta.' },
+  { q: '¿Se integra con mi ERP?', a: 'Sí, con SAP Business One, Retail Pro y Retail Pro Prism, en ambos sentidos. La integración se cotiza según tu operación.' },
+  { q: '¿Qué es el pasillo infinito?', a: 'Vender un producto que no está en tu tienda pero sí en otra sucursal o bodega, con retiro en otra tienda o despacho a domicilio.' },
+  { q: '¿Cuánto demora la implementación?', a: 'Menos de una semana, y no tiene costo.' },
+  { q: '¿Cuánto cuesta?', a: `En Chile, desde ${uf('Digital')} UF + IVA al mes por POS (plan Digital) y ${uf('Estándar')} UF + IVA con POS móvil (plan Estándar). Usuarios ilimitados y 30 días de prueba gratis.` },
+];
+
 const schemaData = graph(
   { '@type': 'WebPage', '@id': 'https://mobile-one.io/producto/#webpage', url: 'https://mobile-one.io/producto/', name: 'Producto Mobile One', about: { '@id': APP_ID }, isPartOf: { '@id': 'https://mobile-one.io/#website' } },
   softwareSchema,
   orgSchema,
   breadcrumbSchema([{ label: 'Inicio', href: '/' }, { label: 'Producto', href: '/producto' }]),
+  faqSchema(faqs),
 );
 
 const chapters = [
@@ -212,6 +228,10 @@ const chapters = [
     title="Activa lo que tu operación necesita, en todas tus tiendas a la vez"
     text="Elige qué funcionalidades usar en cada tienda y súmalas cuando las necesites, sin desarrollos a medida. Todo corre sobre una misma plataforma: cada mejora llega a toda tu red al mismo tiempo y tu equipo siempre vende con la última versión."
   />
+
+  <Section bg="light" title="Preguntas frecuentes sobre Mobile One">
+    <FaqList items={faqs} />
+  </Section>
 
   <!-- Bloque 4: Cierre -->
   <CtaClose

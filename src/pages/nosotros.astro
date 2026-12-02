@@ -8,7 +8,8 @@ import Section from '../components/pages/Section.astro';
 import CtaBand from '../components/pages/CtaBand.astro';
 import TeamDot from '../components/TeamDot.astro';
 import { withBase } from '../utils/base.js';
-import { graph, orgSchema, breadcrumbSchema } from '../utils/seo.js';
+import FaqList from '../components/pages/FaqList.astro';
+import { graph, orgSchema, breadcrumbSchema, faqSchema } from '../utils/seo.js';
 
 const pillars = [
   { t: 'Expertos certificados', d: 'Consultores certificados por SAP y un equipo Partner Gold de SAP Business One.' },
@@ -27,10 +28,18 @@ const leaders = [
   { n: 'Luis Felipe', img: 'luis-felipe', r: 'Gerente de Infraestructura' },
 ];
 
+const faqs = [
+  { q: '¿Quién desarrolla Mobile One?', a: 'DOT Solutions, Partner Gold de SAP Business One con sede en Santiago de Chile.' },
+  { q: '¿En qué países opera Mobile One?', a: 'En Chile y Perú. DOT Solutions acompaña e implementa en 8 países de Latinoamérica.' },
+  { q: '¿Quién implementa y da soporte?', a: 'El mismo equipo de DOT Solutions diseña, implementa y da soporte, desde la primera semana.' },
+  { q: '¿Dónde están sus oficinas?', a: 'Av. del Valle Norte 928, oficina 503, Huechuraba, Santiago de Chile.' },
+];
+
 const schemaData = graph(
   { '@type': 'AboutPage', name: 'Quiénes somos', url: 'https://mobile-one.io/nosotros/', inLanguage: 'es' },
   orgSchema,
   breadcrumbSchema([{ label: 'Inicio', href: '/' }, { label: 'Quiénes somos', href: '/nosotros' }]),
+  faqSchema(faqs),
 );
 ---
 
@@ -83,6 +92,10 @@ const schemaData = graph(
       <li data-rv>DOT Solutions acompaña e implementa en 8 países de Latinoamérica.</li>
       <li data-rv>Sede: Av. del Valle Norte 928, oficina 503, Huechuraba, Santiago de Chile.</li>
     </ul>
+  </Section>
+
+  <Section title="Preguntas frecuentes">
+    <FaqList items={faqs} />
   </Section>
 
   <CtaBand title="Conversemos con tu catálogo" text="30 minutos con el equipo que implementa Mobile One." />

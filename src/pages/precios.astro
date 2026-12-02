@@ -11,7 +11,7 @@ import FaqList from '../components/pages/FaqList.astro';
 import CtaBand from '../components/pages/CtaBand.astro';
 import Button from '../components/Button.astro';
 import { withBase } from '../utils/base.js';
-import { graph, orgSchema, softwareSchema, breadcrumbSchema, faqSchema, PLANS, APP_ID } from '../utils/seo.js';
+import { graph, orgSchema, softwareSchema, breadcrumbSchema, faqSchema, PLANS, PRICES_UPDATED, APP_ID } from '../utils/seo.js';
 
 // Precio con coma decimal (es-CL), leído de la fuente única PLANS (seo.js)
 const uf = (name) => PLANS.find((p) => p.name === name).price.toLocaleString('es-CL');
@@ -64,7 +64,7 @@ const faqs = [
 ];
 
 const schemaData = graph(
-  { '@type': 'WebPage', name: 'Precios de Mobile One', url: 'https://mobile-one.io/precios/', inLanguage: 'es', about: { '@id': APP_ID } },
+  { '@type': 'WebPage', name: 'Precios de Mobile One', url: 'https://mobile-one.io/precios/', inLanguage: 'es', about: { '@id': APP_ID }, dateModified: PRICES_UPDATED },
   orgSchema,
   softwareSchema,
   breadcrumbSchema([{ label: 'Inicio', href: '/' }, { label: 'Precios', href: '/precios' }]),
@@ -81,7 +81,7 @@ const schemaData = graph(
   <PageHero
     crumbs={[{ label: 'Precios' }]}
     title="Un precio por POS. Todo lo demás, incluido."
-    lead="Usuarios ilimitados, productos sin límite e implementación sin costo. Pruébalo 30 días gratis y sin permanencia."
+    lead={`Desde ${uf('Digital')} UF + IVA al mes por POS. Usuarios ilimitados, productos sin límite e implementación sin costo. Pruébalo 30 días gratis y sin permanencia.`}
   />
 
   <section class="plans" aria-label="Planes">
@@ -112,7 +112,7 @@ const schemaData = graph(
           </li>
         ))}
       </ul>
-      <p class="plans__note" data-rv>Precios en Chile, en UF + IVA, por POS al mes. Las integraciones con ERP se cotizan aparte.</p>
+      <p class="plans__note" data-rv>Precios en Chile, en UF + IVA, por POS al mes. Las integraciones con ERP se cotizan aparte. Actualizados el <time datetime={PRICES_UPDATED}>{new Date(PRICES_UPDATED + 'T12:00').toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' })}</time>.</p>
     </div>
   </section>
 

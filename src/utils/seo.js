@@ -22,6 +22,8 @@ export const orgSchema = {
 
 // Planes publicados en /precios (Chile, por POS, al mes, + IVA). CLF = Unidad de Fomento (ISO 4217).
 // Fuente única: /precios y este esquema leen de aquí. Enterprise no tiene precio publicado.
+// Fecha de la última revisión de precios: se muestra en /precios y va en dateModified.
+export const PRICES_UPDATED = '2026-12-01';
 export const PLANS = [
   { name: 'Digital', price: 1.3, desc: 'Caja de pago, panel web, boleta y factura electrónica, cobro integrado, promociones y recepción de mercadería.' },
   { name: 'Estándar', price: 1.9, desc: 'Todo lo de Digital más POS móvil para vender y cobrar en la sala. E-commerce próximamente.' },
