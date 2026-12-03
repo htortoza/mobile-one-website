@@ -27,16 +27,14 @@ const desafios = [
   { t: 'Todos los locales en una vista', d: 'Ventas, mermas y compras de todos los puntos consolidadas.' },
   { t: 'Crecer sin empezar de cero', d: 'Abrir un local nuevo sin rehacer la configuración.' },
 ];
-// Ecosistema DOT para hospitalidad. Logos oficiales de dotsolutions.io/logos (blancos → logo-chip--dark; SAP va sobre claro) (fuente: dotsolutions.io/gastronomia y la página de cada producto, 2026-12-03).
+// Ecosistema DOT para hospitalidad. Logos a color de las carpetas de marca de DOT (Desktop/Dot Solutions), sin caja ni fondo (fuente: dotsolutions.io/gastronomia y la página de cada producto, 2026-12-03).
 const productos = [
-  { n: 'TCPOS', logo: '/images/hospitalidad/tcpos.svg', tag: 'Punto de venta', d: 'Conecta cocina, barra y caja en tiempo real: mesas, comandas, KDS y tótem de autoatención.', url: 'https://dotsolutions.io/tc-pos/' },
-  { n: 'Smart Order', logo: '/images/hospitalidad/smartorder.png', tag: 'Compras e inventario', d: 'Centraliza compras, inventario, producción y recetas; con IA que predice insumos y reduce mermas.', url: 'https://dotsolutions.io/smart-order/' },
-  { n: 'ChefCloud', logo: '/images/hospitalidad/chefcloud.svg', tag: 'Delivery', d: 'Conecta Rappi, PedidosYa y Uber Eats directo al punto de venta y a la comanda de cocina.', url: 'https://dotsolutions.io/chefcloud/' },
+  { n: 'Smart Order', logo: '/images/hospitalidad/smartorder.svg', tag: 'Compras e inventario', d: 'Centraliza compras, inventario, producción y recetas; con IA que predice insumos y reduce mermas.', url: 'https://dotsolutions.io/smart-order/' },
   { n: 'AyHungry', logo: '/images/hospitalidad/ayhungry.svg', tag: 'Pedidos y reservas', d: 'Pedidos anticipados, reservas y gestión de mesas desde el celular del cliente.', url: 'https://dotsolutions.io/ayhungry/' },
   { n: 'Loyalty', logo: '/images/hospitalidad/loyalty.png', tag: 'Fidelización', d: 'App de fidelización personalizable con puntos, geolocalización y pagos.', url: 'https://dotsolutions.io/loyalty/' },
-  { n: 'BiPyxis', logo: '/images/hospitalidad/bipyxis.png', tag: 'Business Intelligence', d: 'Food cost, ticket promedio y mix de platos de todos los locales, en tiempo real.', url: 'https://dotsolutions.io/bipyxis/' },
-  { n: 'SAP Business One', logo: '/images/logo-sap-business-one.png', light: true, tag: 'ERP', d: 'Finanzas, compras e inventario del grupo, con contabilidad multi-RUT.', url: 'https://dotsolutions.io/sap-business-one/' },
-  { n: 'Facturación electrónica', logo: '/brand/dte/dte-imagotipo-sobre-oscuro.svg', tag: 'DTE', d: 'Documentos electrónicos integrados al SII, incluso sin internet.', url: 'https://dotsolutions.io/dte-facturacion-electronica/' },
+  { n: 'BiPyxis', logo: '/images/hospitalidad/bipyxis.svg', tag: 'Business Intelligence', d: 'Food cost, ticket promedio y mix de platos de todos los locales, en tiempo real.', url: 'https://dotsolutions.io/bipyxis/' },
+  { n: 'SAP Business One', logo: '/images/logo-sap-business-one.png', tag: 'ERP', d: 'Finanzas, compras e inventario del grupo, con contabilidad multi-RUT.', url: 'https://dotsolutions.io/sap-business-one/' },
+  { n: 'Facturación electrónica', logo: '/images/hospitalidad/dotdte.svg', tag: 'DTE', d: 'Documentos electrónicos integrados al SII, incluso sin internet.', url: 'https://dotsolutions.io/dte-facturacion-electronica/' },
 ];
 const faqs = [
   { q: '¿Qué es lo que hace DOT Solutions en hospitalidad?', a: 'Acompaña a grupos que operan restaurantes, hoteles y tiendas: implementa SAP Business One y lo conecta con el punto de venta, las compras y el inventario de cada unidad de negocio.' },
@@ -79,7 +77,7 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
     <div class="card-grid">
       {productos.map((p) => (
         <a href={p.url} target="_blank" rel="noopener" data-rv data-cta="hospitalidad-producto">
-          <span class={`logo-chip ${p.light ? 'logo-chip--light' : 'logo-chip--dark'}`}><img src={withBase(p.logo)} alt={p.n} loading="lazy" /></span>
+          <img class="prod-logo" src={withBase(p.logo)} alt={p.n} loading="lazy" />
           <span class="tag">{p.tag}</span>
           <h3>{p.n} <span aria-hidden="true">↗</span></h3>
           <p>{p.d}</p>
@@ -103,3 +101,8 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
 
   <CtaBand title="Conversemos sobre tu grupo" text="Cuéntanos qué marcas y locales operas y te mostramos cómo se conectan." ctaText="Conversemos" />
 </Layout>
+
+<style>
+  /* Solo de esta página: logo de cada producto tal cual, sin caja ni fondo y sin deformar. */
+  .prod-logo { height: 34px; width: auto; max-width: 100%; justify-self: start; object-fit: contain; }
+</style>
