@@ -1,0 +1,21 @@
+---
+// src/components/pages/ProductGrid.astro — tarjetas de productos del ecosistema DOT con su logo (Hospitalidad, Retail).
+// items: [{ n, logo, tag, d, url }]. track: ubicación para analítica (data-cta).
+import { withBase } from '../../utils/base.js';
+const { items = [], track = 'producto-dot' } = Astro.props;
+---
+<div class="card-grid">
+  {items.map((p) => (
+    <a href={p.url} target="_blank" rel="noopener" data-rv data-cta={track}>
+      <img class="pgrid__logo" src={withBase(p.logo)} alt={p.n} loading="lazy" />
+      <span class="tag">{p.tag}</span>
+      <h3>{p.n} <span aria-hidden="true">↗</span></h3>
+      <p>{p.d}</p>
+    </a>
+  ))}
+</div>
+<style>
+  /* Logo tal cual, sin caja ni fondo y sin deformar. Todos en la misma caja de 150×32 px
+     (los SVG de public/images/productos-dot van recortados a su contenido para que midan parejo). */
+  .pgrid__logo { width: 150px; height: 32px; max-width: 100%; justify-self: start; object-fit: contain; object-position: left center; }
+</style>

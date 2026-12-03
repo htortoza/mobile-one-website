@@ -1,16 +1,42 @@
 ---
-// src/pages/industrias/retail.astro — Retail: el detalle por rubro vive aquí (el menú muestra una sola foto de Retail).
+// src/pages/industrias/retail.astro — Retail: rubros + experiencia de DOT Solutions con cadenas (misma estructura que Hospitalidad).
+// Fuente: dotsolutions.io (/retail, /retail-pro-prism, /hostdot, revisado 2026-12-03). No inventar cifras ni nombrar clientes.
+// Sin CSS propio (CLAUDE.md §22).
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/pages/PageHero.astro';
 import Section from '../../components/pages/Section.astro';
 import CtaBand from '../../components/pages/CtaBand.astro';
+import FaqList from '../../components/pages/FaqList.astro';
 import IndustryCard from '../../components/pages/IndustryCard.astro';
 import IndustryGrid from '../../components/pages/IndustryGrid.astro';
-import { graph, breadcrumbSchema, orgSchema } from '../../utils/seo.js';
-import { porGrupo } from '../../data/industrias.js';
+import ProductGrid from '../../components/pages/ProductGrid.astro';
+import TeamDot from '../../components/TeamDot.astro';
+import { graph, breadcrumbSchema, orgSchema, faqSchema } from '../../utils/seo.js';
+import { porGrupo, GRUPOS } from '../../data/industrias.js';
+
+const desafios = [
+  { t: 'Stock desalineado', d: 'Inventario en tiempo real en toda la cadena: lo que dice el sistema es lo que hay en la tienda.' },
+  { t: 'Canales desconectados', d: 'Tiendas, e-commerce y venta asistida sobre un mismo núcleo, con SAP Business One al centro.' },
+  { t: 'Precios tienda por tienda', d: 'Precios y promociones controlados desde un solo lugar para toda la red.' },
+  { t: 'Filas en hora punta', d: 'Con Mobile One se vende y se cobra junto al cliente, sin depender de la caja.' },
+];
+// Ecosistema DOT para retail (sección "El ecosistema" de dotsolutions.io/retail). Logos de las carpetas de marca de DOT.
+const productos = [
+  { n: 'Retail Pro Prism', logo: '/images/productos-dot/retailpro.svg', tag: 'Gestión de retail', d: 'Tienda física, kioscos y e-commerce en una plataforma, con motor de promociones y comercio unificado.', url: 'https://dotsolutions.io/retail-pro-prism/' },
+  { n: 'SAP Business One', logo: '/images/logo-sap-business-one.png', tag: 'ERP', d: 'Ventas, inventario, compras y finanzas en un sistema, con acceso en tiempo real.', url: 'https://dotsolutions.io/sap-business-one/' },
+  { n: 'Loyalty', logo: '/images/productos-dot/loyalty.svg', tag: 'Fidelización', d: 'Puntos y canje en cada punto de venta, físico o digital, con datos por cliente.', url: 'https://dotsolutions.io/loyalty/' },
+  { n: 'Facturación electrónica', logo: '/images/productos-dot/dotdte.svg', tag: 'DTE', d: 'Cumplimiento con el SII integrado al punto de venta y al ERP.', url: 'https://dotsolutions.io/dte-facturacion-electronica/' },
+  { n: 'HostDOT', logo: '/images/productos-dot/hostdot.svg', tag: 'Infraestructura cloud', d: 'Infraestructura cloud y soporte de todo el stack, adaptada a cada plataforma.', url: 'https://dotsolutions.io/hostdot/' },
+];
+const faqs = [
+  { q: '¿Sirve para cadenas con muchas tiendas?', a: 'Sí, es su caso de uso principal: todas las tiendas comparten la plataforma y el stock, y el panel muestra lo que pasa en cada una.' },
+  { q: '¿Tengo que cambiar mi ERP?', a: 'No. Mobile One se conecta a SAP Business One, Retail Pro y Retail Pro Prism.' },
+  { q: '¿Quién implementa?', a: 'DOT Solutions, el equipo que desarrolla Mobile One y que lleva 16 años implementando operaciones multitienda.' },
+  { q: '¿En qué países trabajan?', a: 'Mobile One opera en Chile y Perú. DOT Solutions acompaña e implementa en 8 países de Latinoamérica.' },
+];
 
 const trail = [{ label: 'Inicio', href: '/' }, { label: 'Industrias', href: '/industrias' }, { label: 'Retail', href: '/industrias/retail' }];
-const schemaData = graph(orgSchema, breadcrumbSchema(trail));
+const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
 ---
 
 <Layout
@@ -21,8 +47,9 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail));
 >
   <PageHero
     crumbs={[{ label: 'Industrias', href: '/industrias' }, { label: 'Retail' }]}
-    title="Mobile One para retail"
-    lead="Cadenas de tiendas que venden en sala y en caja, con el stock de toda la red y su ERP al día. Elige tu rubro y mira cómo se ve un día de trabajo."
+    title="Retail para grandes cadenas"
+    lead="Cadenas de tiendas que venden en sala y en caja, con el stock de toda la red y su ERP al día. DOT Solutions, el equipo detrás de Mobile One, lleva 16 años implementando operaciones multitienda."
+    image={GRUPOS.retail.card} imageWidth={800} imageHeight={800} imageAlt="Pasillo de un centro comercial con tiendas de retail"
     ctaText="Agendar demo"
     ctaHref="/contacto"
   />
@@ -31,5 +58,22 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail));
       {porGrupo('retail').map((n) => <IndustryCard ind={n} />)}
     </IndustryGrid>
   </Section>
+
+  <Section bg="light" title="Lo que resolvemos" intro="Los problemas que aparecen cuando una cadena crece.">
+    <div class="card-grid">
+      {desafios.map((d) => <article data-rv><h3>{d.t}</h3><p>{d.d}</p></article>)}
+    </div>
+  </Section>
+
+  <Section title="Productos para retail" intro="El ecosistema de DOT Solutions alrededor de Mobile One: cada pieza funciona sola y todas se conectan entre sí.">
+    <ProductGrid items={productos} track="retail-producto" />
+  </Section>
+
+  <TeamDot bg="secondary" />
+
+  <Section title="Preguntas frecuentes">
+    <FaqList items={faqs} />
+  </Section>
+
   <CtaBand title="¿Tu rubro no está aquí?" text="Cuéntanos cómo vendes y conversamos sobre cómo encaja Mobile One." ctaText="Conversemos" />
 </Layout>
