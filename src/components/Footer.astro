@@ -17,7 +17,7 @@ const LIVE_ROUTES = new Set([
   '/integraciones/medios-de-pago', '/integraciones/erp/sap-business-one', '/integraciones/erp/retail-pro',
   '/integraciones/erp/retail-pro-prism', '/integraciones/medios-de-pago/transbank', '/integraciones/medios-de-pago/getnet',
   '/integraciones/medios-de-pago/mercado-pago', '/integraciones/medios-de-pago/niubiz', '/recursos', '/contacto',
-  '/industrias', '/industrias/retail', ...industrias.map((i) => `/industrias/${i.slug}`),
+  '/industrias', '/industrias/retail', '/industrias/hospitalidad', ...industrias.map((i) => `/industrias/${i.slug}`),
   '/comparativas', '/soluciones/pos-para-sap-business-one', '/soluciones/pos-movil-para-retail',
   '/soluciones/pos-para-tiendas-de-ropa', '/herramientas/calculadora-ventas-perdidas', '/nosotros', '/precios', '/privacidad',
 ]);
@@ -54,9 +54,11 @@ const allColumns = [
   },
   {
     title: 'Industrias',
+    wide: true, // muchos rubros: la lista va en 2 columnas
     links: [
       { label: 'Todas las industrias', href: '/industrias' },
       { label: 'Retail', href: '/industrias/retail' },
+      { label: 'Hospitalidad', href: '/industrias/hospitalidad' },
       ...industrias.map((i) => ({ label: i.name, href: `/industrias/${i.slug}` })),
     ],
   },
@@ -85,7 +87,7 @@ const liveLegalLinks = legalLinks.filter((l) => isLive(l.href));
 
     <div class="site-footer__cols">
       {columns.map((col) => (
-        <div class="site-footer__col">
+        <div class={`site-footer__col ${col.wide ? 'site-footer__col--wide' : ''}`}>
           <h3>{col.title}</h3>
           <ul role="list">
             {col.links.map((item) => (
@@ -170,6 +172,9 @@ const liveLegalLinks = legalLinks.filter((l) => isLive(l.href));
     overflow-wrap: break-word;
   }
   .site-footer__col a:hover { color: var(--accent); }
+  .site-footer__col--wide { grid-column: span 2; }
+  .site-footer__col--wide ul { display: block; columns: 2; column-gap: var(--space-md); } /* se lee de arriba a abajo */
+  .site-footer__col--wide li { break-inside: avoid; margin-bottom: var(--space-xs); }
 
   .site-footer__bottom {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-md);
