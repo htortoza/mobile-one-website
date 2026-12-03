@@ -1,0 +1,80 @@
+---
+// src/pages/industrias/hospitalidad.astro — Hospitalidad: experiencia de DOT Solutions con grupos y holdings.
+// NO es la página de gastronomía: Restaurantes y cafés es una industria aparte (/industrias/restaurantes-y-cafes).
+// Fuente: dotsolutions.io (home, /gastronomia, /industrias/hoteleria-turismo, revisado 2026-12-03).
+// No inventar cifras ni nombrar clientes. Sin CSS propio (CLAUDE.md §22).
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/pages/PageHero.astro';
+import Section from '../../components/pages/Section.astro';
+import CtaBand from '../../components/pages/CtaBand.astro';
+import FaqList from '../../components/pages/FaqList.astro';
+import IndustryCard from '../../components/pages/IndustryCard.astro';
+import IndustryGrid from '../../components/pages/IndustryGrid.astro';
+import TeamDot from '../../components/TeamDot.astro';
+import { graph, breadcrumbSchema, orgSchema, faqSchema } from '../../utils/seo.js';
+import { GRUPOS, bySlug } from '../../data/industrias.js';
+
+const formatos = [
+  { t: 'Restaurantes y cadenas gastronómicas', d: 'Cocina, barra y caja conectadas; compras, recetas y mermas bajo control en todos los locales.' },
+  { t: 'Hoteles y cadenas hoteleras', d: 'Restaurantes, bares y room service conectados con SAP Business One y con los canales de reserva que ya usas.' },
+  { t: 'Centros de eventos y turismo', d: 'Ventas, compras e inventario de cada unidad de negocio en un mismo sistema.' },
+  { t: 'Tiendas del grupo', d: 'Las tiendas del holding operan hoy con Mobile One, con stock de la red y su ERP al día.' },
+];
+const desafios = [
+  { t: 'Sistemas que no conversan', d: 'SAP Business One conectado al punto de venta, a compras e inventario: un dato, una sola vez.' },
+  { t: 'Varias razones sociales', d: 'Contabilidad multi-RUT y rentabilidad por hotel, local, área o centro de costo.' },
+  { t: 'Todos los locales en una vista', d: 'Ventas, mermas y compras de todos los puntos consolidadas.' },
+  { t: 'Crecer sin empezar de cero', d: 'Abrir un local nuevo sin rehacer la configuración.' },
+];
+const faqs = [
+  { q: '¿Qué es lo que hace DOT Solutions en hospitalidad?', a: 'Acompaña a grupos que operan restaurantes, hoteles y tiendas: implementa SAP Business One y lo conecta con el punto de venta, las compras y el inventario de cada unidad de negocio.' },
+  { q: '¿Mobile One ya sirve para restaurantes?', a: 'Todavía no: la versión para gastronomía está en desarrollo. Las tiendas del grupo sí pueden operar hoy con Mobile One.' },
+  { q: '¿Funciona si el grupo tiene varias razones sociales?', a: 'Sí. SAP Business One maneja contabilidad multi-RUT y permite ver la rentabilidad por unidad de negocio.' },
+  { q: '¿En qué países trabajan?', a: 'Mobile One opera en Chile y Perú. DOT Solutions acompaña e implementa en 8 países de Latinoamérica.' },
+];
+
+const trail = [{ label: 'Inicio', href: '/' }, { label: 'Industrias', href: '/industrias' }, { label: 'Hospitalidad', href: '/industrias/hospitalidad' }];
+const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
+---
+
+<Layout
+  title="Hospitalidad para grupos y holdings: restaurantes, hoteles y tiendas | Mobile One"
+  description="DOT Solutions, el equipo detrás de Mobile One, acompaña a grupos y holdings de hospitalidad: SAP Business One conectado al punto de venta, compras e inventario de cada unidad."
+  image="/images/og-default.jpg"
+  schemaData={schemaData}
+>
+  <PageHero
+    crumbs={[{ label: 'Industrias', href: '/industrias' }, { label: 'Hospitalidad' }]}
+    title="Hospitalidad para grandes holdings"
+    lead="Restaurantes, hoteles y tiendas de un mismo grupo, en un solo sistema. DOT Solutions, el equipo detrás de Mobile One, es especialista en hospitality y Partner Gold de SAP Business One."
+    image={GRUPOS.hospitalidad.card} imageWidth={800} imageHeight={800} imageAlt="Barra de una cafetería con baristas atendiendo"
+    ctaText="Conversemos" ctaHref="/contacto"
+  />
+
+  <Section title="Los negocios de tu grupo" intro="Un holding de hospitalidad no es un solo local: son marcas, formatos y razones sociales que deben cerrar juntos.">
+    <ol class="step-list">
+      {formatos.map((f) => <li data-rv><h3>{f.t}</h3><p>{f.d}</p></li>)}
+    </ol>
+  </Section>
+
+  <Section bg="light" title="Lo que resolvemos" intro="Los problemas que aparecen cuando un grupo crece.">
+    <div class="card-grid">
+      {desafios.map((d) => <article data-rv><h3>{d.t}</h3><p>{d.d}</p></article>)}
+    </div>
+  </Section>
+
+  <TeamDot bg="primary" />
+
+  <Section bg="light" title="Industrias del grupo" intro="Cada formato tiene su propia página.">
+    <IndustryGrid cols={2}>
+      <IndustryCard ind={GRUPOS.retail} size="feature" />
+      <IndustryCard ind={bySlug('restaurantes-y-cafes')} size="feature" />
+    </IndustryGrid>
+  </Section>
+
+  <Section title="Preguntas frecuentes">
+    <FaqList items={faqs} />
+  </Section>
+
+  <CtaBand title="Conversemos sobre tu grupo" text="Cuéntanos qué marcas y locales operas y te mostramos cómo se conectan." ctaText="Conversemos" />
+</Layout>

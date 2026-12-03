@@ -459,12 +459,12 @@ export const industrias = [
       { q: '¿Sirve para varias tiendas?', a: 'Sí. Todas las tiendas comparten la plataforma y el stock, y el panel muestra lo que pasó en cada una.' },
     ],
   },
-  // ── Hospitalidad ──
+  // ── Restaurantes y cafés: industria propia (en "Otras industrias"), NO es lo mismo que Hospitalidad ──
   // Gastronomía NO existe todavía como producto (ver src/data/comparativas.js y el noindex de Toteat en astro.config.mjs).
   // Esta página lo dice sin rodeos, no promete funciones y no se indexa hasta que exista la versión.
   {
     slug: 'restaurantes-y-cafes',
-    group: 'hospitalidad',
+    group: 'otras',
     status: 'desarrollo',
     ctaTitle: 'Conversemos sobre tus locales de comida',
     name: 'Restaurantes y cafés',
@@ -473,7 +473,7 @@ export const industrias = [
       title: 'Mobile One para restaurantes y cafés: versión en desarrollo',
       description: 'Mobile One es un punto de venta para retail y está desarrollando su versión para gastronomía. Si tu grupo opera tiendas y locales de comida, conversemos.',
     },
-    eyebrow: 'Hospitalidad · En desarrollo',
+    eyebrow: 'Gastronomía · En desarrollo',
     h1: 'Mobile One para restaurantes y cafés, en desarrollo',
     lead: 'Hoy Mobile One es un punto de venta para retail y estamos desarrollando su versión para gastronomía. Si tu grupo opera tiendas y locales de comida, conversemos y cuéntanos cómo trabajas.',
     image: '/images/solucion-backoffice.webp',
@@ -835,10 +835,11 @@ for (const i of industrias) {
 }
 
 // Los dos grupos principales se muestran como UNA foto cada uno (menú y /industrias). Retail abre su propia página
-// con todos sus rubros; Hospitalidad abre la página de gastronomía (en desarrollo). "Otras industrias" es una lista.
+// con todos sus rubros; Hospitalidad abre /industrias/hospitalidad (experiencia de DOT Solutions con grupos y
+// holdings). Restaurantes y cafés es una industria aparte, dentro de "Otras industrias".
 export const GRUPOS = {
   retail: { id: 'retail', slug: 'retail', name: 'Retail', short: 'Moda, electrónica, belleza, deporte, hogar, ópticas y más.', card: '/images/industrias/retail-card.webp', menu: '/images/industrias/menu/retail.webp' },
-  hospitalidad: { id: 'hospitalidad', slug: 'restaurantes-y-cafes', name: 'Hospitalidad', short: 'Restaurantes y cafés. Versión en desarrollo.', status: 'desarrollo', card: '/images/industrias/restaurantes-y-cafes-1.webp', menu: '/images/industrias/menu/hospitalidad.webp' },
+  hospitalidad: { id: 'hospitalidad', slug: 'hospitalidad', name: 'Hospitalidad', short: 'Grupos y holdings con restaurantes, hoteles y tiendas.', card: '/images/industrias/restaurantes-y-cafes-2.webp', menu: '/images/industrias/menu/hospitalidad.webp' },
 };
 export const porGrupo = (id) => industrias.filter((i) => i.group === id);
 
