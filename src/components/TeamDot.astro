@@ -17,7 +17,7 @@ const stats = [
     <div class="team__lead">
       <p class="team__kicker">Quiénes somos</p>
       <h2 class="team__title">Detrás de Mobile One, <span class="team__accent">un equipo.</span></h2>
-      <img class="team__logo" src={withBase('/brand/bydot-blanco.svg')} alt="Mobile One by DOT Solutions" />
+      <a href="https://dotsolutions.io" target="_blank" rel="noopener" data-cta="teamdot-logo"><img class="team__logo" src={withBase('/brand/dotsolutions-imagotipo.svg')} alt="DOT Solutions" width="208" height="30" loading="lazy" /></a>
     </div>
     <div class="team__body">
       <p>Mobile One lo desarrolla <strong>DOT Solutions</strong>, Partner Gold de SAP Business One con sede en Santiago de Chile y especialista en retail y hospitality.</p>
@@ -38,7 +38,7 @@ const stats = [
   .team__kicker { font-size: var(--text-sm); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
   .team__title { font-family: var(--font-heading); font-size: clamp(2.2rem, 5vw, 4.2rem); letter-spacing: -.035em; line-height: 1.02; color: var(--navy); font-weight: 500; max-width: 14ch; }
   .team__accent { color: var(--accent); }
-  .team__logo { height: 34px; width: auto; padding: .7rem 1.1rem; box-sizing: content-box; background: var(--grad-brand); border-radius: var(--radius-md); }
+  .team__logo { display: block; height: 30px; width: auto; } /* logo DOT en 1 línea, sin caja */
   .team__body { display: grid; gap: var(--space-sm); justify-items: start; max-width: 32rem; }
   .team__body p { font-size: var(--text-lg); line-height: 1.55; color: var(--text-secondary); }
   .team__body strong { color: var(--navy); font-weight: 600; }

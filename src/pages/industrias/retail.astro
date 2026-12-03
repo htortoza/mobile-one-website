@@ -12,6 +12,7 @@ import ProductGrid from '../../components/pages/ProductGrid.astro';
 import TeamDot from '../../components/TeamDot.astro';
 import { graph, breadcrumbSchema, orgSchema, faqSchema } from '../../utils/seo.js';
 import { GRUPOS } from '../../data/industrias.js';
+import { withBase } from '../../utils/base.js';
 
 const senales = [
   { t: 'Ventas en planilla', d: 'Alguien consolida las ventas del día a mano porque cada tienda tiene su propia versión.' },
@@ -89,6 +90,7 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
   </Section>
 
   <Section title="Por qué DOT" intro="Un ecosistema integral de soluciones y servicios para todo el ciclo.">
+    <img src={withBase('/brand/dotsolutions-imagotipo.svg')} alt="DOT Solutions" width="208" height="30" loading="lazy" />
     <ul class="check-list">
       {resultados.map((r) => <li data-rv><strong>{r.t}.</strong> {r.d}</li>)}
     </ul>

@@ -110,6 +110,11 @@ const liveLegalLinks = legalLinks.filter((l) => isLive(l.href));
 
   <div class="container site-footer__bottom">
     <p>&copy; {year} {company.legalName ?? siteName}. Todos los derechos reservados.</p>
+    <a class="site-footer__dot" href="https://dotsolutions.io" target="_blank" rel="noopener" data-cta="footer-dot">
+      <span>Mobile One es un producto de</span>
+      <img src={withBase('/brand/dotsolutions-imagotipo.svg')} alt="DOT Solutions" width="111" height="16" loading="lazy" />
+      <span>dotsolutions.io</span>
+    </a>
   </div>
 </footer>
 
@@ -168,6 +173,7 @@ const liveLegalLinks = legalLinks.filter((l) => isLive(l.href));
   .site-footer__col a:hover { color: var(--accent); }
 
   .site-footer__bottom {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-md);
     padding-top: var(--space-md);
     border-top: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
   }
@@ -175,6 +181,9 @@ const liveLegalLinks = legalLinks.filter((l) => isLive(l.href));
     font-size: var(--text-xs);
     color: var(--text-secondary);
   }
+  .site-footer__dot { display: inline-flex; align-items: center; gap: .5rem; font-size: var(--text-xs); color: var(--text-secondary); text-decoration: none; transition: color var(--transition-fast); }
+  .site-footer__dot img { height: 16px; width: auto; display: block; }
+  .site-footer__dot:hover { color: var(--accent); }
 
   @media (min-width: 1024px) {
     .site-footer__top {
