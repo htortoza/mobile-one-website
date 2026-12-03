@@ -1,6 +1,6 @@
 ---
 // src/pages/industrias/index.astro — Hub de industrias.
-// Sectores = dos fotos (Retail, Hospitalidad); Otras industrias = tarjetas. Sin CSS propio (CLAUDE.md §22).
+// Sectores = dos fotos (Retail, Hospitalidad); Otras industrias = todos los rubros en tarjetas. Sin CSS propio (CLAUDE.md §22).
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/pages/PageHero.astro';
 import Section from '../../components/pages/Section.astro';
@@ -28,14 +28,14 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail));
     ctaHref="/contacto"
   />
 
-  <Section title="Sectores" intro="Retail abre sus rubros en su propia página. Hospitalidad muestra cómo acompañamos a grupos y holdings.">
+  <Section title="Sectores" intro="Cómo acompañamos a grandes cadenas de retail y a grupos de hospitalidad.">
     <IndustryGrid cols={2}>
       <IndustryCard ind={GRUPOS.retail} size="feature" />
       <IndustryCard ind={GRUPOS.hospitalidad} size="feature" />
     </IndustryGrid>
   </Section>
 
-  <Section title="Otras industrias" intro="Rubros con mucho surtido y venta asistida, donde el stock de la red y el cobro en el lugar hacen la diferencia." bg="light">
+  <Section title="Otras industrias" intro="Cada rubro, con su propia historia: qué se resuelve, cómo se ve un día de trabajo y qué funciones usarás más." bg="light">
     <IndustryGrid cols={3}>
       {porGrupo('otras').map((n) => <IndustryCard ind={n} />)}
     </IndustryGrid>

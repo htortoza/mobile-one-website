@@ -173,7 +173,7 @@ const stats = [
     <!-- 5b. Por rubro: enlaces internos a las páginas de industria -->
     <Section bg="light" title="Un sistema POS para tu tipo de retail" intro="Elige tu rubro y mira cómo se ve Mobile One en una operación como la tuya.">
       <div class="card-grid">
-        {industrias.filter((n) => n.group === 'retail').map((n) => (
+        {industrias.filter((n) => n.status !== 'desarrollo').map((n) => (
           <a href={withBase(`/industrias/${n.slug}`)} data-reveal>
             <h3>{n.name}</h3>
             <p>{n.short}</p>

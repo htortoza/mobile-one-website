@@ -827,18 +827,19 @@ export const industrias = [
   },
 ];
 
-// Grupo y foto de portada por defecto: los 8 rubros de retail originales no declaran `group`.
+// Grupo y foto de portada por defecto: todos los rubros (incluidos los 8 de retail) van en "Otras industrias".
+// Retail y Hospitalidad son páginas de sector (experiencia de DOT), no listas de rubros.
 for (const i of industrias) {
-  i.group ??= 'retail';
+  i.group ??= 'otras';
   i.card ??= `/images/industrias/${i.slug}-1.webp`;            // foto de portada (800 px) para la página /industrias
   i.icon ??= i.ticket?.items?.[0]?.icon ?? 'store';
 }
 
-// Los dos grupos principales se muestran como UNA foto cada uno (menú y /industrias). Retail abre su propia página
-// con todos sus rubros; Hospitalidad abre /industrias/hospitalidad (experiencia de DOT Solutions con grupos y
+// Los dos grupos principales se muestran como UNA foto cada uno (menú y /industrias). Retail abre /industrias/retail
+// (experiencia de DOT con cadenas); Hospitalidad abre /industrias/hospitalidad (experiencia de DOT Solutions con grupos y
 // holdings). Restaurantes y cafés es una industria aparte, dentro de "Otras industrias".
 export const GRUPOS = {
-  retail: { id: 'retail', slug: 'retail', name: 'Retail', short: 'Moda, electrónica, belleza, deporte, hogar, ópticas y más.', card: '/images/industrias/retail-card.webp', menu: '/images/industrias/menu/retail.webp' },
+  retail: { id: 'retail', slug: 'retail', name: 'Retail', short: 'Cadenas con tiendas, e-commerce y venta móvil en un mismo núcleo.', card: '/images/industrias/retail-card.webp', menu: '/images/industrias/menu/retail.webp' },
   hospitalidad: { id: 'hospitalidad', slug: 'hospitalidad', name: 'Hospitalidad', short: 'Grupos y holdings con restaurantes, hoteles y tiendas.', card: '/images/industrias/restaurantes-y-cafes-2.webp', menu: '/images/industrias/menu/hospitalidad.webp' },
 };
 export const porGrupo = (id) => industrias.filter((i) => i.group === id);

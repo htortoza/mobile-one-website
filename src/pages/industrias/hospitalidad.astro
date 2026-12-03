@@ -1,45 +1,59 @@
 ---
 // src/pages/industrias/hospitalidad.astro — Hospitalidad: experiencia de DOT Solutions con grupos y holdings.
 // NO es la página de gastronomía: Restaurantes y cafés es una industria aparte (/industrias/restaurantes-y-cafes).
-// Fuente: dotsolutions.io (home, /gastronomia, /industrias/hoteleria-turismo, revisado 2026-12-03).
+// Fuente: dotsolutions.io (/gastronomia, /industrias/hoteleria-turismo y la página de cada producto, revisado 2026-12-03).
 // No inventar cifras ni nombrar clientes. Sin CSS propio (CLAUDE.md §22).
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/pages/PageHero.astro';
 import Section from '../../components/pages/Section.astro';
 import CtaBand from '../../components/pages/CtaBand.astro';
 import FaqList from '../../components/pages/FaqList.astro';
-import IndustryCard from '../../components/pages/IndustryCard.astro';
-import IndustryGrid from '../../components/pages/IndustryGrid.astro';
 import TeamDot from '../../components/TeamDot.astro';
 import ProductGrid from '../../components/pages/ProductGrid.astro';
 import { graph, breadcrumbSchema, orgSchema, faqSchema } from '../../utils/seo.js';
-import { GRUPOS, bySlug } from '../../data/industrias.js';
+import { GRUPOS } from '../../data/industrias.js';
 
-const formatos = [
-  { t: 'Restaurantes y cadenas gastronómicas', d: 'Cocina, barra y caja conectadas; compras, recetas y mermas bajo control en todos los locales.' },
-  { t: 'Hoteles y cadenas hoteleras', d: 'Restaurantes, bares y room service conectados con SAP Business One y con los canales de reserva que ya usas.' },
-  { t: 'Centros de eventos y turismo', d: 'Ventas, compras e inventario de cada unidad de negocio en un mismo sistema.' },
-  { t: 'Tiendas del grupo', d: 'Las tiendas del holding operan hoy con Mobile One, con stock de la red y su ERP al día.' },
-];
+const formatos = ['Cadenas gastronómicas', 'Hoteles urbanos', 'Resorts y hoteles boutique', 'Cadenas hoteleras', 'Operadores turísticos', 'Centros de eventos', 'Parques y atracciones'];
 const desafios = [
-  { t: 'Sistemas que no conversan', d: 'SAP Business One conectado al punto de venta, a compras e inventario: un dato, una sola vez.' },
-  { t: 'Varias razones sociales', d: 'Contabilidad multi-RUT y rentabilidad por hotel, local, área o centro de costo.' },
-  { t: 'Todos los locales en una vista', d: 'Ventas, mermas y compras de todos los puntos consolidadas.' },
-  { t: 'Crecer sin empezar de cero', d: 'Abrir un local nuevo sin rehacer la configuración.' },
+  { t: 'Sistemas que no conversan', d: 'Reservas, punto de venta y contabilidad en plataformas separadas obligan a cuadrar a mano lo que vendió cada área.' },
+  { t: 'Merma que nadie ve', d: 'Sin receta ni consumo teórico, la merma aparece como un número global a fin de mes y no por local, turno o producto.' },
+  { t: 'Costos difíciles de asignar', d: 'Alimentos, amenities y mantención se mezclan sin centro de costo y la rentabilidad real de cada servicio queda oculta.' },
+  { t: 'Cierres contables lentos', d: 'Conciliar cajas, propinas, proveedores y comisiones de canales consume días de trabajo cada mes.' },
 ];
-// Ecosistema DOT para hospitalidad. Logos a color de las carpetas de marca de DOT (Desktop/Dot Solutions), sin caja ni fondo (fuente: dotsolutions.io/gastronomia y la página de cada producto, 2026-12-03).
+const solucion = [
+  { t: 'Finanzas multi-unidad', d: 'Contabilidad por hotel, local, área o centro de costo, multi-RUT, con estados financieros consolidados y presupuesto versus real.' },
+  { t: 'Salón y cocina conectados', d: 'Ventas, mesas, comandas y medios de pago registrados al instante en el ERP, en restaurantes, bares y room service.' },
+  { t: 'Compras e inventario', d: 'Compras que se anticipan según ventas reales y ocupación; bodegas de cocina, bar y housekeeping; recetas con costo real.' },
+  { t: 'Integración con tu PMS', d: 'SAP Business One conectado al sistema de reservas y a los canales que ya usas, sin doble digitación.' },
+  { t: 'El negocio en vivo', d: 'Food cost, ticket promedio, mix de platos, ocupación y margen por unidad en un solo tablero conciliado.' },
+  { t: 'Huéspedes que vuelven', d: 'Fidelización con datos reales de consumo, en hotel, restaurante y tienda, bajo tu propia marca.' },
+];
+const resultados = [
+  'Ventas de todas las áreas contabilizadas en el día.',
+  'Costo de alimentos y bebidas bajo control, con merma por local, turno y producto.',
+  'Compras planificadas según ocupación y ventas reales.',
+  'Cierre mensual en menos tiempo y sin planillas.',
+  'Locales nuevos que abren sin rehacer la configuración desde cero.',
+];
 const productos = [
-  { n: 'Smart Order', logo: '/images/productos-dot/smartorder.svg', tag: 'Compras e inventario', d: 'Centraliza compras, inventario, producción y recetas; con IA que predice insumos y reduce mermas.', url: 'https://dotsolutions.io/smart-order/' },
-  { n: 'Loyalty', logo: '/images/productos-dot/loyalty.svg', tag: 'Fidelización', d: 'App de fidelización personalizable con puntos, geolocalización y pagos.', url: 'https://dotsolutions.io/loyalty/' },
-  { n: 'BiPyxis', logo: '/images/productos-dot/bipyxis.svg', tag: 'Business Intelligence', d: 'Food cost, ticket promedio y mix de platos de todos los locales, en tiempo real.', url: 'https://dotsolutions.io/bipyxis/' },
-  { n: 'SAP Business One', logo: '/images/logo-sap-business-one.png', tag: 'ERP', d: 'Finanzas, compras e inventario del grupo, con contabilidad multi-RUT.', url: 'https://dotsolutions.io/sap-business-one/' },
-  { n: 'Facturación electrónica', logo: '/images/productos-dot/dotdte.svg', tag: 'DTE', d: 'Documentos electrónicos integrados al SII, incluso sin internet.', url: 'https://dotsolutions.io/dte-facturacion-electronica/' },
+  { n: 'SAP Business One', logo: '/images/logo-sap-business-one.png', tag: 'ERP', d: 'Balance y estado de resultado por local en vivo, contabilidad multi-RUT, flujo de caja y conciliación bancaria y de medios de pago.', url: 'https://dotsolutions.io/sap-business-one/' },
+  { n: 'Smart Order', logo: '/images/productos-dot/smartorder.svg', tag: 'Compras e inventario', d: 'Cruza compras históricas y ventas reales para sugerir qué y cuánto pedir. Producción, recetas y costos vivos: margen real, no estimado.', url: 'https://dotsolutions.io/smart-order/' },
+  { n: 'BiPyxis', logo: '/images/productos-dot/bipyxis.svg', tag: 'Business Intelligence', d: 'Ventas, compras y contabilidad en un solo tablero conciliado: food cost, ticket promedio y mix de platos.', url: 'https://dotsolutions.io/bipyxis/' },
+  { n: 'Loyalty', logo: '/images/productos-dot/loyalty.svg', tag: 'Fidelización', d: 'Fidelización, canal e-commerce propio y última milla bajo tu marca, sin pagarle comisión a un intermediario.', url: 'https://dotsolutions.io/loyalty/' },
+  { n: 'Facturación electrónica', logo: '/images/productos-dot/dotdte.svg', tag: 'DTE', d: 'Todos los documentos tributarios en línea, integrados al ERP y al punto de venta. Sigue facturando incluso sin internet.', url: 'https://dotsolutions.io/dte-facturacion-electronica/' },
+];
+const metodo = [
+  { t: 'Diagnóstico operativo', d: 'Levantamos compras, ventas, bodegas y finanzas para diseñar el flujo antes de configurar nada.' },
+  { t: 'Implementación ágil', d: 'Parametrizamos SAP Business One y las soluciones del ecosistema con la metodología de SAP, a la medida de tu operación.' },
+  { t: 'Capacitación y adopción', d: 'Entrenamiento práctico para cada equipo, para que el sistema se use de verdad desde el primer día.' },
+  { t: 'Soporte 7×7', d: 'Mesa de ayuda propia y local, en horario gastronómico: el problema aparece el viernes a las 22:30, y ahí estamos.' },
 ];
 const faqs = [
-  { q: '¿Qué es lo que hace DOT Solutions en hospitalidad?', a: 'Acompaña a grupos que operan restaurantes, hoteles y tiendas: implementa SAP Business One y lo conecta con el punto de venta, las compras y el inventario de cada unidad de negocio.' },
-  { q: '¿Mobile One ya sirve para restaurantes?', a: 'Todavía no: la versión para gastronomía está en desarrollo. Las tiendas del grupo sí pueden operar hoy con Mobile One.' },
-  { q: '¿Funciona si el grupo tiene varias razones sociales?', a: 'Sí. SAP Business One maneja contabilidad multi-RUT y permite ver la rentabilidad por unidad de negocio.' },
-  { q: '¿En qué países trabajan?', a: 'Mobile One opera en Chile y Perú. DOT Solutions acompaña e implementa en 8 países de Latinoamérica.' },
+  { q: '¿Sirve para cadenas de restaurantes y hoteles?', a: 'Sí, es uno de los focos de DOT Solutions: consolidar ventas, mermas y compras de todos los locales en una sola mirada, mantener cartas y precios alineados y abrir un local nuevo sin rehacer la configuración. En hoteles cubre además el consumo cargado a la habitación y los distintos puntos de venta dentro del mismo recinto.' },
+  { q: '¿Necesito un ERP para empezar?', a: 'No. El ecosistema opera por sí solo. La integración con SAP Business One, o con el ERP que el grupo ya use, se suma cuando la contabilidad, las compras y la consolidación entre locales empiezan a pesar más que la caja.' },
+  { q: '¿Cómo se controla la merma y el costo real de cada plato?', a: 'Con receta y consumo teórico contra consumo real: cada plato vendido descuenta sus ingredientes y la diferencia con lo que salió de bodega es la merma, por local, turno y producto. Con las compras en el mismo sistema, el costo del plato se recalcula solo cuando cambia un insumo.' },
+  { q: '¿Se puede ver la rentabilidad por área del hotel?', a: 'Sí. Con centros de costo en SAP Business One y tableros de BiPyxis se ven ingresos, costos y margen de habitaciones, alimentos y bebidas, eventos y otros servicios por separado.' },
+  { q: '¿Mobile One ya sirve para restaurantes?', a: 'Todavía no: la versión de Mobile One para gastronomía está en desarrollo. Las tiendas del grupo sí pueden operar hoy con Mobile One.' },
 ];
 
 const trail = [{ label: 'Inicio', href: '/' }, { label: 'Industrias', href: '/industrias' }, { label: 'Hospitalidad', href: '/industrias/hospitalidad' }];
@@ -47,48 +61,55 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
 ---
 
 <Layout
-  title="Hospitalidad para grupos y holdings: restaurantes, hoteles y tiendas | Mobile One"
-  description="DOT Solutions, el equipo detrás de Mobile One, acompaña a grupos y holdings de hospitalidad: SAP Business One conectado al punto de venta, compras e inventario de cada unidad."
+  title="Hospitalidad para grupos y holdings: restaurantes, hoteles y eventos | Mobile One"
+  description="DOT Solutions, el equipo detrás de Mobile One, acompaña a grupos de hospitalidad: SAP Business One conectado al punto de venta, cocina, compras, BI y facturación de cada unidad."
   image="/images/og-default.jpg"
   schemaData={schemaData}
 >
   <PageHero
     crumbs={[{ label: 'Industrias', href: '/industrias' }, { label: 'Hospitalidad' }]}
     title="Hospitalidad para grandes holdings"
-    lead="Restaurantes, hoteles y tiendas de un mismo grupo, en un solo sistema. DOT Solutions, el equipo detrás de Mobile One, es especialista en hospitality y Partner Gold de SAP Business One."
+    lead="Restaurantes, hoteles, bares y eventos de un mismo grupo en un solo flujo: punto de venta, cocina, compras, contabilidad y facturación conectados a SAP Business One. Más de 16 años en gastronomía, de la mano de DOT Solutions, el equipo detrás de Mobile One."
     image={GRUPOS.hospitalidad.card} imageWidth={800} imageHeight={800} imageAlt="Barra de una cafetería con baristas atendiendo"
     ctaText="Conversemos" ctaHref="/contacto"
   />
 
-  <Section title="Los negocios de tu grupo" intro="Un holding de hospitalidad no es un solo local: son marcas, formatos y razones sociales que deben cerrar juntos.">
-    <ol class="step-list">
-      {formatos.map((f) => <li data-rv><h3>{f.t}</h3><p>{f.d}</p></li>)}
-    </ol>
-  </Section>
-
-  <Section bg="light" title="Lo que resolvemos" intro="Los problemas que aparecen cuando un grupo crece.">
+  <Section bg="light" title="Lo que frena a un grupo de hospitalidad" intro="El problema no es tu equipo: es que tus sistemas hablan idiomas distintos.">
     <div class="card-grid">
       {desafios.map((d) => <article data-rv><h3>{d.t}</h3><p>{d.d}</p></article>)}
     </div>
   </Section>
 
-  <Section title="Productos para hospitalidad" intro="El ecosistema de DOT Solutions para restaurantes y hoteles: cada pieza funciona sola y todas se conectan entre sí.">
+  <Section title="Un núcleo SAP para todo el grupo" intro="SAP Business One centraliza finanzas, compras e inventario; alrededor, cada pieza de la operación conectada de forma nativa, sin re-digitación.">
+    <ol class="step-list">
+      {solucion.map((s) => <li data-rv><h3>{s.t}</h3><p>{s.d}</p></li>)}
+    </ol>
+  </Section>
+
+  <Section bg="light" title="Productos para hospitalidad" intro="Cada pieza funciona sola y todas se conectan entre sí. El 75% de los productos los desarrolla DOT: lo que el estándar no cubre, lo construimos.">
     <ProductGrid items={productos} track="hospitalidad-producto" />
   </Section>
 
-  <TeamDot bg="secondary" />
-
-  <Section title="Industrias del grupo" intro="Cada formato tiene su propia página.">
-    <IndustryGrid cols={2}>
-      <IndustryCard ind={GRUPOS.retail} size="feature" />
-      <IndustryCard ind={bySlug('restaurantes-y-cafes')} size="feature" />
-    </IndustryGrid>
+  <Section title="Lo que cambia en tu operación" intro="Para cada formato de hospitalidad.">
+    <ul class="check-list">
+      {resultados.map((r) => <li data-rv>{r}</li>)}
+    </ul>
+    <div class="logo-strip">
+      {formatos.map((f) => <span class="tag">{f}</span>)}
+    </div>
   </Section>
+
+  <Section bg="light" title="Cómo acompañamos tu proyecto" intro="Un solo socio para el ERP y todo lo que lo rodea.">
+    <ol class="step-list">
+      {metodo.map((m) => <li data-rv><h3>{m.t}</h3><p>{m.d}</p></li>)}
+    </ol>
+  </Section>
+
+  <TeamDot bg="primary" />
 
   <Section bg="light" title="Preguntas frecuentes">
     <FaqList items={faqs} />
   </Section>
 
-  <CtaBand title="Conversemos sobre tu grupo" text="Cuéntanos qué marcas y locales operas y te mostramos cómo se conectan." ctaText="Conversemos" />
+  <CtaBand title="Conversemos sobre tu grupo" text="Cuéntanos qué marcas, locales y hoteles operas y te mostramos cómo se conectan." ctaText="Conversemos" />
 </Layout>
-
