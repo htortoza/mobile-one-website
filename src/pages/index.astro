@@ -44,6 +44,14 @@ const heroScenes = [
   { screen: 'promos', chip: 'Promoción aplicada', value: 'Ahorras $26.740', side: 'r' },
 ];
 
+// Terminal del hero: cambia de color cada 3 s (Mobile One → Getnet → Mercado Pago → Transbank). Solo cambia el equipo; la pantalla es la misma.
+const posSkins = [
+  { id: 'mobileone', src: '/images/hero-mobile-pos-mirror.webp' },
+  { id: 'getnet', src: '/images/hero-mobile-pos-mirror-getnet.webp' },
+  { id: 'mercadopago', src: '/images/hero-mobile-pos-mirror-mercadopago.webp' },
+  { id: 'transbank', src: '/images/hero-mobile-pos-mirror-transbank.webp' },
+];
+
 const stats = [
   { n: 100, pre: '', suf: '+', label: 'tiendas operando hoy' },
   { n: 1, pre: '<', suf: '', unit: 'semana', label: 'para implementar' },
@@ -87,7 +95,9 @@ const stats = [
         <figure class="live" data-live aria-label="Terminal de pago con Mobile One: venta, boleta, recepción y promociones">
           <div class="live__halo" aria-hidden="true"></div>
           <div class="live__pos" data-pos>
-            <img src={withBase('/images/hero-mobile-pos-mirror.webp')} alt="" width="1958" height="1722" fetchpriority="high" decoding="async" />
+            {posSkins.map((sk, i) => (
+              <img class={`live__skin live__skin--${sk.id} ${i === 0 ? 'is-on' : ''}`} data-skin={sk.id} src={withBase(sk.src)} alt="" width="1958" height="1722" fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+            ))}
             <div class="live__screen" data-screen><div class="live__canvas"><ScreensMobile /></div></div>
           </div>
           {heroScenes.map((c) => (
@@ -163,14 +173,15 @@ const stats = [
     <!-- 5b. Por rubro: enlaces internos a las páginas de industria -->
     <Section bg="light" title="Un sistema POS para tu tipo de retail" intro="Elige tu rubro y mira cómo se ve Mobile One en una operación como la tuya.">
       <div class="card-grid">
-        {industrias.map((n) => (
-          <a href={withBase(`/recursos/industrias/${n.slug}`)} data-reveal>
+        {industrias.filter((n) => n.group === 'retail').map((n) => (
+          <a href={withBase(`/industrias/${n.slug}`)} data-reveal>
             <h3>{n.name}</h3>
             <p>{n.short}</p>
             <span class="pp-more">Ver {n.name.toLowerCase()} →</span>
           </a>
         ))}
       </div>
+      <a class="pp-more" href={withBase('/industrias')}>Ver todas las industrias →</a>
     </Section>
 
     <!-- 5c. Cómo empiezas: baja el riesgo percibido antes del cierre -->
@@ -247,6 +258,21 @@ const stats = [
       show(0);
       steps.forEach((s, k) => s.addEventListener('click', () => { stop(); show(k); }));
       new IntersectionObserver((e) => (e[0].isIntersecting ? play() : stop()), { threshold: 0.3 }).observe(live);
+
+      // Color del terminal: una imagen por marca, cambian por fundido cada 3 s. Sin movimiento queda el azul de Mobile One.
+      const skins = [...live.querySelectorAll('[data-skin]')];
+      if (!reduce && skins.length > 1) {
+        let sk = 0, skTimer = null;
+        const nextSkin = () => {
+          skins[sk].classList.remove('is-on');
+          sk = (sk + 1) % skins.length;
+          skins[sk].classList.add('is-on');
+        };
+        const skPlay = () => { if (!skTimer) skTimer = setInterval(nextSkin, 3000); };
+        const skStop = () => { clearInterval(skTimer); skTimer = null; };
+        new IntersectionObserver((e) => (e[0].isIntersecting ? skPlay() : skStop()), { threshold: 0.1 }).observe(live);
+        document.addEventListener('astro:before-swap', skStop, { once: true });
+      }
     }
 
     // Contadores (el valor real; solo cambia cómo se muestra)
@@ -315,7 +341,13 @@ const stats = [
   .live__halo { position: absolute; left: 10%; top: 8%; width: 80%; aspect-ratio: 1; border-radius: 50%; background: var(--grad-brand); box-shadow: 0 40px 80px -20px color-mix(in srgb, var(--accent-grad-start) 55%, transparent); }
   .live__halo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(ellipse 60% 40% at 70% 18%, color-mix(in srgb, var(--on-accent) 30%, transparent), transparent 70%); }
   .live__pos { position: relative; width: min(118%, 560px); aspect-ratio: 1958 / 1722; align-self: center; }
-  .live__pos img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: drop-shadow(0 28px 34px color-mix(in srgb, var(--accent-grad-start) 55%, transparent)); }
+  /* Un <img> por color de terminal, apilados; solo el activo se ve (fundido). Los tonos de sombra son los de cada marca de terminal. */
+  .live__skin { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .6s ease; --skin: var(--accent-grad-start); filter: drop-shadow(0 28px 34px color-mix(in srgb, var(--skin) 55%, transparent)); }
+  .live__skin.is-on { opacity: 1; }
+  .live__skin--getnet { --skin: #ec0000; }
+  .live__skin--mercadopago { --skin: #e0c200; }
+  .live__skin--transbank { --skin: #1ea7e1; }
+  @media (prefers-reduced-motion: reduce) { .live__skin { transition: none; } }
   .live__screen { position: absolute; top: 0; left: 0; width: 900px; height: 1890px; transform-origin: 0 0; border-radius: 30px; overflow: hidden; clip-path: inset(0 round 30px); background: var(--bg-primary); backface-visibility: hidden; }
   .live__canvas { position: absolute; top: 0; left: 0; width: 300px; height: 630px; transform: scale(3); transform-origin: 0 0; }
   .live__chip { position: absolute; display: flex; align-items: center; gap: .7rem; padding: .7rem 1rem .7rem .8rem; border-radius: var(--radius-lg); background: var(--bg-primary); border: 1px solid var(--border); color: var(--navy); box-shadow: 0 18px 36px -10px color-mix(in srgb, var(--accent-grad-start) 45%, transparent); opacity: 0; transform: translateY(14px) scale(.94); transition: opacity .7s var(--ease-expo), transform .9s var(--ease-expo); pointer-events: none; }

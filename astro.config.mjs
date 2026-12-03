@@ -11,6 +11,13 @@ export default defineConfig({
   site: process.env.GH_PAGES_SITE ?? 'https://mobile-one.io',
   base: process.env.GH_PAGES_BASE ?? '/',
 
+  // Las páginas de industria se movieron de /recursos/industrias/* a /industrias/* (ítem propio del menú).
+  // Las URLs antiguas redirigen a las nuevas.
+  redirects: Object.fromEntries([
+    'moda-y-calzado', 'electronica-y-tecnologia', 'multitienda-y-holdings', 'retail-con-erp',
+    'belleza-y-cosmetica', 'deporte-y-outdoor', 'hogar-y-decoracion', 'opticas-y-accesorios',
+  ].map((s) => [`/recursos/industrias/${s}`, `${(process.env.GH_PAGES_BASE ?? '/').replace(/\/$/, '')}/industrias/${s}`])),
+
   integrations: [
     sitemap({
       filter: (page) =>
@@ -18,7 +25,8 @@ export default defineConfig({
         !page.includes('/clientes') && !page.includes('/propuesta') &&
         !page.includes('/privacidad') && !page.includes('/terminos') &&
         // noindex hasta que exista Mobile One para gastronomía (ver src/data/comparativas.js)
-        !page.includes('/comparativas/alternativa-a-toteat'),
+        !page.includes('/comparativas/alternativa-a-toteat') &&
+        !page.includes('/industrias/restaurantes-y-cafes'),
     }),
   ],
 

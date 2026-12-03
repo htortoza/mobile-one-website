@@ -49,7 +49,8 @@ ${soluciones.map((s) => `- [${s.name}](${u(`/soluciones/${s.slug}/`)}): ${s.card
 
 ## Por industria
 
-${industrias.map((i) => `- [${i.name}](${u(`/recursos/industrias/${i.slug}/`)}): ${i.short}`).join('\n')}
+- [Todas las industrias](${u('/industrias/')}): retail, hospitalidad y otras industrias.
+${industrias.filter((i) => i.status !== 'desarrollo').map((i) => `- [${i.name}](${u(`/industrias/${i.slug}/`)}): ${i.short}`).join('\n')}
 
 ## Integraciones
 

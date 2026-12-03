@@ -1,0 +1,45 @@
+---
+// src/pages/industrias/index.astro — Hub de industrias.
+// Sectores = dos fotos (Retail, Hospitalidad); Otras industrias = tarjetas. Sin CSS propio (CLAUDE.md §22).
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/pages/PageHero.astro';
+import Section from '../../components/pages/Section.astro';
+import CtaBand from '../../components/pages/CtaBand.astro';
+import IndustryCard from '../../components/pages/IndustryCard.astro';
+import { graph, breadcrumbSchema, orgSchema } from '../../utils/seo.js';
+import IndustryGrid from '../../components/pages/IndustryGrid.astro';
+import { GRUPOS, porGrupo } from '../../data/industrias.js';
+
+const trail = [{ label: 'Inicio', href: '/' }, { label: 'Industrias', href: '/industrias' }];
+const schemaData = graph(orgSchema, breadcrumbSchema(trail));
+---
+
+<Layout
+  title="POS para tu industria: retail, hospitalidad y más | Mobile One"
+  description="Mira cómo funciona Mobile One en tu rubro: moda, electrónica, belleza, deporte, hogar, ópticas, ferreterías, librerías y tiendas de mascotas. Chile y Perú."
+  image="/images/og-default.jpg"
+  schemaData={schemaData}
+>
+  <PageHero
+    crumbs={[{ label: 'Industrias' }]}
+    title="Mobile One para tu industria"
+    lead="El mismo sistema POS, visto desde cada rubro: qué se resuelve en tu operación, cómo se ve un día de trabajo y qué funciones usarás más."
+    ctaText="Agendar demo"
+    ctaHref="/contacto"
+  />
+
+  <Section title="Sectores" intro="Retail abre sus rubros en su propia página. Hospitalidad es el próximo paso de Mobile One.">
+    <IndustryGrid cols={2}>
+      <IndustryCard ind={GRUPOS.retail} size="feature" />
+      <IndustryCard ind={GRUPOS.hospitalidad} size="feature" />
+    </IndustryGrid>
+  </Section>
+
+  <Section title="Otras industrias" intro="Rubros con mucho surtido y venta asistida, donde el stock de la red y el cobro en el lugar hacen la diferencia." bg="light">
+    <IndustryGrid cols={3}>
+      {porGrupo('otras').map((n) => <IndustryCard ind={n} />)}
+    </IndustryGrid>
+  </Section>
+
+  <CtaBand title="¿No ves tu industria?" text="Cuéntanos cómo vendes y conversamos sobre cómo encaja Mobile One." ctaText="Conversemos" />
+</Layout>

@@ -46,7 +46,7 @@ export const soluciones = [
     ],
     related: [
       { title: 'Integración con SAP Business One', text: 'El detalle técnico de cómo se conectan.', href: '/integraciones/erp/sap-business-one' },
-      { title: 'Retail con ERP', text: 'Un día en una tienda con el ERP conectado.', href: '/recursos/industrias/retail-con-erp' },
+      { title: 'Retail con ERP', text: 'Un día en una tienda con el ERP conectado.', href: '/industrias/retail-con-erp' },
     ],
     ctaTitle: '¿Lo vemos con tu SAP Business One?',
   },
@@ -136,7 +136,7 @@ export const soluciones = [
       { q: '¿Se integra a mi ERP?', a: 'Sí, con SAP Business One, Retail Pro y Retail Pro Prism.' },
     ],
     related: [
-      { title: 'Moda y calzado', text: 'Un día en una tienda de moda con Mobile One.', href: '/recursos/industrias/moda-y-calzado' },
+      { title: 'Moda y calzado', text: 'Un día en una tienda de moda con Mobile One.', href: '/industrias/moda-y-calzado' },
       { title: 'Producto', text: 'Todos los módulos, del terminal al panel.', href: '/producto' },
     ],
     ctaTitle: '¿Lo vemos con tu catálogo de temporada?',

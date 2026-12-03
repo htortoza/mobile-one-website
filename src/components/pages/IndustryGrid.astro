@@ -1,0 +1,28 @@
+---
+// src/components/pages/IndustryGrid.astro — grilla de tarjetas IndustryCard. cols: 4 | 3 | 2 (escritorio).
+const { cols = 4 } = Astro.props;
+---
+<div class={`igrid igrid--${cols}`} data-igrid><slot /></div>
+<style>
+  .igrid { display: grid; gap: var(--space-sm); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 900px) {
+    .igrid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .igrid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) { .igrid--3 { grid-template-columns: 1fr; } .igrid--2 { grid-template-columns: 1fr; } }
+</style>
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  // Entrada escalonada de las tarjetas. Solo toca las suyas (data-rvDone evita que otro script las anime dos veces).
+  document.addEventListener('astro:page-load', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('[data-igrid]').forEach((grid) => {
+      if (grid.dataset.igDone) return; grid.dataset.igDone = '1';
+      const cards = [...grid.querySelectorAll('[data-rv]')];
+      cards.forEach((c) => (c.dataset.rvDone = '1'));
+      gsap.from(cards, { opacity: 0, y: 28, duration: 0.9, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: grid, start: 'top 90%', once: true } });
+    });
+  });
+</script>

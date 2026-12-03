@@ -1,31 +1,33 @@
 ---
-// src/pages/recursos/industrias/[slug].astro
-// Una página por rubro (moda, electrónica, multitienda, retail con ERP). Contenido en src/data/industrias.js.
+// src/pages/industrias/[slug].astro
+// Una página por rubro (retail, hospitalidad y otras industrias). Contenido en src/data/industrias.js.
 // Estructura narrativa: hero con "ticket en vivo" -> antes/ahora -> un día en tu tienda -> lo que más usa tu rubro -> FAQ -> otros rubros -> demo.
-import Button from '../../../components/Button.astro';
-import Layout from '../../../layouts/Layout.astro';
-import Section from '../../../components/pages/Section.astro';
-import FaqList from '../../../components/pages/FaqList.astro';
-import CtaBand from '../../../components/pages/CtaBand.astro';
-import { withBase } from '../../../utils/base.js';
-import { graph, faqSchema, breadcrumbSchema, orgSchema } from '../../../utils/seo.js';
-import { industrias, ICONS } from '../../../data/industrias.js';
+import Button from '../../components/Button.astro';
+import Layout from '../../layouts/Layout.astro';
+import Section from '../../components/pages/Section.astro';
+import FaqList from '../../components/pages/FaqList.astro';
+import CtaBand from '../../components/pages/CtaBand.astro';
+import { withBase } from '../../utils/base.js';
+import { graph, faqSchema, breadcrumbSchema, orgSchema } from '../../utils/seo.js';
+import { industrias, ICONS } from '../../data/industrias.js';
 
 export function getStaticPaths() {
   return industrias.map((ind) => ({ params: { slug: ind.slug }, props: { ind } }));
 }
 const { ind } = Astro.props;
-const others = industrias.filter((i) => i.slug !== ind.slug);
+// En vías de desarrollo (gastronomía): sin prometer funciones y fuera de buscadores hasta que exista el producto.
+const soon = ind.status === 'desarrollo';
+const others = industrias.filter((i) => i.slug !== ind.slug && i.status !== 'desarrollo').sort((a, b) => (b.group === ind.group) - (a.group === ind.group));
 const trail = [
   { label: 'Inicio', href: '/' },
-  { label: 'Recursos', href: '/recursos' },
-  { label: 'Industrias', href: '/recursos#industrias' },
+  { label: 'Industrias', href: '/industrias' },
+  ...(ind.group === 'retail' ? [{ label: 'Retail', href: '/industrias/retail' }] : []),
   { label: ind.name },
 ];
 const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(ind.faqs));
 ---
 
-<Layout title={ind.seo.title} description={ind.seo.description} image="/images/og-default.jpg" schemaData={schemaData}>
+<Layout title={ind.seo.title} description={ind.seo.description} image="/images/og-default.jpg" schemaData={schemaData} noindex={soon}>
   <!-- 1. HERO: la tarjeta "ticket" muestra una venta de ejemplo (datos ficticios) -->
   <section class="ih">
     <div class="ih__bg" aria-hidden="true"><span class="ih__blob"></span><span class="ih__grid"></span></div>
@@ -33,25 +35,25 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(ind.faqs)
       <div class="ih__copy">
         <nav class="ih__crumbs" aria-label="Migas de pan">
           <a href={withBase('/')}>Inicio</a><span aria-hidden="true">/</span>
-          <a href={withBase('/recursos')}>Recursos</a><span aria-hidden="true">/</span>
-          <a href={withBase('/recursos#industrias')}>Industrias</a><span aria-hidden="true">/</span>
+          <a href={withBase('/industrias')}>Industrias</a><span aria-hidden="true">/</span>
+          {ind.group === 'retail' && <><a href={withBase('/industrias/retail')}>Retail</a><span aria-hidden="true">/</span></>}
           <span aria-current="page">{ind.name}</span>
         </nav>
         <p class="ih__pill" data-rv>{ind.eyebrow}</p>
         <h1 class="ih__title" data-rv>{ind.h1}</h1>
         <p class="ih__lead" data-rv>{ind.lead}</p>
         <div class="btn-group ih__cta" data-rv>
-          <Button href={withBase('/contacto')}>Agendar demo</Button>
+          <Button href={withBase('/contacto')}>{soon ? 'Conversemos' : 'Agendar demo'}</Button>
           <Button href={withBase('/producto')} variant="ghost">Ver el producto</Button>
         </div>
       </div>
 
-      <figure class={`tk tk--${ind.ticket.layout}`} aria-label="Ejemplo de venta en el terminal (datos ilustrativos)" data-rv>
+      <figure class={`tk tk--${ind.ticket.layout}`} aria-label={soon ? ind.name : 'Ejemplo de venta en el terminal (datos ilustrativos)'} data-rv>
         <div class="tk__glow" aria-hidden="true"></div>
         {ind.ticket.photos.map((alt, i) => (
           <span class={`tk__ph tk__ph--${i}`} aria-hidden="true"><img src={withBase(`/images/industrias/${ind.slug}-${i + 1}.webp`)} alt={alt} width="560" height="560" loading={i ? 'lazy' : 'eager'} /></span>
         ))}
-        <div class="tk__card">
+        {!soon && <div class="tk__card">
           <div class="tk__head"><span class="tk__store"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS.store.split('|').map((d) => <path d={d} />)}</svg>{ind.ticket.store}</span><span class="tk__live"><i></i>en vivo</span></div>
           <ul class="tk__list">
             {ind.ticket.items.map((it, i) => (
@@ -63,15 +65,15 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(ind.faqs)
             ))}
           </ul>
           <div class="tk__foot"><span>Total</span><strong>{ind.ticket.total}</strong></div>
-        </div>
-        <div class="tk__float" aria-hidden="true"><i></i>{ind.ticket.float}</div>
-        <div class="tk__crowd" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS.people.split('|').map((d) => <path d={d} />)}</svg>{ind.ticket.crowd}</div>
+        </div>}
+        {soon ? <div class="tk__float tk__float--soon"><i></i>{ind.ticket.float}</div> : <div class="tk__float" aria-hidden="true"><i></i>{ind.ticket.float}</div>}
+        {!soon && <div class="tk__crowd" aria-hidden="true"><svg viewBox="0 0 24 24">{ICONS.people.split('|').map((d) => <path d={d} />)}</svg>{ind.ticket.crowd}</div>}
       </figure>
     </div>
   </section>
 
   <!-- 2. ANTES / CON MOBILE ONE -->
-  <section class="ib">
+  {!soon && <section class="ib">
     <div class="container ib__inner">
       <div class="ib__head" data-rv>
         <h2>Lo que frena a tu rubro, resuelto</h2>
@@ -88,10 +90,10 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(ind.faqs)
         ))}
       </ol>
     </div>
-  </section>
+  </section>}
 
   <!-- 3. UN DÍA EN TU TIENDA (línea de tiempo) -->
-  <section class="id">
+  {!soon && <section class="id">
     <div class="container id__inner">
       <div class="id__head" data-rv>
         <h2>{ind.dayTitle}</h2>
@@ -111,17 +113,17 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(ind.faqs)
         ))}
       </ol>
     </div>
-  </section>
+  </section>}
 
   <!-- 4. IMAGEN + LO QUE MÁS USA TU RUBRO -->
   <section class="im">
     <div class="container im__inner">
       <div class="im__media" data-rv>
         <img src={withBase(ind.image)} alt={ind.imageAlt} loading="lazy" width="960" height="720" />
-        <span class="im__badge">Menos de una semana para implementar</span>
+        {!soon && <span class="im__badge">Menos de una semana para implementar</span>}
       </div>
       <div class="im__copy">
-        <h2 data-rv>Lo que más usa tu rubro</h2>
+        <h2 data-rv>{soon ? 'Lo que ya funciona hoy en Mobile One' : 'Lo que más usa tu rubro'}</h2>
         <ul class="im__mods">
           {ind.modules.map((m) => (
             <li data-rv>
@@ -140,10 +142,10 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(ind.faqs)
   <!-- 5. OTROS RUBROS -->
   <section class="io">
     <div class="container io__inner">
-      <h2 data-rv>Otros rubros</h2>
+      <h2 data-rv>Otras industrias</h2>
       <div class="io__grid">
         {others.map((o) => (
-          <a class="io__card" href={withBase(`/recursos/industrias/${o.slug}`)} data-rv>
+          <a class="io__card" href={withBase(`/industrias/${o.slug}`)} data-rv>
             <small>Industria</small><b>{o.name}</b><span>{o.short}</span><i aria-hidden="true">→</i>
           </a>
         ))}
@@ -151,7 +153,7 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(ind.faqs)
     </div>
   </section>
 
-  <CtaBand title={ind.ctaTitle} text="Agenda una demo de 30 minutos con tu catálogo." />
+  <CtaBand title={ind.ctaTitle} ctaText={soon ? 'Conversemos' : 'Agendar demo'} text={soon ? 'Cuéntanos cómo operan tus locales y conversemos.' : 'Agenda una demo de 30 minutos con tu catálogo.'} />
 </Layout>
 
 <script>
@@ -160,7 +162,7 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(ind.faqs)
   gsap.registerPlugin(ScrollTrigger);
   document.addEventListener('astro:page-load', () => {
     // Solo esta página: los otros scripts de la web también escuchan astro:page-load y no deben tocar estos elementos.
-    if (!location.pathname.includes('/recursos/industrias/')) return;
+    if (!location.pathname.includes('/industrias/')) return;
     if (!document.querySelector('.ih')) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     gsap.utils.toArray('[data-rv]').forEach((el, i) => {

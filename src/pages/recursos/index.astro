@@ -17,7 +17,6 @@ const heroItems = [
   { tag: 'Guía de uso', title: 'De la apertura al cierre', text: 'El recorrido de una venta, en resumen.', href: '#guia-de-uso' },
   { tag: 'Perfiles', title: 'Cada persona, su vista', text: 'Vendedor, supervisor, soporte y administrador.', href: '#perfiles' },
   { tag: 'Equipo', title: 'Detrás de cada sistema', text: 'Quién desarrolla y acompaña Mobile One.', href: '#equipo' },
-  { tag: 'Industrias', title: 'Soluciones por rubro', text: 'Moda, deporte, belleza, hogar, electrónica, ópticas y más.', href: '#industrias' },
 ];
 
 const useCases = [
@@ -41,7 +40,6 @@ const profiles = [
   { i: 'Ad', t: 'Administrador', d: 'Gestiona tiendas, usuarios y las funciones que se activan por cliente.' },
 ];
 
-import { industrias } from '../../data/industrias.js';
 ---
 
 <Layout
@@ -104,18 +102,6 @@ import { industrias } from '../../data/industrias.js';
 
   <!-- Quiénes somos -->
   <TeamDot bg="primary" />
-
-  <!-- Industrias: lista editorial -->
-  <section class="ind" id="industrias">
-    <div class="container ind__inner">
-      <div class="head" data-rv><h2>Soluciones por industria</h2><p>Mobile One se adapta a cada rubro del retail.</p></div>
-      <ul class="ind__list" role="list">
-        {industrias.map((n) => (
-          <li data-rv><a href={withBase(`/recursos/industrias/${n.slug}`)}><span><b>{n.name}</b><small>{n.short}</small></span><i aria-hidden="true">→</i></a></li>
-        ))}
-      </ul>
-    </div>
-  </section>
 
   <CtaBand />
 </Layout>
@@ -194,12 +180,4 @@ import { industrias } from '../../data/industrias.js';
   /* Equipo */
 
   /* Industrias */
-  .ind { background: var(--bg-secondary); padding-block: var(--space-xl); }
-  .ind__inner { display: grid; gap: var(--space-lg); }
-  .ind__list { list-style: none; display: grid; }
-  .ind__list li { border-top: 1px solid var(--border); } .ind__list li:last-child { border-bottom: 1px solid var(--border); }
-  .ind__list a { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); padding-block: 1.5rem; text-decoration: none; color: var(--navy); font-family: var(--font-heading); font-size: clamp(1.5rem, 3.2vw, 2.6rem); letter-spacing: -.025em; line-height: 1.1; transition: padding-left .6s var(--ease-expo), color .4s; }
-  .ind__list a span { display: grid; gap: .35rem; } .ind__list a b { font-weight: 500; } .ind__list a small { font-family: var(--font-body); font-size: var(--text-base); letter-spacing: 0; color: var(--text-secondary); }
-  .ind__list a i { font-style: normal; color: var(--accent); transition: transform .6s var(--ease-expo); }
-  .ind__list a:hover { padding-left: 1.2rem; color: var(--accent); } .ind__list a:hover i { transform: translateX(10px); }
 </style>

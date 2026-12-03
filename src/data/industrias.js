@@ -1,5 +1,5 @@
 // src/data/industrias.js
-// Contenido de las páginas /recursos/industrias/{slug}. Cada rubro cuenta SU historia
+// Contenido de las páginas /industrias/{slug}. Cada rubro cuenta SU historia
 // con las capacidades reales del producto (ver /producto y la propuesta comercial).
 // Los datos dentro de la tarjeta "ticket" del hero son ficticios (solo ilustran la pantalla).
 // Sin cifras inventadas: las únicas métricas son las ya publicadas (100+ tiendas, menos de una semana, Chile y Perú).
@@ -35,6 +35,11 @@ export const ICONS = {
   glasses: 'M3 13a3 3 0 1 0 6 0 3 3 0 0 0-6 0|M15 13a3 3 0 1 0 6 0 3 3 0 0 0-6 0|M9 13h6|M3 13 2 9|M21 13l1-4',
   watch: 'M8 7h8v10H8Z|M9 7l1-4h4l1 4|M9 17l1 4h4l1-4',
   card: 'M2 6h20v12H2Z|M2 10h20',
+  wrench: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5Z',
+  book: 'M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4Z|M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6Z',
+  paw: 'M6.5 11a2 2.5 0 1 0 0-5 2 2.5 0 0 0 0 5Z|M17.5 11a2 2.5 0 1 0 0-5 2 2.5 0 0 0 0 5Z|M10 8a2 2.5 0 1 0 0-5 2 2.5 0 0 0 0 5Z|M14 8a2 2.5 0 1 0 0-5 2 2.5 0 0 0 0 5Z|M12 12c-3 0-6 3-6 5.5 0 1.7 1.5 2.5 3 2.5 1 0 2-.5 3-.5s2 .5 3 .5c1.5 0 3-.8 3-2.5C18 15 15 12 12 12Z',
+  gift: 'M4 11h16v9H4Z|M3 7h18v4H3Z|M12 7v13|M12 7c-2.5 0-4-1-4-2.5S9.5 2.5 12 7Z|M12 7c2.5 0 4-1 4-2.5S14.5 2.5 12 7Z',
+  cup: 'M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z|M17 10h2a2 2 0 0 1 0 4h-2|M7 3v2|M11 3v2|M15 3v2',
 };
 
 export const industrias = [
@@ -454,6 +459,387 @@ export const industrias = [
       { q: '¿Sirve para varias tiendas?', a: 'Sí. Todas las tiendas comparten la plataforma y el stock, y el panel muestra lo que pasó en cada una.' },
     ],
   },
+  // ── Hospitalidad ──
+  // Gastronomía NO existe todavía como producto (ver src/data/comparativas.js y el noindex de Toteat en astro.config.mjs).
+  // Esta página lo dice sin rodeos, no promete funciones y no se indexa hasta que exista la versión.
+  {
+    slug: 'restaurantes-y-cafes',
+    group: 'hospitalidad',
+    status: 'desarrollo',
+    ctaTitle: 'Conversemos sobre tus locales de comida',
+    name: 'Restaurantes y cafés',
+    short: 'Versión para gastronomía en desarrollo. Conversemos.',
+    seo: {
+      title: 'Mobile One para restaurantes y cafés: versión en desarrollo',
+      description: 'Mobile One es un punto de venta para retail y está desarrollando su versión para gastronomía. Si tu grupo opera tiendas y locales de comida, conversemos.',
+    },
+    eyebrow: 'Hospitalidad · En desarrollo',
+    h1: 'Mobile One para restaurantes y cafés, en desarrollo',
+    lead: 'Hoy Mobile One es un punto de venta para retail y estamos desarrollando su versión para gastronomía. Si tu grupo opera tiendas y locales de comida, conversemos y cuéntanos cómo trabajas.',
+    image: '/images/solucion-backoffice.webp',
+    imageAlt: 'Encargada revisando las ventas de la red en un panel web',
+    ticket: {
+      layout: 'd',
+      photos: ['Barra de café con baldosas azules y baristas atendiendo', 'Dos personas en la barra de una cafetería con paneles azules', 'Barista frente a un muro azul en una cafetería'],
+      crowd: '',
+      store: '',
+      items: [],
+      total: '',
+      float: 'Versión para gastronomía en desarrollo',
+    },
+    pains: [],
+    dayTitle: '',
+    day: [],
+    modules: [
+      { name: 'Cobro con tu terminal', text: 'Transbank, Getnet o Mercado Pago en Chile; Niubiz o Mercado Pago en Perú, sin cambiar de terminal.', href: '/integraciones/medios-de-pago' },
+      { name: 'Documentos electrónicos', text: 'Boleta o factura al cobrar, según el país.', href: '/integraciones/facturacion' },
+      { name: 'Reportes de ventas', text: 'Lo que pasa en cada tienda, en un tablero.', href: '/producto#en-la-tienda' },
+      { name: 'Tu ERP conectado', text: 'SAP Business One, Retail Pro y Retail Pro Prism.', href: '/integraciones/erp' },
+    ],
+    faqs: [
+      { q: '¿Mobile One sirve hoy para restaurantes?', a: 'Todavía no. Mobile One es un punto de venta para retail y estamos desarrollando su versión para gastronomía. Si te interesa, conversemos.' },
+      { q: '¿Y si mi grupo tiene tiendas y locales de comida?', a: 'Tus tiendas pueden operar hoy con Mobile One. Conversemos sobre cómo trabajas para ver qué necesitan tus locales.' },
+      { q: '¿Qué necesita saber el equipo de Mobile One?', a: 'Cómo opera tu local: qué vendes, cómo cobras y qué sistemas usas. Con eso sabemos qué debe resolver la versión para gastronomía.' },
+    ],
+  },
+  // ── Otras industrias ──
+  {
+    slug: 'ferreterias-y-construccion',
+    group: 'otras',
+    ctaTitle: 'Mobile One en tu ferretería',
+    name: 'Ferreterías y construcción',
+    short: 'Encuentra el producto, valida el stock y factura sin ir a caja.',
+    seo: {
+      title: 'POS para ferreterías y tiendas de construcción | Mobile One',
+      description: 'Encuentra el producto, valida el stock de toda la red y cobra con boleta o factura desde el pasillo. POS móvil para ferreterías y tiendas de construcción. Chile y Perú.',
+    },
+    eyebrow: 'Ferreterías y construcción',
+    h1: 'POS para ferreterías: encuentra el producto y cobra sin ir a caja',
+    lead: 'En una ferretería el cliente pregunta por decenas de productos y rara vez sabe el nombre exacto. Con Mobile One tu vendedor busca o escanea el artículo, ve el stock de toda la red y cobra con boleta o factura desde el mismo pasillo.',
+    image: '/images/solucion-stock.webp',
+    imageAlt: 'Vendedor consultando el stock de toda la red desde el terminal Mobile One',
+    ticket: {
+      layout: 'b',
+      photos: ['Pasillo de una ferretería con herramientas sobre un panel azul', 'Martillos colgados en un panel perforado', 'Herramientas ordenadas en un muro de taller'],
+      crowd: '4 clientes en el pasillo',
+      store: 'Sucursal Maipú',
+      items: [
+        { icon: 'wrench', name: 'Taladro percutor 650 W', meta: 'Código escaneado', tag: 'En esta tienda', tone: 'here' },
+        { icon: 'box', name: 'Cemento 25 kg x 40', meta: 'Pedido para obra', tag: 'Otra tienda · despacho viernes', tone: 'net' },
+        { icon: 'tag', name: 'Pack tornillos y tarugos', meta: 'Lista de precio empresa', tag: 'Precio aplicado', tone: 'promo' },
+      ],
+      total: '$214.560',
+      float: 'Factura emitida al cobrar',
+    },
+    pains: [
+      { now: 'El cliente pregunta por un producto y el vendedor tiene que ir a buscarlo a la bodega.', then: 'El vendedor busca o escanea el artículo desde el terminal y ve al instante cuánto hay en esta tienda y en las otras.' },
+      { now: 'Una venta para una obra termina en una factura hecha aparte.', then: 'La boleta o la factura sale al cobrar, desde el mismo terminal, con los datos del cliente.' },
+      { now: 'El precio cambia según quién compra y alguien tiene que acordarse.', then: 'Las listas de precio por tienda o por empresa viven en el sistema y se aplican solas al armar la venta.' },
+    ],
+    dayTitle: 'Un día en una ferretería con Mobile One',
+    day: [
+      { time: '08:30', title: 'Abres turno', text: 'El vendedor escanea su credencial y el QR de la tienda. En segundos está operando.', mod: 'Ingreso por QR' },
+      { time: '10:15', title: 'Un cliente busca un repuesto', text: 'Escanea o busca el producto y ve el stock de esta tienda y de las otras, sin ir a la bodega.', mod: 'Catálogo y stock en línea' },
+      { time: '10:25', title: 'No está en la tienda', text: 'No se pierde la venta: se deja con retiro en otra sucursal o con despacho a domicilio, en la misma transacción.', mod: 'Pasillo infinito' },
+      { time: '12:40', title: 'Venta para una obra', text: 'Se aplica la lista de precio de la empresa y la factura sale al cobrar.', mod: 'Listas de precio y facturación' },
+      { time: '16:00', title: 'Llega un pedido', text: 'Se escanean los bultos contra el documento, se cuadran las cantidades y el stock se actualiza para toda la red.', mod: 'Recepción' },
+    ],
+    modules: [
+      { name: 'Catálogo y stock en línea', text: 'Busca o escanea el producto y valida el stock al agregarlo.', href: '/producto#armar-venta' },
+      { name: 'Pasillo infinito', text: 'Vende lo que falta en la tienda con retiro o despacho.', href: '/producto#red-completa' },
+      { name: 'Facturación electrónica', text: 'Boleta o factura al cobrar.', href: '/integraciones/facturacion' },
+      { name: 'Recepción de mercadería', text: 'Un escaneo por bulto, cuadrado con el documento.', href: '/producto#recepcion' },
+    ],
+    faqs: [
+      { q: '¿Puedo emitir factura desde el terminal?', a: 'Sí. Mobile One emite boleta o factura electrónica al cobrar, según el país, desde el mismo equipo.' },
+      { q: '¿Puedo vender con retiro o despacho si falta stock?', a: 'Sí. El vendedor ve el stock de otras sucursales y bodegas, y deja la venta con retiro en otra tienda o con despacho a domicilio.' },
+      { q: '¿Se conecta con mi ERP?', a: 'Sí, con SAP Business One, Retail Pro y Retail Pro Prism. Consulta el stock y registra cada venta en tu ERP.' },
+    ],
+  },
+  {
+    slug: 'librerias-y-papelerias',
+    group: 'otras',
+    ctaTitle: 'Mobile One en tu librería o papelería',
+    name: 'Librerías y papelerías',
+    short: 'Del código de barras al cobro, con promociones y giftcards.',
+    seo: {
+      title: 'POS para librerías y papelerías | Mobile One',
+      description: 'Escanea el código, ve el stock de toda tu red y cobra con boleta electrónica. Promociones y giftcards desde el terminal. POS para librerías y papelerías en Chile y Perú.',
+    },
+    eyebrow: 'Librerías y papelerías',
+    h1: 'POS para librerías: del código de barras al cobro, en el mismo lugar',
+    lead: 'Un lector pregunta por un título, un apoderado busca útiles. Con Mobile One tu vendedor escanea el producto, ve cuántos hay en toda la red y cobra al instante, con promociones y giftcards incluidas.',
+    image: '/images/solucion-promo.webp',
+    imageAlt: 'Vendedora cobrando con un descuento aplicado automáticamente',
+    ticket: {
+      layout: 'c',
+      photos: ['Librería luminosa con estanterías turquesa y mesas de café', 'Cuaderno azul con un lápiz sobre fondo azul', 'Librería con estanterías de madera y lámparas colgantes'],
+      crowd: '6 clientes en la sala',
+      store: 'Librería Providencia',
+      items: [
+        { icon: 'book', name: 'Novela de bolsillo', meta: 'Código escaneado', tag: 'En esta tienda', tone: 'here' },
+        { icon: 'tag', name: 'Pack de cuadernos universitarios', meta: '3 unidades', tag: 'Promoción aplicada', tone: 'promo' },
+        { icon: 'card', name: 'Giftcard $20.000', meta: 'Pago mixto', tag: 'Saldo aplicado', tone: 'net' },
+      ],
+      total: '$38.570',
+      float: 'Boleta emitida al instante',
+    },
+    pains: [
+      { now: 'El cliente busca un título y el vendedor revisa estantes y bodega a mano.', then: 'El vendedor escanea o busca el producto y ve el stock de esta tienda y de las demás.' },
+      { now: 'En temporada alta, la fila en caja se lleva las ventas.', then: 'El vendedor cobra donde está el cliente, con el mismo terminal de pago. La caja deja de ser el cuello de botella.' },
+      { now: 'Los descuentos y las giftcards se calculan a mano.', then: 'Las promociones se aplican solas al cobrar y las giftcards se usan como medio de pago, incluso en pagos mixtos.' },
+    ],
+    dayTitle: 'Un día en una librería con Mobile One',
+    day: [
+      { time: '09:30', title: 'Abres turno', text: 'El vendedor escanea su credencial y el QR de la tienda. En segundos está operando.', mod: 'Ingreso por QR' },
+      { time: '11:00', title: 'Un lector pregunta por un título', text: 'Escanea el código y ve cuántos ejemplares hay en esta tienda y en las otras, sin ir a la bodega.', mod: 'Catálogo y stock en línea' },
+      { time: '11:08', title: 'No está en esta sucursal', text: 'La venta no se pierde: queda con retiro en otra tienda o con despacho a domicilio.', mod: 'Pasillo infinito' },
+      { time: '13:00', title: 'Compra con giftcard y promoción', text: 'La promoción se aplica sola y la giftcard se suma al pago, aunque haya que completar con tarjeta.', mod: 'Promociones y giftcards' },
+      { time: '17:30', title: 'Cierras con datos', text: 'El encargado revisa en el panel todo lo vendido en el turno, sin pedir reportes.', mod: 'Panel de control' },
+    ],
+    modules: [
+      { name: 'Catálogo y stock en línea', text: 'Escanea o busca el producto y valida el stock al agregarlo.', href: '/producto#armar-venta' },
+      { name: 'Promociones y cupones', text: 'Descuentos que se aplican solos al cobrar.', href: '/producto#cerrar-venta' },
+      { name: 'Giftcards y pagos mixtos', text: 'Paga con giftcard y completa con tarjeta en la misma venta.', href: '/producto#cerrar-venta' },
+      { name: 'Documentos electrónicos', text: 'Boleta o factura al instante, integrada a tu facturador.', href: '/integraciones/facturacion' },
+    ],
+    faqs: [
+      { q: '¿Puedo cobrar con giftcard y completar con tarjeta?', a: 'Sí. Mobile One admite giftcards y pagos mixtos en la misma venta.' },
+      { q: '¿Las promociones se aplican automáticamente?', a: 'Sí. Las reglas por cliente, categoría, marca o ticket se aplican solas al cobrar, sin cálculos a mano.' },
+      { q: '¿Tengo que cambiar mi terminal de pago?', a: 'No. Mobile One opera sobre el terminal que ya usas, con Transbank, Getnet, Mercado Pago o Niubiz.' },
+    ],
+  },
+  {
+    slug: 'tiendas-de-mascotas',
+    group: 'otras',
+    icon: 'paw',
+    ctaTitle: 'Mobile One en tu tienda de mascotas',
+    name: 'Tiendas de mascotas',
+    short: 'Identifica al cliente, valida el stock y despacha a casa.',
+    seo: {
+      title: 'POS para tiendas de mascotas | Mobile One',
+      description: 'Identifica al cliente al vender, valida el stock de toda tu red y deja la compra con retiro o despacho a domicilio. POS móvil para tiendas de mascotas. Chile y Perú.',
+    },
+    eyebrow: 'Tiendas de mascotas',
+    h1: 'POS para tiendas de mascotas: atiende, cobra y despacha a casa',
+    lead: 'Alimento, accesorios y consejos: en una tienda de mascotas la venta se hace de pie, junto al cliente. Con Mobile One tu equipo ve el stock de toda la red, identifica al cliente al vender y cobra ahí mismo, con retiro en otra tienda o despacho a domicilio.',
+    image: '/images/solucion-fila.webp',
+    imageAlt: 'Vendedora cobrando con el terminal Mobile One en la sala de una tienda',
+    ticket: {
+      layout: 'a',
+      photos: ['Gatito sobre un fondo turquesa', 'Perro con un peluche en la boca sobre fondo blanco', 'Gato asomado en la vitrina de una tienda'],
+      crowd: '3 clientes en la sala',
+      store: 'Tienda Ñuñoa',
+      items: [
+        { icon: 'bag', name: 'Alimento perro adulto 15 kg', meta: 'Cliente identificado', tag: 'Despacho a domicilio', tone: 'net' },
+        { icon: 'paw', name: 'Collar y correa', meta: 'Talla M', tag: 'En esta tienda', tone: 'here' },
+        { icon: 'tag', name: 'Snacks pack x3', meta: 'Promoción por compra', tag: 'Promoción aplicada', tone: 'promo' },
+      ],
+      total: '$96.370',
+      float: 'Boleta emitida al instante',
+    },
+    pains: [
+      { now: 'El saco de alimento que pide el cliente no está en la tienda.', then: 'El vendedor ve el stock de las otras tiendas y deja la compra con retiro o con despacho a domicilio.' },
+      { now: 'En cada venta el cliente tiene que repetir sus datos.', then: 'El vendedor identifica al cliente al vender y la boleta o factura sale con sus datos.' },
+      { now: 'Los packs y descuentos se arman a mano en caja.', then: 'Las promociones se aplican solas al cobrar, sin cálculos del vendedor.' },
+    ],
+    dayTitle: 'Un día en una tienda de mascotas con Mobile One',
+    day: [
+      { time: '09:00', title: 'Abres turno', text: 'El vendedor escanea su credencial y el QR de la tienda. En segundos está operando.', mod: 'Ingreso por QR' },
+      { time: '11:20', title: 'Llega un cliente con su perro', text: 'Busca el alimento, ve las presentaciones y cuántas hay en cada tienda, sin ir a la bodega.', mod: 'Catálogo y stock en línea' },
+      { time: '11:26', title: 'El saco grande está en otra tienda', text: 'La venta no se pierde: queda con retiro programado o con despacho a su casa.', mod: 'Pasillo infinito' },
+      { time: '12:05', title: 'Cobras con promoción', text: 'El cliente queda identificado, la promoción se aplica sola y la boleta sale al instante.', mod: 'Clientes y promociones' },
+      { time: '16:30', title: 'Llega mercadería', text: 'Se escanean los bultos, se cuadran las cantidades y el stock se actualiza para toda la red.', mod: 'Recepción' },
+    ],
+    modules: [
+      { name: 'Pasillo infinito', text: 'Vende lo que falta en la tienda con retiro o despacho.', href: '/producto#red-completa' },
+      { name: 'Clientes', text: 'Identifica al cliente al vender.', href: '/producto#armar-venta' },
+      { name: 'Promociones y cupones', text: 'Descuentos que se aplican solos al cobrar.', href: '/producto#cerrar-venta' },
+      { name: 'Documentos electrónicos', text: 'Boleta o factura al instante, integrada a tu facturador.', href: '/integraciones/facturacion' },
+    ],
+    faqs: [
+      { q: '¿Puedo despachar la compra a domicilio?', a: 'Sí. Si el producto no está en la tienda, el vendedor ve el stock de la red y deja la venta con retiro en otra tienda o con despacho a domicilio.' },
+      { q: '¿Puedo identificar al cliente al vender?', a: 'Sí. El vendedor identifica al cliente en la venta y el documento electrónico sale con sus datos.' },
+      { q: '¿Sirve para una cadena con varias tiendas?', a: 'Está hecho para eso. Todas las tiendas comparten stock, usuarios, precios y promociones, y desde el panel ves lo que pasa en cada una.' },
+    ],
+  },
+  {
+    slug: 'almacenes-y-minimarkets',
+    group: 'otras',
+    icon: 'bag',
+    ctaTitle: 'Mobile One en tu minimarket',
+    name: 'Almacenes y minimarkets',
+    short: 'Escanea, cobra rápido y controla tu stock.',
+    seo: {
+      title: 'POS para almacenes y minimarkets | Mobile One',
+      description: 'Escanea productos, cobra con boleta electrónica y controla tu stock en tiempo real. POS para almacenes y minimarkets. Chile y Perú.',
+    },
+    eyebrow: 'Almacenes y minimarkets',
+    h1: 'POS para almacenes y minimarkets: escanea, cobra y controla tu stock',
+    lead: 'En un almacén o minimarket la fila no puede esperar. Con Mobile One escaneas cada producto, cobras con boleta electrónica y sabes qué te queda en el estante, sin planillas ni cuadernos.',
+    image: '/images/solucion-fila.webp',
+    imageAlt: 'Vendedora cobrando con el terminal Mobile One en la sala de una tienda',
+    ticket: {
+      layout: 'a',
+      photos: ['Estantes de un almacén de barrio con productos ordenados', 'Mostrador de un minimarket con productos a la vista', 'Vendedor atendiendo en un almacén de barrio'],
+      crowd: '3 clientes en la fila',
+      store: 'Minimarket Providencia',
+      items: [
+        { icon: 'bag', name: 'Bebida 1,5 L', meta: 'Escaneado', tag: 'En esta tienda', tone: 'here' },
+        { icon: 'tag', name: 'Pan de molde', meta: 'Escaneado', tag: 'En esta tienda', tone: 'here' },
+        { icon: 'tag', name: 'Pack galletas x3', meta: 'Promoción por compra', tag: 'Promoción aplicada', tone: 'promo' },
+      ],
+      total: '$7.840',
+      float: 'Boleta emitida al instante',
+    },
+    pains: [
+      { now: 'El stock se anota en un cuaderno y nunca coincide.', then: 'Cada venta descuenta el stock sola y ves cuánto queda de cada producto.' },
+      { now: 'Cobrar uno a uno hace crecer la fila.', then: 'Escaneas, cobras y emites la boleta en segundos, desde el mismo mostrador.' },
+      { now: 'Si se cae el internet, se detiene la venta.', then: 'La caja de pago instalada sigue vendiendo y emitiendo boleta sin conexión, y todo se sincroniza al volver.' },
+    ],
+    dayTitle: 'Un día en un almacén o minimarket con Mobile One',
+    day: [
+      { time: '09:00', title: 'Abres turno', text: 'Escaneas tu credencial y el QR de la tienda. En segundos estás operando.', mod: 'Ingreso por QR' },
+      { time: '11:30', title: 'Atiendes en el mostrador o en el pasillo', text: 'Buscas o escaneas el producto y ves su stock al instante, sin revisar la bodega.', mod: 'Catálogo y stock en línea' },
+      { time: '12:10', title: 'Cobras con promoción', text: 'La promoción se aplica sola y la boleta sale al instante.', mod: 'Promociones y cupones' },
+      { time: '15:00', title: 'Se cae el internet', text: 'La caja de pago instalada sigue vendiendo y emitiendo boleta; todo se sincroniza al volver la conexión.', mod: 'Caja que sigue vendiendo' },
+      { time: '18:30', title: 'Cierras el día', text: 'Revisas lo vendido y cuadras la caja sin planillas.', mod: 'Cierre de caja' },
+    ],
+    modules: [
+      { name: 'Catálogo y stock', text: 'Busca o escanea y ve cuánto hay, al instante.', href: '/producto#armar-venta' },
+      { name: 'Cobro y documentos', text: 'Boleta o factura al instante, integrada a tu facturador.', href: '/integraciones/facturacion' },
+      { name: 'Promociones y cupones', text: 'Descuentos que se aplican solos al cobrar.', href: '/producto#cerrar-venta' },
+      { name: 'Caja que sigue vendiendo', text: 'Sin internet, la caja de pago sigue cobrando y sincroniza al volver.', href: '/producto' },
+    ],
+    faqs: [
+      { q: '¿Sirve para un negocio de una sola tienda?', a: 'Sí. Parte con una tienda y crece a varias sin cambiar de sistema: stock, precios y promociones se comparten entre todas.' },
+      { q: '¿Puedo seguir vendiendo si se cae el internet?', a: 'La caja de pago instalada sí: sigue vendiendo y emitiendo boleta sin internet, y sincroniza al volver. El POS móvil necesita conexión.' },
+      { q: '¿Emite boleta electrónica?', a: 'Sí. La boleta o factura sale al instante, integrada a tu facturador.' },
+    ],
+  },
+  {
+    slug: 'jugueterias-y-regalos',
+    group: 'otras',
+    icon: 'gift',
+    ctaTitle: 'Mobile One en tu juguetería',
+    name: 'Jugueterías y regalos',
+    short: 'Promociones de temporada y stock siempre al día.',
+    seo: {
+      title: 'POS para jugueterías y tiendas de regalos | Mobile One',
+      description: 'Atiende en la sala, aplica promociones de temporada y cobra con boleta electrónica. POS para jugueterías y tiendas de regalos. Chile y Perú.',
+    },
+    eyebrow: 'Jugueterías y regalos',
+    h1: 'POS para jugueterías y tiendas de regalos: vende en temporada sin perder una venta',
+    lead: 'Navidad, Día del Niño, cumpleaños: tu venta se concentra en pocas semanas. Con Mobile One tu equipo atiende en la sala, ve el stock al instante, aplica promociones y cobra ahí mismo, sin filas ni cálculos a mano.',
+    image: '/images/solucion-fila.webp',
+    imageAlt: 'Vendedora cobrando con el terminal Mobile One en la sala de una tienda',
+    ticket: {
+      layout: 'a',
+      photos: ['Estantería de una juguetería con juguetes de colores', 'Regalos envueltos sobre un mostrador', 'Vitrina de una tienda de regalos'],
+      crowd: '4 clientes en la sala',
+      store: 'Tienda Las Condes',
+      items: [
+        { icon: 'gift', name: 'Set de bloques 120 piezas', meta: 'Código escaneado', tag: 'En esta tienda', tone: 'here' },
+        { icon: 'tag', name: 'Peluche mediano', meta: 'Promoción de temporada', tag: 'Promoción aplicada', tone: 'promo' },
+        { icon: 'bag', name: 'Juego de mesa familiar', meta: 'Stock en otra tienda', tag: 'Retiro en otra tienda', tone: 'net' },
+      ],
+      total: '$58.970',
+      float: 'Boleta emitida al instante',
+    },
+    pains: [
+      { now: 'En temporada el cliente espera y la fila se lleva la venta.', then: 'El vendedor cobra en la sala con el POS móvil, sin enviar al cliente a la caja.' },
+      { now: 'Los descuentos de temporada se calculan a mano.', then: 'Las promociones y cupones se aplican solos al cobrar.' },
+      { now: 'El juguete que pide el cliente no está en la tienda.', then: 'El vendedor ve el stock de otras tiendas y deja la venta con retiro o despacho.' },
+    ],
+    dayTitle: 'Un día en una juguetería con Mobile One',
+    day: [
+      { time: '09:00', title: 'Abres turno', text: 'Escaneas tu credencial y el QR de la tienda. En segundos estás operando.', mod: 'Ingreso por QR' },
+      { time: '11:30', title: 'Atiendes en el mostrador o en el pasillo', text: 'Buscas o escaneas el producto y ves su stock al instante, sin revisar la bodega.', mod: 'Catálogo y stock en línea' },
+      { time: '12:10', title: 'Cobras con promoción', text: 'La promoción se aplica sola y la boleta sale al instante.', mod: 'Promociones y cupones' },
+      { time: '15:00', title: 'Se cae el internet', text: 'La caja de pago instalada sigue vendiendo y emitiendo boleta; todo se sincroniza al volver la conexión.', mod: 'Caja que sigue vendiendo' },
+      { time: '18:30', title: 'Cierras el día', text: 'Revisas lo vendido y cuadras la caja sin planillas.', mod: 'Cierre de caja' },
+    ],
+    modules: [
+      { name: 'Catálogo y stock', text: 'Busca o escanea y ve cuánto hay, al instante.', href: '/producto#armar-venta' },
+      { name: 'Cobro y documentos', text: 'Boleta o factura al instante, integrada a tu facturador.', href: '/integraciones/facturacion' },
+      { name: 'Promociones y cupones', text: 'Descuentos que se aplican solos al cobrar.', href: '/producto#cerrar-venta' },
+      { name: 'Caja que sigue vendiendo', text: 'Sin internet, la caja de pago sigue cobrando y sincroniza al volver.', href: '/producto' },
+    ],
+    faqs: [
+      { q: '¿Puedo configurar promociones de temporada?', a: 'Sí. Defines promociones y cupones y se aplican solos al cobrar.' },
+      { q: '¿Sirve si tengo una sola tienda?', a: 'Sí. Puedes partir con una tienda y sumar más después sin cambiar de sistema.' },
+      { q: '¿Puedo vender un producto que está en otra tienda?', a: 'Sí. El vendedor ve el stock de la red y deja la venta con retiro en otra tienda o despacho.' },
+    ],
+  },
+  {
+    slug: 'pequenos-comercios',
+    group: 'otras',
+    icon: 'store',
+    ctaTitle: 'Mobile One en tu comercio',
+    name: 'Pequeños comercios',
+    short: 'Si vendes en un local, Mobile One se adapta a ti.',
+    seo: {
+      title: 'POS para pequeños comercios y emprendedores | Mobile One',
+      description: 'POS para pequeños comercios con local: cobra con boleta electrónica, controla tu stock y crece de una a varias tiendas. Chile y Perú.',
+    },
+    eyebrow: 'Pequeños comercios',
+    h1: 'POS para pequeños comercios: ordena tu venta y haz crecer tu negocio',
+    lead: 'Boutiques, tiendas de barrio, emprendimientos con local: si vendes productos y quieres cobrar con boleta, controlar tu stock y dejar atrás las planillas, Mobile One se adapta a tu tamaño y crece contigo.',
+    image: '/images/solucion-fila.webp',
+    imageAlt: 'Vendedora cobrando con el terminal Mobile One en la sala de una tienda',
+    ticket: {
+      layout: 'a',
+      photos: ['Dueña de una tienda atendiendo en el mostrador', 'Productos artesanales en una tienda independiente', 'Boutique con ropa colgada'],
+      crowd: '2 clientes en la sala',
+      store: 'Tienda Centro',
+      items: [
+        { icon: 'bag', name: 'Producto escaneado', meta: 'Cliente identificado', tag: 'En esta tienda', tone: 'here' },
+        { icon: 'tag', name: 'Segundo producto', meta: 'Promoción por compra', tag: 'Promoción aplicada', tone: 'promo' },
+        { icon: 'store', name: 'Tercer producto', meta: 'Código escaneado', tag: 'En esta tienda', tone: 'here' },
+      ],
+      total: '$34.500',
+      float: 'Boleta emitida al instante',
+    },
+    pains: [
+      { now: 'Llevas ventas y stock en planillas que nunca cuadran.', then: 'Cada venta actualiza tu stock y ves tu negocio desde un panel.' },
+      { now: 'Emitir boletas es un trámite aparte.', then: 'La boleta o factura sale al cobrar, integrada a tu facturador.' },
+      { now: 'Crecer a una segunda tienda implica empezar de cero.', then: 'Sumas tiendas al mismo sistema y comparten stock, precios y usuarios.' },
+    ],
+    dayTitle: 'Un día en tu comercio con Mobile One',
+    day: [
+      { time: '09:00', title: 'Abres turno', text: 'Escaneas tu credencial y el QR de la tienda. En segundos estás operando.', mod: 'Ingreso por QR' },
+      { time: '11:30', title: 'Atiendes en el mostrador o en el pasillo', text: 'Buscas o escaneas el producto y ves su stock al instante, sin revisar la bodega.', mod: 'Catálogo y stock en línea' },
+      { time: '12:10', title: 'Cobras con promoción', text: 'La promoción se aplica sola y la boleta sale al instante.', mod: 'Promociones y cupones' },
+      { time: '15:00', title: 'Se cae el internet', text: 'La caja de pago instalada sigue vendiendo y emitiendo boleta; todo se sincroniza al volver la conexión.', mod: 'Caja que sigue vendiendo' },
+      { time: '18:30', title: 'Cierras el día', text: 'Revisas lo vendido y cuadras la caja sin planillas.', mod: 'Cierre de caja' },
+    ],
+    modules: [
+      { name: 'Catálogo y stock', text: 'Busca o escanea y ve cuánto hay, al instante.', href: '/producto#armar-venta' },
+      { name: 'Cobro y documentos', text: 'Boleta o factura al instante, integrada a tu facturador.', href: '/integraciones/facturacion' },
+      { name: 'Promociones y cupones', text: 'Descuentos que se aplican solos al cobrar.', href: '/producto#cerrar-venta' },
+      { name: 'Caja que sigue vendiendo', text: 'Sin internet, la caja de pago sigue cobrando y sincroniza al volver.', href: '/producto' },
+    ],
+    faqs: [
+      { q: 'Mi negocio no está en la lista, ¿sirve igual?', a: 'Si vendes productos en un local, probablemente sí. Cuéntanos cómo trabajas y te decimos con honestidad si encaja.' },
+      { q: '¿Es solo para cadenas grandes?', a: 'No. Mobile One parte con una tienda y crece contigo, pero está pensado para retail con varias tiendas.' },
+      { q: '¿Sirve para restaurantes o cafés?', a: 'Todavía no: la versión para gastronomía está en desarrollo.' },
+    ],
+  },
 ];
+
+// Grupo y foto de portada por defecto: los 8 rubros de retail originales no declaran `group`.
+for (const i of industrias) {
+  i.group ??= 'retail';
+  i.card ??= `/images/industrias/${i.slug}-1.webp`;            // foto de portada (800 px) para la página /industrias
+  i.icon ??= i.ticket?.items?.[0]?.icon ?? 'store';
+}
+
+// Los dos grupos principales se muestran como UNA foto cada uno (menú y /industrias). Retail abre su propia página
+// con todos sus rubros; Hospitalidad abre la página de gastronomía (en desarrollo). "Otras industrias" es una lista.
+export const GRUPOS = {
+  retail: { id: 'retail', slug: 'retail', name: 'Retail', short: 'Moda, electrónica, belleza, deporte, hogar, ópticas y más.', card: '/images/industrias/retail-card.webp', menu: '/images/industrias/menu/retail.webp' },
+  hospitalidad: { id: 'hospitalidad', slug: 'restaurantes-y-cafes', name: 'Hospitalidad', short: 'Restaurantes y cafés. Versión en desarrollo.', status: 'desarrollo', card: '/images/industrias/restaurantes-y-cafes-1.webp', menu: '/images/industrias/menu/hospitalidad.webp' },
+};
+export const porGrupo = (id) => industrias.filter((i) => i.group === id);
 
 export const bySlug = (slug) => industrias.find((i) => i.slug === slug);

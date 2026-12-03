@@ -4,6 +4,7 @@
 import site from '../../contracts/site.json';
 import Button from './Button.astro';
 import { withBase } from '../utils/base.js';
+import { GRUPOS, porGrupo, ICONS } from '../data/industrias.js';
 
 const { siteName } = site.site;
 const orderUrl = withBase(site.orderUrl ?? '#');
@@ -85,24 +86,6 @@ const MENUS = {
       { label: 'Calculadora de filas', href: '/herramientas/calculadora-ventas-perdidas', desc: 'Gratis: cuánto pierdes en caja',
         icon: 'M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z|M8 6h8v4H8Z|M8 14h.01|M12 14h.01|M16 14h.01|M8 18h.01|M12 18h.01|M16 18h.01' },
     ] },
-    { heading: 'Por industria', links: [
-      { label: 'Moda y calzado', href: '/recursos/industrias/moda-y-calzado', desc: 'La talla de otra tienda, vendida',
-        icon: 'M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0Z' },
-      { label: 'Electrónica y tecnología', href: '/recursos/industrias/electronica-y-tecnologia', desc: 'Venta asistida y pago dividido',
-        icon: 'M3 4h18v12H3Z|M8 20h8|M12 16v4' },
-      { label: 'Multitienda y holdings', href: '/recursos/industrias/multitienda-y-holdings', desc: 'Toda tu red conectada',
-        icon: 'M3 21h18|M5 21V7l7-4v18|M19 21V10l-7-3|M9 9h.01|M9 13h.01|M9 17h.01' },
-      { label: 'Retail con ERP', href: '/recursos/industrias/retail-con-erp', desc: 'Tu ERP, ahora en el piso de venta',
-        icon: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1|M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1' },
-      { label: 'Belleza y cosmética', href: '/recursos/industrias/belleza-y-cosmetica', desc: 'Asesora y cobra en el mismo lugar',
-        icon: 'M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3Z' },
-      { label: 'Deporte y outdoor', href: '/recursos/industrias/deporte-y-outdoor', desc: 'Temporada alta sin filas',
-        icon: 'M3 20 9 8l4 7 3-4 5 9Z' },
-      { label: 'Hogar y decoración', href: '/recursos/industrias/hogar-y-decoracion', desc: 'Vende en sala, despacha a casa',
-        icon: 'M3 11 12 4l9 7|M5 10v10h14V10|M10 20v-5h4v5' },
-      { label: 'Ópticas y accesorios', href: '/recursos/industrias/opticas-y-accesorios', desc: 'Atención uno a uno',
-        icon: 'M3 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0|M15 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0|M9 12h6' },
-    ] },
     { heading: 'Compara', links: [
       { label: 'Comparativas', href: '/comparativas', desc: 'Mobile One frente a otros POS',
         icon: 'M4 6h7v12H4Z|M13 6h7v12h-7Z|M7 10h1|M16 10h1|M7 14h1|M16 14h1' },
@@ -121,6 +104,7 @@ const MENUS = {
 };
 const navItems = [
   { label: 'Producto', href: '/producto' },
+  { label: 'Industrias', href: '/industrias', mega: true },
   { label: 'Integraciones', href: '/integraciones' },
   { label: 'Recursos', href: '/recursos' },
   { label: 'Precios', href: '/precios' },
@@ -128,8 +112,17 @@ const navItems = [
   const url = withBase(i.href);
   const base = url.replace(/\/$/, '');
   const groups = (MENUS[i.href] ?? []).map((g) => ({ ...g, links: g.links.map((l) => ({ ...l, url: withBase(l.href) })) }));
-  return { ...i, url, groups, current: here === base || here.startsWith(base + '/') };
+  return { ...i, url, groups, hasMenu: groups.length > 0 || !!i.mega, current: here === base || here.startsWith(base + '/') };
 });
+
+// Industrias: dos fotos (Retail y Hospitalidad; el detalle de cada rubro vive dentro de su página) y una lista de
+// "Otras industrias". Datos en src/data/industrias.js.
+const grupoUrl = (g) => ({ ...g, url: withBase(`/industrias/${g.slug}`), thumb: withBase(g.menu) });
+const IND = {
+  retail: grupoUrl(GRUPOS.retail),
+  hosp: grupoUrl(GRUPOS.hospitalidad),
+  otras: porGrupo('otras').map((i) => ({ ...i, url: withBase(`/industrias/${i.slug}`) })),
+};
 
 const ICON_USER = 'M12 8a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z|M5 20c0-3.5 3-6 7-6s7 2.5 7 6';
 const ICON_HEADSET = 'M4 13v-2a8 8 0 0 1 16 0v2|M3 13h4v6H4.5A1.5 1.5 0 0 1 3 17.5V13Z|M21 13h-4v6h2.5a1.5 1.5 0 0 0 1.5-1.5V13Z|M19 19v1a3 3 0 0 1-3 3h-3';
@@ -145,15 +138,40 @@ const ICON_HEADSET = 'M4 13v-2a8 8 0 0 1 16 0v2|M3 13h4v6H4.5A1.5 1.5 0 0 1 3 17
       <!-- Fondo compartido de los desplegables: se desliza/redimensiona al panel
            activo, así al pasar de un menú a otro no se cruzan dos paneles. -->
       <div class="dd-bg" aria-hidden="true" data-dd-bg></div>
-        {navItems.map((i) => i.groups.length ? (
+        {navItems.map((i) => i.hasMenu ? (
           <div class="nav-item">
             <a href={i.url} class="header-link has-menu" data-nav-link aria-current={i.current ? 'page' : undefined} aria-haspopup="true">
               {i.label}
               <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
             </a>
             <div class="dd" role="group" aria-label={i.label}>
-              <div class="dd__panel" style={`--cols:${i.groups.length}`}>
+              <div class={`dd__panel ${i.mega ? 'dd__panel--ind' : ''}`} style={`--cols:${i.mega ? 2 : i.groups.length}`}>
                 <span class="dd__hl" aria-hidden="true"></span>
+                {i.mega && (<>
+                  <div class="dd__group dd__group--feat">
+                    <p class="dd__head">Sectores</p>
+                    <div class="dd__feat">
+                      {[IND.retail, IND.hosp].map((n) => (
+                        <a class="dd__tile" href={n.url}>
+                          <img data-src={n.thumb} alt="" width="400" height="440" decoding="async" />
+                          {n.status === 'desarrollo' && <span class="dd__tile-tag">En desarrollo</span>}
+                          <span class="dd__tile-name"><b>{n.name}</b><small>{n.short}</small></span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                  <div class="dd__group dd__group--otras">
+                    <p class="dd__head">Otras industrias</p>
+                    {IND.otras.map((n) => (
+                      <a class="dd__link" href={n.url}>
+                        <svg class="dd__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          {ICONS[n.icon].split('|').map((d) => <path d={d} />)}
+                        </svg>
+                        <span class="dd__txt"><span class="dd__label">{n.name}</span></span>
+                      </a>
+                    ))}
+                  </div>
+                </>)}
                 {i.groups.map((g) => (
                   <div class="dd__group">
                     <p class="dd__head">{g.heading}</p>
@@ -228,7 +246,7 @@ const ICON_HEADSET = 'M4 13v-2a8 8 0 0 1 16 0v2|M3 13h4v6H4.5A1.5 1.5 0 0 1 3 17
     </div>
 
     <nav class="mnav__body" aria-label="Menú principal">
-      {navItems.map((i, n) => i.groups.length ? (
+      {navItems.map((i, n) => i.hasMenu ? (
         <div class="mnav__item" data-nav-acc={i.url} style={`--i:${n}`}>
           <button class="mnav__row" type="button" aria-expanded="false" aria-controls={`mnav-${n}`} data-acc-btn>
             {i.label}
@@ -236,6 +254,33 @@ const ICON_HEADSET = 'M4 13v-2a8 8 0 0 1 16 0v2|M3 13h4v6H4.5A1.5 1.5 0 0 1 3 17
           </button>
           <div class="mnav__panel" id={`mnav-${n}`} inert>
             <div class="mnav__in">
+              {i.mega && (<>
+                <div class="mnav__group">
+                  <p class="mnav__head">Sectores</p>
+                  <div class="mnav__tiles">
+                    {[IND.retail, IND.hosp].map((n, k) => (
+                      <a class="mnav__tile" href={n.url} data-overlay-link style={`--k:${k}`}>
+                        <img src={n.thumb} alt="" loading="lazy" width="400" height="440" decoding="async" />
+                        {n.status === 'desarrollo' && <span class="mnav__tile-tag">En desarrollo</span>}
+                        <span class="mnav__tile-name">{n.name}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+                <div class="mnav__group">
+                  <p class="mnav__head">Otras industrias</p>
+                  <div class="mnav__links">
+                    {IND.otras.map((n, k) => (
+                      <a class="mnav__link" href={n.url} data-overlay-link style={`--k:${k}`}>
+                        <svg class="mnav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          {ICONS[n.icon].split('|').map((d) => <path d={d} />)}
+                        </svg>
+                        <span class="mnav__txt"><span class="mnav__label">{n.name}</span><span class="mnav__desc">{n.short}</span></span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </>)}
               {i.groups.map((g) => (
                 <div class="mnav__group">
                   <p class="mnav__head">{g.heading}</p>
@@ -337,8 +382,11 @@ const ICON_HEADSET = 'M4 13v-2a8 8 0 0 1 16 0v2|M3 13h4v6H4.5A1.5 1.5 0 0 1 3 17
   };
   // Cruzar el hueco entre dos links no apaga el resaltado (evita un parpadeo intermedio).
   const clearHotSoon = () => { if (hot && !hotT) hotT = setTimeout(() => setHot(null), 120); };
+  // Las fotos del menú de industrias se piden recién cuando se abre por primera vez (no pesan en la carga de la página).
+  const loadImgs = (item) => item.querySelectorAll('img[data-src]').forEach((im) => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
   const open = (item) => {
     clearTimeout(hideT); hideT = 0;
+    loadImgs(item);
     if (item === openItem) return;
     const n = nav.getBoundingClientRect();
     const r = item.querySelector('.dd__panel').getBoundingClientRect();
@@ -370,7 +418,7 @@ const ICON_HEADSET = 'M4 13v-2a8 8 0 0 1 16 0v2|M3 13h4v6H4.5A1.5 1.5 0 0 1 3 17
     if (frozen) return;
     if (!armed) { if (!target?.closest?.('.nav-item')) armed = true; return; }
     const item = target?.closest?.('.nav-item');
-    const link = item && target.closest('.dd__link, .dd__all');
+    const link = item && target.closest('.dd__link, .dd__all, .dd__tile');
     link ? setHot(link) : item ? clearHotSoon() : setHot(null);
     item ? open(item) : closeSoon();
   };
@@ -617,6 +665,17 @@ const ICON_HEADSET = 'M4 13v-2a8 8 0 0 1 16 0v2|M3 13h4v6H4.5A1.5 1.5 0 0 1 3 17
   .mnav__desc { font-size: var(--text-sm); line-height: 1.35; color: var(--text-secondary); }
   .mnav__all { justify-self: start; font-size: var(--text-sm); font-weight: 500; color: var(--accent); text-decoration: none; padding-block: .5rem; }
 
+
+  /* Industrias en el menú móvil: mismas fotos, en cuadrícula de dos columnas */
+  .mnav__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+    .mnav__tile { position: relative; display: block; isolation: isolate; overflow: hidden; aspect-ratio: 1 / 1.05; border-radius: var(--radius-md); background: var(--tint-strong); color: var(--on-accent); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    .mnav__tile img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease-expo); }
+  .mnav__tile::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in srgb, var(--navy) 88%, transparent) 0%, color-mix(in srgb, var(--navy) 36%, transparent) 46%, color-mix(in srgb, var(--accent-grad-start) 8%, transparent) 100%); }
+  .mnav__tile:active img { transform: scale(1.05); }
+  .mnav__tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mnav__tile-name { position: absolute; left: .75rem; right: .5rem; bottom: .7rem; font-family: var(--font-heading); font-size: var(--text-lg); line-height: 1.15; font-weight: 500; letter-spacing: -.01em; }
+  .mnav__tile-tag { position: absolute; left: .65rem; top: .6rem; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; padding: .22rem .5rem; border-radius: var(--radius-full); background: color-mix(in srgb, var(--bg-primary) 90%, transparent); color: var(--navy); }
+
   /* Pie fijo: acción principal siempre visible, sin importar cuánto se despliegue */
   .mnav__foot { display: grid; gap: var(--space-xs); padding: var(--space-sm) var(--container-pad) calc(var(--space-sm) + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--bg-primary); }
   .mnav__login { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: var(--text-base); font-weight: 500; color: var(--text-secondary); text-decoration: none; border-radius: var(--radius-full); transition: color var(--transition-fast), background-color var(--transition-fast); }
@@ -625,10 +684,10 @@ const ICON_HEADSET = 'M4 13v-2a8 8 0 0 1 16 0v2|M3 13h4v6H4.5A1.5 1.5 0 0 1 3 17
   /* Entrada escalonada: filas al abrir el menú; links al abrir un acordeón */
   @keyframes mnav-in { from { opacity: 0; transform: translateY(8px); } }
   .mobile-overlay.is-open .mnav__body > * { animation: mnav-in .5s var(--ease-expo) both; animation-delay: calc(.06s + var(--i) * .05s); }
-  .mnav__item.is-open .mnav__link { animation: mnav-in .45s var(--ease-expo) both; animation-delay: calc(var(--k) * .03s); }
+  .mnav__item.is-open .mnav__link, .mnav__item.is-open .mnav__tile { animation: mnav-in .45s var(--ease-expo) both; animation-delay: calc(var(--k) * .03s); }
   @media (prefers-reduced-motion: reduce) {
     .mnav, .mnav__panel, .mnav__chev { transition: none; }
-    .mobile-overlay.is-open .mnav__body > *, .mnav__item.is-open .mnav__link { animation: none; }
+    .mobile-overlay.is-open .mnav__body > *, .mnav__item.is-open .mnav__link, .mnav__item.is-open .mnav__tile { animation: none; }
   }
 
   /* ── Desplegable (escritorio) ── */
@@ -678,6 +737,26 @@ const ICON_HEADSET = 'M4 13v-2a8 8 0 0 1 16 0v2|M3 13h4v6H4.5A1.5 1.5 0 0 1 3 17
   .dd__desc { font-size: var(--text-xs); line-height: 1.35; color: var(--text-secondary); }
   .dd__all { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--accent); text-decoration: none; padding: .6rem .6rem 0; border-top: 1px solid var(--border); font-weight: 500; }
   .dd__all.is-hot, .dd__all:focus-visible { text-decoration: underline; }
+
+  /* ── Mega-menú de Industrias: cada rubro dentro de una foto que lo representa ── */
+  .dd__panel--ind { gap: 1.4rem 2rem; align-items: stretch; }
+  .dd__panel--ind .dd__group { min-width: 0; }
+  .dd__panel--ind .dd__head { padding-inline: 0; }
+  .dd__group--feat { grid-template-rows: auto 1fr; }
+  .dd__feat { display: grid; grid-template-columns: repeat(2, 200px); gap: 10px; }
+  .dd__tile { position: relative; display: block; isolation: isolate; overflow: hidden; height: 100%; min-height: 218px; border-radius: var(--radius-md); background: var(--tint-strong); color: var(--on-accent); text-decoration: none; transition: box-shadow .25s var(--ease-expo), transform .35s var(--ease-expo); }
+  .dd__tile img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease-expo), opacity .3s; opacity: 0; }
+  .dd__tile img[src] { opacity: 1; }
+  /* Degradé de marca desde abajo: asegura la lectura del nombre sobre cualquier foto y unifica el tono */
+  .dd__tile::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in srgb, var(--navy) 90%, transparent) 0%, color-mix(in srgb, var(--navy) 46%, transparent) 40%, color-mix(in srgb, var(--accent-grad-start) 6%, transparent) 100%); }
+  .dd__tile-name { position: absolute; left: .85rem; right: .75rem; bottom: .8rem; display: grid; gap: .2rem; }
+  .dd__tile-name b { font-family: var(--font-heading); font-size: var(--text-lg); font-weight: 500; letter-spacing: -.01em; line-height: 1.1; }
+  .dd__tile-name small { font-size: var(--text-xs); line-height: 1.35; opacity: .86; text-wrap: pretty; }
+  .dd__tile-tag { position: absolute; left: .75rem; top: .75rem; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; padding: .25rem .55rem; border-radius: var(--radius-full); background: color-mix(in srgb, var(--bg-primary) 90%, transparent); color: var(--navy); backdrop-filter: blur(6px); }
+  .dd__tile.is-hot, .dd__tile:focus-visible { box-shadow: 0 0 0 2px var(--accent), 0 16px 26px -14px color-mix(in srgb, var(--accent-grad-start) 70%, transparent); transform: translateY(-2px); outline: none; }
+  .dd__tile.is-hot img, .dd__tile:focus-visible img { transform: scale(1.07); }
+  .dd__group--otras { align-self: start; }
+  @media (prefers-reduced-motion: reduce) { .dd__tile, .dd__tile img { transition: none; } .dd__tile.is-hot { transform: none; } }
 
   /* ── Responsive ── */
   @media (max-width: 1000px) { /* menú centrado + acciones necesitan ~985px */

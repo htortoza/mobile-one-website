@@ -3,6 +3,7 @@
 // Chrome global del sitio. Lee contracts/site.json (marca + contacto + links legales).
 import site from '../../contracts/site.json';
 import { withBase } from '../utils/base.js';
+import { industrias } from '../data/industrias.js';
 
 const year = new Date().getFullYear();
 const { siteName } = site.site;
@@ -16,10 +17,7 @@ const LIVE_ROUTES = new Set([
   '/integraciones/medios-de-pago', '/integraciones/erp/sap-business-one', '/integraciones/erp/retail-pro',
   '/integraciones/erp/retail-pro-prism', '/integraciones/medios-de-pago/transbank', '/integraciones/medios-de-pago/getnet',
   '/integraciones/medios-de-pago/mercado-pago', '/integraciones/medios-de-pago/niubiz', '/recursos', '/contacto',
-  '/recursos/industrias/moda-y-calzado', '/recursos/industrias/electronica-y-tecnologia',
-  '/recursos/industrias/multitienda-y-holdings', '/recursos/industrias/retail-con-erp',
-  '/recursos/industrias/belleza-y-cosmetica', '/recursos/industrias/deporte-y-outdoor',
-  '/recursos/industrias/hogar-y-decoracion', '/recursos/industrias/opticas-y-accesorios',
+  '/industrias', '/industrias/retail', ...industrias.map((i) => `/industrias/${i.slug}`),
   '/comparativas', '/soluciones/pos-para-sap-business-one', '/soluciones/pos-movil-para-retail',
   '/soluciones/pos-para-tiendas-de-ropa', '/herramientas/calculadora-ventas-perdidas', '/nosotros', '/precios', '/privacidad',
 ]);
@@ -57,14 +55,9 @@ const allColumns = [
   {
     title: 'Industrias',
     links: [
-      { label: 'Moda y calzado',          href: '/recursos/industrias/moda-y-calzado' },
-      { label: 'Electrónica y tecnología', href: '/recursos/industrias/electronica-y-tecnologia' },
-      { label: 'Multitienda y holdings',  href: '/recursos/industrias/multitienda-y-holdings' },
-      { label: 'Retail con ERP',          href: '/recursos/industrias/retail-con-erp' },
-      { label: 'Belleza y cosmética',     href: '/recursos/industrias/belleza-y-cosmetica' },
-      { label: 'Deporte y outdoor',       href: '/recursos/industrias/deporte-y-outdoor' },
-      { label: 'Hogar y decoración',      href: '/recursos/industrias/hogar-y-decoracion' },
-      { label: 'Ópticas y accesorios',    href: '/recursos/industrias/opticas-y-accesorios' },
+      { label: 'Todas las industrias', href: '/industrias' },
+      { label: 'Retail', href: '/industrias/retail' },
+      ...industrias.map((i) => ({ label: i.name, href: `/industrias/${i.slug}` })),
     ],
   },
   {

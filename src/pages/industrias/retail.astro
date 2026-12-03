@@ -1,0 +1,35 @@
+---
+// src/pages/industrias/retail.astro — Retail: el detalle por rubro vive aquí (el menú muestra una sola foto de Retail).
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/pages/PageHero.astro';
+import Section from '../../components/pages/Section.astro';
+import CtaBand from '../../components/pages/CtaBand.astro';
+import IndustryCard from '../../components/pages/IndustryCard.astro';
+import IndustryGrid from '../../components/pages/IndustryGrid.astro';
+import { graph, breadcrumbSchema, orgSchema } from '../../utils/seo.js';
+import { porGrupo } from '../../data/industrias.js';
+
+const trail = [{ label: 'Inicio', href: '/' }, { label: 'Industrias', href: '/industrias' }, { label: 'Retail', href: '/industrias/retail' }];
+const schemaData = graph(orgSchema, breadcrumbSchema(trail));
+---
+
+<Layout
+  title="POS para retail: moda, electrónica, belleza, deporte, hogar y más | Mobile One"
+  description="Mobile One para cadenas de retail con varias tiendas: moda y calzado, electrónica, belleza, deporte, hogar, ópticas, multitienda y retail con ERP. Chile y Perú."
+  image="/images/og-default.jpg"
+  schemaData={schemaData}
+>
+  <PageHero
+    crumbs={[{ label: 'Industrias', href: '/industrias' }, { label: 'Retail' }]}
+    title="Mobile One para retail"
+    lead="Cadenas de tiendas que venden en sala y en caja, con el stock de toda la red y su ERP al día. Elige tu rubro y mira cómo se ve un día de trabajo."
+    ctaText="Agendar demo"
+    ctaHref="/contacto"
+  />
+  <Section title="Elige tu rubro" intro="Cada uno cuenta su propia historia con las funciones reales del producto.">
+    <IndustryGrid cols={4}>
+      {porGrupo('retail').map((n) => <IndustryCard ind={n} />)}
+    </IndustryGrid>
+  </Section>
+  <CtaBand title="¿Tu rubro no está aquí?" text="Cuéntanos cómo vendes y conversamos sobre cómo encaja Mobile One." ctaText="Conversemos" />
+</Layout>
