@@ -30,8 +30,7 @@ const desafios = [
 // Ecosistema DOT para hospitalidad. Logos a color de las carpetas de marca de DOT (Desktop/Dot Solutions), sin caja ni fondo (fuente: dotsolutions.io/gastronomia y la página de cada producto, 2026-12-03).
 const productos = [
   { n: 'Smart Order', logo: '/images/hospitalidad/smartorder.svg', tag: 'Compras e inventario', d: 'Centraliza compras, inventario, producción y recetas; con IA que predice insumos y reduce mermas.', url: 'https://dotsolutions.io/smart-order/' },
-  { n: 'AyHungry', logo: '/images/hospitalidad/ayhungry.svg', tag: 'Pedidos y reservas', d: 'Pedidos anticipados, reservas y gestión de mesas desde el celular del cliente.', url: 'https://dotsolutions.io/ayhungry/' },
-  { n: 'Loyalty', logo: '/images/hospitalidad/loyalty.png', tag: 'Fidelización', d: 'App de fidelización personalizable con puntos, geolocalización y pagos.', url: 'https://dotsolutions.io/loyalty/' },
+  { n: 'Loyalty', logo: '/images/hospitalidad/loyalty.svg', tag: 'Fidelización', d: 'App de fidelización personalizable con puntos, geolocalización y pagos.', url: 'https://dotsolutions.io/loyalty/' },
   { n: 'BiPyxis', logo: '/images/hospitalidad/bipyxis.svg', tag: 'Business Intelligence', d: 'Food cost, ticket promedio y mix de platos de todos los locales, en tiempo real.', url: 'https://dotsolutions.io/bipyxis/' },
   { n: 'SAP Business One', logo: '/images/logo-sap-business-one.png', tag: 'ERP', d: 'Finanzas, compras e inventario del grupo, con contabilidad multi-RUT.', url: 'https://dotsolutions.io/sap-business-one/' },
   { n: 'Facturación electrónica', logo: '/images/hospitalidad/dotdte.svg', tag: 'DTE', d: 'Documentos electrónicos integrados al SII, incluso sin internet.', url: 'https://dotsolutions.io/dte-facturacion-electronica/' },
@@ -103,6 +102,7 @@ const schemaData = graph(orgSchema, breadcrumbSchema(trail), faqSchema(faqs));
 </Layout>
 
 <style>
-  /* Solo de esta página: logo de cada producto tal cual, sin caja ni fondo y sin deformar. */
-  .prod-logo { height: 34px; width: auto; max-width: 100%; justify-self: start; object-fit: contain; }
+  /* Solo de esta página: logo de cada producto tal cual, sin caja ni fondo y sin deformar.
+     Todos en la misma caja de 150×32 px (los SVG van recortados a su contenido para que midan parejo). */
+  .prod-logo { width: 150px; height: 32px; max-width: 100%; justify-self: start; object-fit: contain; object-position: left center; }
 </style>
