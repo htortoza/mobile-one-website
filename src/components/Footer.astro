@@ -23,12 +23,16 @@ const LIVE_ROUTES = new Set([
 ]);
 const isLive = (href) => LIVE_ROUTES.has(href);
 
+// 4 columnas en una fila (Jakob: el patrón de pie conocido). Los rubros van aparte, en una franja.
 const allColumns = [
   {
     title: 'Producto',
     links: [
       { label: 'POS móvil y caja de pago', href: '/producto' },
-      { label: 'Panel de control',         href: '/producto' },
+      { label: 'POS para SAP Business One', href: '/soluciones/pos-para-sap-business-one' },
+      { label: 'POS móvil para retail',     href: '/soluciones/pos-movil-para-retail' },
+      { label: 'POS para tiendas de ropa',  href: '/soluciones/pos-para-tiendas-de-ropa' },
+      { label: 'Precios', href: '/precios' },
     ],
   },
   {
@@ -42,76 +46,66 @@ const allColumns = [
     ],
   },
   {
+    title: 'Industrias',
+    links: [
+      { label: 'Retail', href: '/industrias/retail' },
+      { label: 'Hospitalidad', href: '/industrias/hospitalidad' },
+      { label: 'Todas las industrias', href: '/industrias' },
+    ],
+  },
+  {
     title: 'Compañía',
     links: [
       { label: 'Quiénes somos', href: '/nosotros' },
-      { label: 'Precios', href: '/precios' },
       { label: 'Recursos', href: '/recursos' },
       { label: 'Comparativas', href: '/comparativas' },
-      { label: 'Calculadora de filas (gratis)', href: '/herramientas/calculadora-ventas-perdidas' },
+      { label: 'Calculadora de filas', href: '/herramientas/calculadora-ventas-perdidas' },
       { label: 'Contacto', href: '/contacto' },
-    ],
-  },
-  {
-    title: 'Industrias',
-    wide: true, // muchos rubros: la lista va en 2 columnas
-    links: [
-      { label: 'Todas las industrias', href: '/industrias' },
-      { label: 'Retail', href: '/industrias/retail' },
-      { label: 'Hospitalidad', href: '/industrias/hospitalidad' },
-      ...industrias.map((i) => ({ label: i.name, href: `/industrias/${i.slug}` })),
-    ],
-  },
-  {
-    title: 'Soluciones',
-    links: [
-      { label: 'POS para SAP Business One', href: '/soluciones/pos-para-sap-business-one' },
-      { label: 'POS móvil para retail',     href: '/soluciones/pos-movil-para-retail' },
-      { label: 'POS para tiendas de ropa',  href: '/soluciones/pos-para-tiendas-de-ropa' },
-      { label: 'Comparativas',              href: '/comparativas' },
     ],
   },
 ];
 const columns = allColumns
   .map((col) => ({ ...col, links: col.links.filter((l) => isLive(l.href)) }))
   .filter((col) => col.links.length > 0);
+const rubros = industrias.filter((i) => isLive(`/industrias/${i.slug}`));
 const liveLegalLinks = legalLinks.filter((l) => isLive(l.href));
 ---
 
 <footer class="site-footer">
   <div class="container site-footer__top">
     <div class="site-footer__brand">
-      <img src={withBase('/brand/Imagotipo-logo.svg')} alt={siteName} class="site-footer__logo" />
-      <p class="site-footer__tagline">Un producto desarrollado por DOT Solutions.</p>
+      <img src={withBase('/brand/Imagotipo-logo.svg')} alt={siteName} class="site-footer__logo" width="160" height="26" />
+      <p class="site-footer__tagline">El punto de venta móvil para cadenas de retail en Chile y Perú.</p>
+      {company.email && <a class="site-footer__mail" href={`mailto:${company.email}`}>{company.email}</a>}
     </div>
 
-    <div class="site-footer__cols">
-      {columns.map((col) => (
-        <div class={`site-footer__col ${col.wide ? 'site-footer__col--wide' : ''}`}>
-          <h3>{col.title}</h3>
-          <ul role="list">
-            {col.links.map((item) => (
-              <li><a href={withBase(item.href)}>{item.label}</a></li>
-            ))}
-          </ul>
-        </div>
-      ))}
-
-      <div class="site-footer__col">
-        <h3>Legal</h3>
+    {columns.map((col) => (
+      <nav class="site-footer__col" aria-label={col.title}>
+        <h3>{col.title}</h3>
         <ul role="list">
-          {liveLegalLinks.map((item) => (
+          {col.links.map((item) => (
             <li><a href={withBase(item.href)}>{item.label}</a></li>
           ))}
-          <li><a href={withBase('/privacidad#cookies')} data-consent-open>Preferencias de cookies</a></li>
-          {company.email && <li><a href={`mailto:${company.email}`}>{company.email}</a></li>}
         </ul>
-      </div>
-    </div>
+      </nav>
+    ))}
   </div>
 
+  {rubros.length > 0 && (
+    <nav class="container site-footer__rubros" aria-label="Rubros">
+      <h3>Rubros</h3>
+      <ul role="list">
+        {rubros.map((i) => <li><a href={withBase(`/industrias/${i.slug}`)}>{i.name}</a></li>)}
+      </ul>
+    </nav>
+  )}
+
   <div class="container site-footer__bottom">
-    <p>&copy; {year} {company.legalName ?? siteName}. Todos los derechos reservados.</p>
+    <p>&copy; {year} {company.legalName ?? siteName}</p>
+    <ul class="site-footer__legal" role="list">
+      {liveLegalLinks.map((item) => <li><a href={withBase(item.href)}>{item.label}</a></li>)}
+      <li><a href={withBase('/privacidad#cookies')} data-consent-open>Preferencias de cookies</a></li>
+    </ul>
     <a class="site-footer__dot" href="https://dotsolutions.io" target="_blank" rel="noopener" data-cta="footer-dot">
       <span>Mobile One es un producto de</span>
       <img src={withBase('/brand/dotsolutions-imagotipo.svg')} alt="DOT Solutions" width="111" height="16" loading="lazy" />
@@ -122,38 +116,26 @@ const liveLegalLinks = legalLinks.filter((l) => isLive(l.href));
 <style>
   .site-footer {
     padding-top: var(--space-xl);
-    padding-bottom: var(--space-lg);
+    padding-bottom: var(--space-md);
     border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
     background-color: var(--bg-secondary);
   }
 
+  /* Fila 1: marca + 4 columnas. Móvil: marca arriba y columnas de 2 en 2. */
   .site-footer__top {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-lg) var(--space-md);
     padding-bottom: var(--space-lg);
   }
+  .site-footer__brand { grid-column: 1 / -1; display: grid; gap: var(--space-sm); align-content: start; justify-items: start; }
+  .site-footer__logo { height: 26px; width: auto; display: block; }
+  .site-footer__tagline { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.5; max-width: 30ch; }
+  .site-footer__mail { font-size: var(--text-sm); color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--border); transition: color var(--transition-fast), border-color var(--transition-fast); }
+  .site-footer__mail:hover { color: var(--accent); border-color: var(--accent); }
 
-  .site-footer__logo {
-    height: 26px;
-    width: auto;
-    display: block;
-  }
-  .site-footer__tagline {
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-    margin-block-start: var(--space-sm);
-    max-width: 32ch;
-  }
-
-  .site-footer__cols {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-md);
-    min-width: 0;
-  }
   .site-footer__col { min-width: 0; }
-  .site-footer__col h3 {
+  .site-footer h3 {
     font-family: var(--font-body);
     font-size: var(--text-xs);
     font-weight: 500;
@@ -162,41 +144,35 @@ const liveLegalLinks = legalLinks.filter((l) => isLive(l.href));
     color: var(--navy);
     margin-bottom: var(--space-sm);
   }
-  .site-footer__col ul { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
-  .site-footer__col a,
-  .site-footer__col span {
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-    text-decoration: none;
-    transition: color var(--transition-fast);
-    overflow-wrap: break-word;
-  }
-  .site-footer__col a:hover { color: var(--accent); }
-  .site-footer__col--wide { grid-column: span 2; }
-  .site-footer__col--wide ul { display: block; columns: 2; column-gap: var(--space-md); } /* se lee de arriba a abajo */
-  .site-footer__col--wide li { break-inside: avoid; margin-bottom: var(--space-xs); }
+  .site-footer__col ul { list-style: none; display: grid; gap: .65rem; }
+  .site-footer a { font-size: var(--text-sm); color: var(--text-secondary); text-decoration: none; transition: color var(--transition-fast); }
+  .site-footer a:hover, .site-footer a:focus-visible { color: var(--accent); }
 
+  /* Fila 2: todos los rubros en línea (sin separadores: quedaban colgando al final de cada línea). */
+  .site-footer__rubros {
+    display: grid;
+    gap: var(--space-xs);
+    padding-block: var(--space-md);
+    border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+  }
+  .site-footer__rubros h3 { margin-bottom: 0; }
+  .site-footer__rubros ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; }
+
+  /* Fila 3: copyright · legales · DOT. */
   .site-footer__bottom {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-md);
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md);
     padding-top: var(--space-md);
-    border-top: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
   }
-  .site-footer__bottom p {
-    font-size: var(--text-xs);
-    color: var(--text-secondary);
-  }
-  .site-footer__dot { display: inline-flex; align-items: center; gap: .5rem; font-size: var(--text-xs); color: var(--text-secondary); text-decoration: none; transition: color var(--transition-fast); }
+  .site-footer__bottom p, .site-footer__bottom a { font-size: var(--text-xs); color: var(--text-secondary); }
+  .site-footer__legal { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-md); }
+  .site-footer__dot { display: inline-flex; align-items: center; gap: .5rem; margin-left: auto; }
   .site-footer__dot img { height: 16px; width: auto; display: block; }
-  .site-footer__dot:hover { color: var(--accent); }
 
   @media (min-width: 1024px) {
-    .site-footer__top {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-      align-items: start;
-      gap: var(--space-lg);
-    }
-    /* Columnas con ancho mínimo legible: si no caben todas en una fila, pasan a la siguiente
-       en vez de comprimirse hasta partir palabras (con 6 columnas quedaba "Electróni-ca"). */
-    .site-footer__cols { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-md) var(--space-lg); }
+    .site-footer__top { grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
+    .site-footer__brand { grid-column: auto; }
+    .site-footer__rubros { grid-template-columns: auto 1fr; align-items: baseline; column-gap: var(--space-lg); }
   }
+  @media (max-width: 640px) { .site-footer__dot { margin-left: 0; } }
 </style>
