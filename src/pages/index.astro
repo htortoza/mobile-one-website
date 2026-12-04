@@ -263,10 +263,13 @@ const stats = [
       const skins = [...live.querySelectorAll('[data-skin]')];
       if (!reduce && skins.length > 1) {
         let sk = 0, skTimer = null;
+        // La imagen que entra se funde ENCIMA de la que sale (que sigue opaca hasta terminar): el fondo y la tarjeta no se vuelven translúcidos.
         const nextSkin = () => {
-          skins[sk].classList.remove('is-on');
+          const prev = skins[sk];
+          prev.classList.remove('is-on'); prev.classList.add('is-prev');
           sk = (sk + 1) % skins.length;
-          skins[sk].classList.add('is-on');
+          skins[sk].classList.remove('is-prev'); skins[sk].classList.add('is-on');
+          setTimeout(() => prev.classList.remove('is-prev'), 700);
         };
         const skPlay = () => { if (!skTimer) skTimer = setInterval(nextSkin, 3000); };
         const skStop = () => { clearInterval(skTimer); skTimer = null; };
@@ -343,17 +346,18 @@ const stats = [
   .live__pos { position: relative; width: min(118%, 560px); aspect-ratio: 1958 / 1722; align-self: center; }
   /* Un <img> por color de terminal, apilados; solo el activo se ve (fundido). Los tonos de sombra son los de cada marca de terminal. */
   .live__skin { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .6s ease; filter: drop-shadow(0 28px 34px color-mix(in srgb, var(--accent-grad-start) 55%, transparent)); }
-  .live__skin.is-on { opacity: 1; }
+  .live__skin.is-prev { opacity: 1; z-index: 1; }
+  .live__skin.is-on { opacity: 1; z-index: 2; }
   @media (prefers-reduced-motion: reduce) { .live__skin { transition: none; } }
-  .live__screen { position: absolute; top: 0; left: 0; width: 900px; height: 1890px; transform-origin: 0 0; border-radius: 30px; overflow: hidden; clip-path: inset(0 round 30px); background: var(--bg-primary); backface-visibility: hidden; }
+  .live__screen { z-index: 3; position: absolute; top: 0; left: 0; width: 900px; height: 1890px; transform-origin: 0 0; border-radius: 30px; overflow: hidden; clip-path: inset(0 round 30px); background: var(--bg-primary); backface-visibility: hidden; }
   .live__canvas { position: absolute; top: 0; left: 0; width: 300px; height: 630px; transform: scale(3); transform-origin: 0 0; }
-  .live__chip { position: absolute; display: flex; align-items: center; gap: .7rem; padding: .7rem 1rem .7rem .8rem; border-radius: var(--radius-lg); background: var(--bg-primary); border: 1px solid var(--border); color: var(--navy); box-shadow: 0 18px 36px -10px color-mix(in srgb, var(--accent-grad-start) 45%, transparent); opacity: 0; transform: translateY(14px) scale(.94); transition: opacity .7s var(--ease-expo), transform .9s var(--ease-expo); pointer-events: none; }
+  .live__chip { z-index: 4; position: absolute; display: flex; align-items: center; gap: .7rem; padding: .7rem 1rem .7rem .8rem; border-radius: var(--radius-lg); background: var(--bg-primary); border: 1px solid var(--border); color: var(--navy); box-shadow: 0 18px 36px -10px color-mix(in srgb, var(--accent-grad-start) 45%, transparent); opacity: 0; transform: translateY(14px) scale(.94); transition: opacity .7s var(--ease-expo), transform .9s var(--ease-expo); pointer-events: none; }
   .live__chip.is-on { opacity: 1; transform: none; animation: live-float 5s ease-in-out infinite; }
   .live__chip b { display: block; font-weight: 500; font-size: var(--text-sm); } .live__chip small { display: block; color: var(--text-secondary); font-size: var(--text-xs); }
   .live__chip-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
   .live__chip--l { left: -2%; top: 18%; } .live__chip--r { right: -2%; bottom: 22%; }
   @keyframes live-float { 50% { translate: 0 -8px; } }
-  .live__steps { position: absolute; left: 50%; bottom: -2%; translate: -50% 0; display: flex; gap: 8px; }
+  .live__steps { z-index: 4; position: absolute; left: 50%; bottom: -2%; translate: -50% 0; display: flex; gap: 8px; }
   .live__step { width: 26px; height: 4px; border-radius: 99px; background: color-mix(in srgb, var(--accent-grad-start) 20%, transparent); cursor: pointer; transition: width .5s var(--ease-expo), background-color .4s; } .live__step.is-on { width: 54px; background: var(--accent); }
   @media (min-width: 900px) { .hero__inner { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } }
   @media (max-width: 899px) { .live { width: min(100%, 420px); } .live__chip--l { left: 0; top: 6%; } .live__chip--r { right: 0; bottom: 10%; } }
